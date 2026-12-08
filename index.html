@@ -97,6 +97,48 @@ h3{font-size:1.08em}h4{margin:8px 0 4px}.xs{margin-top:6px}
 .vr{display:flex;align-items:center;gap:8px}.vr small{color:var(--mut);font-size:.8em;line-height:1.25}.btn.mic{flex:none;padding:0 14px}
 .rec{background:var(--red)!important;color:#fff!important}
 @media(prefers-reduced-motion:no-preference){.rec{animation:pl 1s infinite}@keyframes pl{50%{opacity:.6}}}
+#qb{align-items:center;text-align:center}#qb canvas{width:100%;max-width:300px;height:auto;image-rendering:pixelated;border:1px solid var(--line);border-radius:8px}
+/* thời tiết */
+.wchips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+.wc{display:inline-flex;align-items:center;height:30px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:.85em;font-weight:600;padding:0 4px 0 10px;gap:2px;user-select:none;-webkit-user-select:none}
+.wc[data-i]{touch-action:none}.wc button{display:inline-flex;align-items:center;gap:4px;height:100%;color:inherit}
+.wc button+button{padding:0 4px}.wc .ic{width:1em;height:1em}
+.wc.on{background:#0d3b4a;box-shadow:inset 0 0 0 1.5px var(--teal)}
+.wc.add{background:none;border:1.5px dashed rgba(255,255,255,.6);padding:0 10px}.wc.add button{padding:0}
+.wc:not([data-i]):not(.add){padding-right:10px}
+.wc.drag{transform:scale(1.08);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.wloc{color:#fff;font-weight:600;font-size:.9em;margin:2px 2px 8px;display:flex;align-items:center;gap:4px}
+.wmain{display:flex;align-items:center;gap:10px;margin:4px 0;cursor:pointer}.wico{font-size:2.2em;line-height:1}
+.wtemp{font-size:2.2em;font-weight:800}.wdesc{display:flex;flex-direction:column}.wdesc small{color:var(--mut)}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.wst{background:#eef2f7;border-radius:10px;padding:4px 6px;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:42px}
+.wst small{font-size:.72em;color:var(--mut)}.wst.wide{grid-column:span 2}
+.wtabs{display:flex;gap:14px;margin:4px 0 2px}.wtabs button{padding:3px 0;font-size:.85em;font-weight:600;color:var(--mut);border-bottom:2px solid transparent}
+.wtabs .on{color:var(--ink);border-color:var(--acc)}
+.chart{width:100%;height:auto;display:block}.cl{font:600 11px system-ui,sans-serif;fill:#12263f;text-anchor:middle}.cx{font:11px system-ui,sans-serif;fill:#5d6b82;text-anchor:middle}
+.days{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;margin-top:4px}
+.dc{flex:none;width:98px;background:#f4f7fb;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.8em;color:var(--ink);border:2px solid transparent}
+.dc.on{border-color:var(--acc)}.dc .wico{font-size:1.7em}.dc small{color:var(--mut)}.hi{color:#d98e00}.lo{color:var(--pri)}
+.aq{color:#fff;border-radius:6px;padding:1px 8px;font-size:.85em;font-weight:700;margin-top:2px}
+.wleg{display:flex;gap:12px;font-size:.78em;color:var(--mut);margin-top:2px}
+#wv{position:fixed;inset:0;z-index:8;overflow-y:auto;background:linear-gradient(#0b1b3a,#2a3f73) fixed;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom);color:#fff}
+#wv[hidden]{display:none}.wvh,#wvb{max-width:560px;margin:0 auto}
+.wvh{display:flex;align-items:center;gap:10px;padding:8px 0;font-weight:700;font-size:1.1em}
+.wvh button{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}
+/* gọn thời tiết */
+.wchips{gap:5px;margin:0 0 3px}.wc{height:27px;font-size:.8em}
+.wloc{margin:0 2px 4px;font-size:.85em}
+#wx .card,#wvb .card{padding:7px 10px;margin-bottom:6px;border-radius:12px}
+.wmain{margin:0;gap:8px}.wico{font-size:1.7em}.wtemp{font-size:1.9em;line-height:1.1}
+.wd1{font-size:.9em;margin:0 0 4px}
+.wgrid{gap:4px}.wst{min-height:32px;padding:2px 4px}.wst small{font-size:.68em}.wst b{font-size:.9em}
+.wtabs{margin:2px 0 0}.wtabs button{padding:1px 0}
+.days{padding:2px 2px 4px;margin-top:2px;gap:5px}
+.dc{width:92px;padding:5px 3px;font-size:.74em;border-radius:10px}.dc .wico{font-size:1.5em}
+.leg{font-size:.68em;line-height:1.3;margin-top:2px}
+#wv{padding-left:8px;padding-right:8px}.wvh{padding:4px 0}
+/* thẻ 10 ngày +20% */
+.dc{width:110px;padding:6px 4px;font-size:.89em;border-radius:12px}.dc .wico{font-size:1.8em}
 </style>
 </head>
 <body>
@@ -125,6 +167,11 @@ h3{font-size:1.08em}h4{margin:8px 0 4px}.xs{margin-top:6px}
 <div class="ov" id="lm" hidden></div>
 <div class="ov" id="sm" hidden></div>
 <div class="ov" id="al" hidden></div>
+<div class="ov" id="qm" hidden></div>
+<div class="ov" id="cm" hidden></div>
+<div id="wv" hidden><div class="wvh"><button data-a="wback" data-ic="prev"></button><span id="wvt"></span></div><div id="wvb"></div></div>
+<div class="ov" id="sc" hidden></div>
+<input type="file" id="fQr" accept="image/*" hidden>
 <input type="file" id="fGal" accept="image/*" multiple hidden>
 <input type="file" id="fCam" accept="image/*" capture="environment" hidden>
 
@@ -150,13 +197,13 @@ const ACT={cuoi:['Cưới hỏi','Wedding'],xd:['Động thổ, xây dựng','Co
 const SOL={'1-1':['Tết Dương lịch','New Year’s Day',1],'14-2':['Valentine','Valentine’s Day'],'8-3':['Quốc tế Phụ nữ','Women’s Day'],'30-4':['Giải phóng miền Nam','Reunification Day',1],'1-5':['Quốc tế Lao động','Labour Day',1],'1-6':['Quốc tế Thiếu nhi','Children’s Day'],'2-9':['Quốc khánh','National Day',1],'20-10':['Phụ nữ Việt Nam','Vietnamese Women’s Day'],'20-11':['Nhà giáo Việt Nam','Teachers’ Day'],'24-12':['Đêm Giáng sinh','Christmas Eve'],'25-12':['Giáng sinh','Christmas']};
 const LUN={'1-1':['Mùng 1 Tết','Lunar New Year',1],'2-1':['Mùng 2 Tết','Tet, day 2',1],'3-1':['Mùng 3 Tết','Tet, day 3',1],'4-1':['Mùng 4 Tết','Tet, day 4',1],'5-1':['Mùng 5 Tết','Tet, day 5',1],'15-1':['Rằm tháng Giêng','Lantern Festival'],'10-3':['Giỗ Tổ Hùng Vương','Hung Kings’ Festival',1],'15-4':['Phật đản','Vesak'],'5-5':['Tết Đoan Ngọ','Duanwu'],'15-7':['Vu Lan','Ullambana'],'15-8':['Tết Trung thu','Mid-Autumn Festival'],'23-12':['Ông Táo chầu trời','Kitchen Gods Day']};
 const LANG={
- vi:{wl:['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'],ws:['CN','T2','T3','T4','T5','T6','T7'],lunar:'Âm lịch',today:'Hôm nay',day:'Ngày',month:'tháng',leap:'nhuận',off:'Nghỉ',hd:'Giờ hoàng đạo',good:'Nên làm',bad:'Không nên',ref:'Chỉ mang tính tham khảo · Trực',soon:'Sắp có',cal:'Lịch & nhật ký',wea:'Thời tiết',yr:'Lễ trong năm',cal2:'Lịch tháng',lich:'Lịch',nk:'Nhật ký',yest:'Hôm qua',speak:'Nói',hint_l:'Nói ngày, giờ, nội dung. Ví dụ: ngày mai 8 giờ họp',hint_n:'Nói ngày, giờ, nội dung. Ví dụ: hôm qua 5 giờ chiều đi chợ',nomic:'Thiết bị không hỗ trợ giọng nói',micerr:'Không nghe được. Cần mạng và quyền micro',alarm:'Báo thức đúng giờ',set:'Cài đặt',remind:'Nhắc trước khi có lịch',before:'Báo trước (phút)',test:'Thử thông báo',nnote:'Thông báo và báo thức chỉ hoạt động khi ứng dụng đang mở hoặc chạy nền.',done:'Xong',upcoming:'Sắp tới',snz:'5 phút',stop:'Tắt',tom:'Ngày mai',week:'7 ngày tới',allday:'Cả ngày',all:'Tất cả',ph:'Nội dung…',date:'Ngày',time:'Thêm giờ',from:'Từ ngày',to:'Đến ngày',gal:'Ảnh',cam:'Chụp',save:'Lưu',delq:'Xóa mục này?',need:'Nhập nội dung',empty:'Chưa có lịch, nhật ký',r_none:'Không lặp',r_day:'Lặp hàng ngày',r_week:'Lặp hàng tuần',r_month:'Lặp hàng tháng',r_year:'Lặp hàng năm'},
- en:{wl:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ws:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],lunar:'Lunar',today:'Today',day:'Day',month:'month',leap:'leap',off:'Day off',hd:'Auspicious hours',good:'Good for',bad:'Avoid',ref:'For reference only · Trực',soon:'Coming soon',cal:'Calendar & diary',wea:'Weather',yr:'Holidays this year',cal2:'Month view',lich:'Event',nk:'Diary',yest:'Yesterday',speak:'Speak',hint_l:'Say date, time, content. E.g. tomorrow 8 am meeting',hint_n:'Say date, time, content. E.g. yesterday 5 pm shopping',nomic:'Voice input not supported',micerr:'Could not listen. Needs network and mic permission',alarm:'Alarm at time',set:'Settings',remind:'Remind before events',before:'Minutes before',test:'Test notification',nnote:'Notifications and alarms work only while the app is open or in the background.',done:'Done',upcoming:'Upcoming',snz:'5 min',stop:'Stop',tom:'Tomorrow',week:'Next 7 days',allday:'All day',all:'All',ph:'Content…',date:'Date',time:'Add time',from:'From',to:'To',gal:'Photos',cam:'Camera',save:'Save',delq:'Delete this item?',need:'Enter some content',empty:'Nothing yet',r_none:'No repeat',r_day:'Repeat daily',r_week:'Repeat weekly',r_month:'Repeat monthly',r_year:'Repeat yearly'}
+ vi:{wl:['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'],ws:['CN','T2','T3','T4','T5','T6','T7'],lunar:'Âm lịch',today:'Hôm nay',day:'Ngày',month:'tháng',leap:'nhuận',off:'Nghỉ',hd:'Giờ hoàng đạo',good:'Nên làm',bad:'Không nên',ref:'Chỉ mang tính tham khảo · Trực',soon:'Sắp có',cal:'Lịch & nhật ký',wea:'Thời tiết',yr:'Lễ trong năm',cal2:'Lịch tháng',lich:'Lịch',nk:'Nhật ký',yest:'Hôm qua',l1:'khả năng mưa',l2:'gió mạnh nhất',l3:'độ ẩm',l4:'chỉ số không khí (chỉ có dự báo cho khoảng 7 ngày đầu)',yourloc:'Vị trí của bạn',add:'Thêm',updated:'cập nhật lúc',stale:'dữ liệu cũ',feels:'cảm giác như',hum:'Độ ẩm',wind:'Gió',cloud:'Mây che phủ',rainmm:'Lượng mưa',aqi:'Không khí',h24:'Theo giờ · 24 giờ tới (từ ',tabt:'Nhiệt độ',tabr:'Khả năng mưa',tabw:'Gió (km/h)',d10:'10 ngày tới (bấm vào một ngày để xem theo giờ)',c10:'Đồ thị nhiệt độ và khả năng mưa',hi:'Cao nhất',lo:'Thấp nhất',rainp:'Khả năng mưa',na:'Chưa có',todayS:'Nay',nodata:'Chưa có dữ liệu thời tiết. Cần mạng ít nhất một lần.',loading:'Đang tải…',searchc:'Tìm thành phố…',nores:'Không tìm thấy',neednet:'Cần kết nối mạng để tìm',nogps:'Không lấy được vị trí',wview:'Xem thời tiết',share:'Chia sẻ',qnote:'Quét bằng ứng dụng này để nhập. Ảnh không được chia sẻ.',scan:'Quét mã QR',scanhint:'Đưa mã QR vào khung',badqr:'Mã QR không hợp lệ',imported:'Đã quét. Kiểm tra rồi lưu',dup:'Đã có mục trùng nội dung, ngày, giờ. Vẫn lưu?',toolong:'Nội dung quá dài để tạo mã QR',nocam:'Không mở được camera. Hãy cấp quyền hoặc chọn ảnh',nofind:'Không tìm thấy mã QR trong ảnh',speak:'Nói',hint_l:'Nói ngày, giờ, nội dung. Ví dụ: ngày mai 8 giờ họp',hint_n:'Nói ngày, giờ, nội dung. Ví dụ: hôm qua 5 giờ chiều đi chợ',nomic:'Thiết bị không hỗ trợ giọng nói',micerr:'Không nghe được. Cần mạng và quyền micro',alarm:'Báo thức đúng giờ',set:'Cài đặt',remind:'Nhắc trước khi có lịch',before:'Báo trước (phút)',test:'Thử thông báo',nnote:'Thông báo và báo thức chỉ hoạt động khi ứng dụng đang mở hoặc chạy nền.',done:'Xong',upcoming:'Sắp tới',snz:'5 phút',stop:'Tắt',tom:'Ngày mai',week:'7 ngày tới',allday:'Cả ngày',all:'Tất cả',ph:'Nội dung…',date:'Ngày',time:'Thêm giờ',from:'Từ ngày',to:'Đến ngày',gal:'Ảnh',cam:'Chụp',save:'Lưu',delq:'Xóa mục này?',need:'Nhập nội dung',empty:'Chưa có lịch, nhật ký',r_none:'Không lặp',r_day:'Lặp hàng ngày',r_week:'Lặp hàng tuần',r_month:'Lặp hàng tháng',r_year:'Lặp hàng năm'},
+ en:{wl:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ws:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],lunar:'Lunar',today:'Today',day:'Day',month:'month',leap:'leap',off:'Day off',hd:'Auspicious hours',good:'Good for',bad:'Avoid',ref:'For reference only · Trực',soon:'Coming soon',cal:'Calendar & diary',wea:'Weather',yr:'Holidays this year',cal2:'Month view',lich:'Event',nk:'Diary',yest:'Yesterday',l1:'rain chance',l2:'max wind',l3:'humidity',l4:'air quality index (forecast only for about the first 7 days)',yourloc:'Your location',add:'Add',updated:'updated',stale:'old data',feels:'feels like',hum:'Humidity',wind:'Wind',cloud:'Cloud cover',rainmm:'Rainfall',aqi:'Air quality',h24:'Hourly · next 24h (from ',tabt:'Temp',tabr:'Rain chance',tabw:'Wind (km/h)',d10:'Next 10 days (tap a day for hourly)',c10:'Temperature and rain chance',hi:'High',lo:'Low',rainp:'Rain chance',na:'N/A',todayS:'Now',nodata:'No weather data yet. Needs network at least once.',loading:'Loading…',searchc:'Search city…',nores:'Not found',neednet:'Network needed to search',nogps:'Location unavailable',wview:'Weather',share:'Share',qnote:'Scan with this app to import. Photos are not shared.',scan:'Scan QR',scanhint:'Point at a QR code',badqr:'Invalid QR code',imported:'Scanned. Review and save',dup:'A duplicate exists (content, date, time). Save anyway?',toolong:'Too long for a QR code',nocam:'Cannot open camera. Grant permission or pick an image',nofind:'No QR code found in the image',speak:'Speak',hint_l:'Say date, time, content. E.g. tomorrow 8 am meeting',hint_n:'Say date, time, content. E.g. yesterday 5 pm shopping',nomic:'Voice input not supported',micerr:'Could not listen. Needs network and mic permission',alarm:'Alarm at time',set:'Settings',remind:'Remind before events',before:'Minutes before',test:'Test notification',nnote:'Notifications and alarms work only while the app is open or in the background.',done:'Done',upcoming:'Upcoming',snz:'5 min',stop:'Stop',tom:'Tomorrow',week:'Next 7 days',allday:'All day',all:'All',ph:'Content…',date:'Date',time:'Add time',from:'From',to:'To',gal:'Photos',cam:'Camera',save:'Save',delq:'Delete this item?',need:'Enter some content',empty:'Nothing yet',r_none:'No repeat',r_day:'Repeat daily',r_week:'Repeat weekly',r_month:'Repeat monthly',r_year:'Repeat yearly'}
 };
 let lang=localStorage.lang||'vi';
 const L=()=>LANG[lang],t=k=>L()[k]??k,li=lang=>lang=='vi'?0:1,p2=n=>String(n).padStart(2,'0'),$=s=>document.querySelector(s);
 
-const IC={cal:'<path d="M7 2v3M17 2v3M3 9h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>',prev:'<path d="M15 18l-6-6 6-6"/>',next:'<path d="M9 18l6-6-6-6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',ok:'<path d="M5 13l4 4L19 7"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',book:'<path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM4 17a3 3 0 0 1 3-3h12"/>',img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/>',rep:'<path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',plus:'<path d="M12 5v14M5 12h14"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>',qr:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v7h-4M14 21v-1"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>'};
+const IC={cal:'<path d="M7 2v3M17 2v3M3 9h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>',prev:'<path d="M15 18l-6-6 6-6"/>',next:'<path d="M9 18l6-6-6-6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',ok:'<path d="M5 13l4 4L19 7"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',book:'<path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM4 17a3 3 0 0 1 3-3h12"/>',img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/>',rep:'<path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',plus:'<path d="M12 5v14M5 12h14"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>',qr:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v7h-4M14 21v-1"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/>',dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',pin:'<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>'};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24">${IC[k]}</svg>`;
 const FLAG={vi:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#da251d"/><path fill="#ff0" d="M15 4l1.8 5.5h5.7l-4.6 3.4 1.8 5.4-4.7-3.3-4.7 3.3 1.8-5.4-4.6-3.4h5.7z"/></svg>',en:'<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></svg>'};
 
@@ -187,8 +234,8 @@ function renderHome(){
  const T=today(),I=info(T.d,T.m,T.y),dt=new Date(T.y,T.m-1,T.d);
  $('#dateBtn').innerHTML=ic('cal')+`<span>${L().wl[dt.getDay()]} ${p2(T.d)}/${p2(T.m)} · ${t('lunar')} ${I.ld}/${I.lm}</span>`;
  $('#home').innerHTML=`<section class="card" id="ag"></section>
-  <div class="card soon">${ic('sun')}<span>${t('wea')}</span><span style="margin-left:auto">${t('soon')}</span></div>`;
- renderAg();$('#fvi').innerHTML=FLAG.vi;$('#fen').innerHTML=FLAG.en;
+  <div id="wx"></div>`;
+ renderAg();renderW();$('#fvi').innerHTML=FLAG.vi;$('#fen').innerHTML=FLAG.en;
  $('#fvi').classList.toggle('on',lang=='vi');$('#fen').classList.toggle('on',lang=='en');
  $('#tdy').innerHTML=ic('target')+`<span>${t('today')}</span>`;
  $('#yr').title=t('yr');document.documentElement.lang=lang;
@@ -254,9 +301,9 @@ function openList(){
 function renderList(){const a=$('#lf').value,b=$('#lt').value;$('#lst').innerHTML=a&&b?listHtml(a,b,AL.type):''}
 function refresh(){renderAg();if(!$('#modal').hidden)renderModal();if(!$('#lm').hidden)renderList()}
 
-function openForm(e,k){
+function openForm(e,k,pre){
  F=e?{...e,imgs:[...(e.imgs||[])],hasT:!!e.time,edit:1}:{alarm:false,id:Date.now()+Math.random().toString(36).slice(2,6),type:'lich',text:'',date:k||tk(),time:'',hasT:false,rep:'none',from:'',to:'',imgs:[]};
- renderForm();$('#fm').hidden=false}
+ if(pre)Object.assign(F,pre);renderForm();$('#fm').hidden=false}
 function read(){if(!$('#fText'))return;F.text=$('#fText').value;F.date=$('#fDate').value;F.time=$('#fTime')?$('#fTime').value:'';F.rep=$('#fRep')?$('#fRep').value:'none';F.from=$('#fFrom')?$('#fFrom').value:'';F.to=$('#fTo')?$('#fTo').value:'';F.alarm=$('#fAl')?$('#fAl').checked:false}
 function setType(v){read();F.type=v;if(v=='nk'){F.rep='none';if(F.date>tk())F.date=tk();if(!F.hasT){F.hasT=true;F.time=nowT()}}renderForm()}
 function renderForm(){const nk=F.type=='nk';
@@ -270,15 +317,17 @@ function renderForm(){const nk=F.type=='nk';
  ${F.rep!='none'?`<div class="two"><label>${t('from')}<input type="date" id="fFrom" value="${F.from}"></label><label>${t('to')}<input type="date" id="fTo" value="${F.to}"></label></div>`:''}`}
  <div class="ph">${F.imgs.map((s,j)=>`<span class="th"><img src="${s}" alt=""><button data-a="rmimg" data-v="${j}">${ic('x')}</button></span>`).join('')}</div>
  <div class="two"><button class="btn" data-a="pick">${ic('img')}${t('gal')}</button><button class="btn" data-a="cam">${ic('camera')}${t('cam')}</button></div></div>
- <div class="mf">${F.edit&&!nk?`<button data-a="tonk" title="${t('nk')}">${ic('book')}<span>${t('nk')}</span></button>`:''}${F.edit?`<button data-a="fdel">${ic('trash')}</button>`:''}<button data-a="fx">${ic('x')}</button><button class="on" data-a="save">${ic('ok')}<span>${t('save')}</span></button></div></div>`}
+ <div class="mf">${F.edit&&!nk?`<button data-a="tonk" title="${t('nk')}">${ic('book')}<span>${t('nk')}</span></button>`:''}${F.edit?`<button data-a="share">${ic('share')}</button>`:''}${F.edit?`<button data-a="fdel">${ic('trash')}</button>`:''}<button data-a="fx">${ic('x')}</button><button class="on" data-a="save">${ic('ok')}<span>${t('save')}</span></button></div></div>`}
 function save(){read();const e={...F};e.alarm=!!(e.hasT&&e.type=='lich'&&e.alarm);delete e.edit;delete e.hasT;e.text=e.text.trim();
  if(!e.text||!e.date)return toast(t('need'));
+ if(EV.some(x=>x.id!=e.id&&x.date==e.date&&(x.time||'')==(e.time||'')&&x.text.trim().toLowerCase()==e.text.toLowerCase())&&!confirm(t('dup')))return;
  if(e.type=='nk'||e.rep=='none'){e.rep='none';e.from=e.to=''}
  if(e.time&&e.type=='lich')askPerm();
  putEv(e).then(()=>{$('#fm').hidden=true;refresh()}).catch(()=>toast('Lỗi lưu / Save error'))}
 function addImgs(files){[...files].slice(0,24-F.imgs.length).forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);read();F.imgs.push(c.toDataURL('image/jpeg',.72));renderForm()};im.src=r.result};r.readAsDataURL(f)})}
 function act(a,v,el){switch(a){
- case'cal':openModal(today(),'diary');break;case'qr':toast(t('soon'));break;case'list':openList();break;
+ case'cal':openModal(today(),'diary');break;case'qr':openScan();break;case'scx':stopScan();break;case'qimg':$('#fQr').click();break;case'qx':$('#qm').hidden=true;break;case'qsh':shareQR();break;case'qdl':saveQR();break;
+ case'share':read();if(!F.text.trim())toast(t('need'));else openQR(F);break;case'list':openList();break;
  case'add':openForm(null,el.dataset.k);break;case'tab':tab=v;renderAg();break;
  case'fx':$('#fm').hidden=true;break;case'lx':$('#lm').hidden=true;break;
  case'ltype':AL.type=v;document.querySelectorAll('#lm .seg button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));renderList();break;
@@ -286,6 +335,13 @@ function act(a,v,el){switch(a){
  case'rmimg':read();F.imgs.splice(+v,1);renderForm();break;
  case'pick':$('#fGal').click();break;case'cam':$('#fCam').click();break;
  case'fdel':if(confirm(t('delq')))delEv(F.id).then(()=>{$('#fm').hidden=true;refresh()});break;
+ case'wsel':if(Date.now()-(WS.dragged||0)<500)break;WS.sel=el.dataset.id;WS.day=0;renderW();{const c=wsel();if(c)loadW(c,el.dataset.id=='gps');if(el.dataset.id=='gps')wGps()}break;
+ case'wdel':WS.city=WS.city.filter(c=>c.id!=el.dataset.id);wSave();if(WS.sel==el.dataset.id)WS.sel=WS.gps?'gps':(WS.city[0]||{}).id;renderW();{const c=wsel();if(c)loadW(c)}break;
+ case'wadd':openCity();break;case'cx':$('#cm').hidden=true;break;
+ case'wtab':WS.tab=v;renderW();break;case'wday':WS.day=+v;renderW();break;
+ case'wopen':$('#wv').hidden=false;renderW();break;case'wback':$('#wv').hidden=true;WS.day=0;renderW();break;
+ case'cpre':{const x=PRE[+el.dataset.i];addCity({name:x[0],full:x[0],lat:x[1],lon:x[2]});break}
+ case'cpick':{const x=CR[+el.dataset.i];addCity({name:x.name,full:[x.name,x.admin1,x.country].filter(Boolean).join(', '),lat:x.latitude,lon:x.longitude});break}
  case'save':save();break;
  case'mic':mic();break;case'sx':saveSet();$('#sm').hidden=true;break;case'ntest':askPerm();notify(t('test'),'OK');break;
  case'astop':stopAlarm();break;case'snz':{const x=AE;stopAlarm();setTimeout(()=>ring(x),300000);break}}}
@@ -383,8 +439,276 @@ function ring(e){AE=e;notify(t('alarm'),e.time+' · '+e.text);clearInterval(AI);
  $('#al').innerHTML=`<div class="sheet" style="border-radius:20px;margin:auto;padding:18px;text-align:center"><div style="font-size:2.6em;color:var(--acc)">${ic('bell')}</div><h3>${e.time}</h3><p>${esc(e.text)}</p><div class="mf" style="justify-content:center;border:0"><button data-a="snz">${ic('clock')}<span>${t('snz')}</span></button><button class="on" data-a="astop">${ic('x')}<span>${t('stop')}</span></button></div></div>`;$('#al').hidden=false}
 function stopAlarm(){clearInterval(AI);$('#al').hidden=true}
 setInterval(tick,15000);
+//#QR
+const QEC=[10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28];
+const QNB=[1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49];
+const QM=[(x,y)=>(x+y)%2==0,(x,y)=>y%2==0,(x,y)=>x%3==0,(x,y)=>(x+y)%3==0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2==0,(x,y)=>x*y%2+x*y%3==0,(x,y)=>(x*y%2+x*y%3)%2==0,(x,y)=>((x+y)%2+x*y%3)%2==0];
+const EXP=new Uint8Array(512),LOG=new Uint8Array(256);
+{let x=1;for(let i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=285}for(let i=255;i<512;i++)EXP[i]=EXP[i-255]}
+const gm=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0,gd=(a,b)=>a?EXP[LOG[a]+255-LOG[b]]:0;
+const qrRaw=v=>{let r=(16*v+128)*v+64;if(v>=2){const k=Math.floor(v/7)+2;r-=(25*k-10)*k-55;if(v>=7)r-=36}return r};
+const qrData=v=>Math.floor(qrRaw(v)/8)-QEC[v-1]*QNB[v-1];
+const fmtBits=m=>{let r=m;for(let i=0;i<10;i++)r=(r<<1)^((r>>9)*0x537);return(m<<10|r)^0x5412};
+function drawFmt(set,n,mask){const b=fmtBits(mask),g=i=>((b>>i)&1)==1;
+ for(let i=0;i<6;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+ for(let i=0;i<8;i++)set(n-1-i,8,g(i));for(let i=8;i<15;i++)set(8,n-15+i,g(i));set(8,n-8,true)}
+function qrBase(v){const n=v*4+17,m=[],f=[];for(let i=0;i<n;i++){m.push(new Array(n).fill(false));f.push(new Array(n).fill(false))}
+ const set=(x,y,b)=>{m[y][x]=b;f[y][x]=true};
+ for(let i=0;i<n;i++){set(6,i,i%2==0);set(i,6,i%2==0)}
+ const fd=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),x=cx+dx,y=cy+dy;if(x>=0&&x<n&&y>=0&&y<n)set(x,y,d!=2&&d!=4)}};
+ fd(3,3);fd(n-4,3);fd(3,n-4);
+ const al=v==1?[]:(()=>{const k=Math.floor(v/7)+2,st=v==32?26:Math.ceil((v*4+4)/(k*2-2))*2,r=[6];for(let p=n-7;r.length<k;p-=st)r.splice(1,0,p);return r})();
+ al.forEach((cy,i)=>al.forEach((cx,j)=>{if((i==0&&j==0)||(i==0&&j==al.length-1)||(i==al.length-1&&j==0))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(cx+dx,cy+dy,Math.max(Math.abs(dx),Math.abs(dy))!=1)}));
+ drawFmt(set,n,0);
+ if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>11)*0x1F25);const b=v<<12|r;for(let i=0;i<18;i++){const bit=((b>>i)&1)==1,a=n-11+i%3,c=Math.floor(i/3);set(a,c,bit);set(c,a,bit)}}
+ return{n,m,f}}
+function rsDiv(d){const r=new Array(d).fill(0);r[d-1]=1;let root=1;for(let i=0;i<d;i++){for(let j=0;j<d;j++){r[j]=gm(r[j],root);if(j+1<d)r[j]^=r[j+1]}root=gm(root,2)}return r}
+function rsRem(data,div){const r=div.map(()=>0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=gm(c,f))}return r}
+function qrInter(data,v){const nb=QNB[v-1],el=QEC[v-1],raw=Math.floor(qrRaw(v)/8),ns=nb-raw%nb,sl=Math.floor(raw/nb),div=rsDiv(el),bl=[];
+ for(let i=0,k=0;i<nb;i++){const dat=data.slice(k,k+sl-el+(i<ns?0:1));k+=dat.length;const ec=rsRem(dat,div);if(i<ns)dat.push(0);bl.push(dat.concat(ec))}
+ const out=[];for(let i=0;i<bl[0].length;i++)bl.forEach((b,j)=>{if(i!=sl-el||j>=ns)out.push(b[i])});return out}
+function qrPen(m,n){let p=0,d=0;
+ for(let a=0;a<n;a++){for(let row=0;row<2;row++){let run=1,pv=null;for(let b=0;b<n;b++){const c=row?m[b][a]:m[a][b];if(c===pv){run++;if(run==5)p+=3;else if(run>5)p++}else{run=1;pv=c}}}
+  for(let row=0;row<2;row++)for(let b=0;b+10<n;b++){let x=0,y=0;for(let i=0;i<11;i++){const c=(row?m[b+i][a]:m[a][b+i])?1:0;x=x<<1|c;y|=c<<i}if(x==0x5D0||x==0x05D||y==0x5D0||y==0x05D)p+=40}
+  for(let b=0;b<n;b++){if(m[a][b])d++;if(a<n-1&&b<n-1&&m[a][b]==m[a+1][b]&&m[a][b]==m[a][b+1]&&m[a][b]==m[a+1][b+1])p+=3}}
+ return p+Math.floor(Math.abs(d*20-n*n*10)/(n*n))*10}
+function qrMake(text){
+ const by=[...new TextEncoder().encode(text)];let v=1;
+ for(;v<=40;v++)if(4+(v<=9?8:16)+by.length*8<=qrData(v)*8)break;if(v>40)return null;
+ const bits=[],put=(x,l)=>{for(let i=l-1;i>=0;i--)bits.push((x>>i)&1)};
+ put(4,4);put(by.length,v<=9?8:16);by.forEach(b=>put(b,8));
+ const cap=qrData(v)*8;put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);
+ for(let p=0xEC;bits.length<cap;p^=0xFD)put(p,8);
+ const data=[];for(let i=0;i<bits.length;i+=8){let x=0;for(let j=0;j<8;j++)x=x<<1|bits[i+j];data.push(x)}
+ const cw=qrInter(data,v),base=qrBase(v),n=base.n;let k=0;
+ for(let r=n-1;r>=1;r-=2){if(r==6)r=5;for(let vt=0;vt<n;vt++)for(let j=0;j<2;j++){const x=r-j,y=((r+1)&2)==0?n-1-vt:vt;if(!base.f[y][x]&&k<cw.length*8){base.m[y][x]=((cw[k>>3]>>(7-(k&7)))&1)==1;k++}}}
+ let best=null,bp=1e9;
+ for(let mk=0;mk<8;mk++){const m=base.m.map(r=>r.slice());for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!base.f[y][x]&&QM[mk](x,y))m[y][x]=!m[y][x];
+  drawFmt((x,y,b)=>{m[y][x]=b},n,mk);const p=qrPen(m,n);if(p<bp){bp=p;best=m}}
+ return{n,m:best}}
+function rsFix(b,ne){const n=b.length,S=[];let bad=false;
+ for(let i=0;i<ne;i++){let s=0;for(let j=0;j<n;j++)s=gm(s,EXP[i])^b[j];S.push(s);if(s)bad=true}
+ if(!bad)return true;
+ let C=[1],Bp=[1],L=0,m=1,bb=1;
+ for(let i=0;i<ne;i++){let d=S[i];for(let j=1;j<=L;j++)d^=gm(C[j]||0,S[i-j]);
+  if(!d){m++;continue}
+  const T=C.slice(),co=gd(d,bb);while(C.length<Bp.length+m)C.push(0);
+  for(let j=0;j<Bp.length;j++)C[j+m]^=gm(co,Bp[j]);
+  if(2*L<=i){L=i+1-L;Bp=T;bb=d;m=1}else m++}
+ if(L*2>ne)return false;
+ const pos=[];for(let k=0;k<n;k++){let v=0;for(let j=0;j<C.length;j++)v^=gm(C[j],EXP[((255-k)%255*j)%255]);if(!v)pos.push(k)}
+ if(pos.length!=L)return false;
+ const O=[];for(let i=0;i<L;i++){let v=0;for(let j=0;j<=i;j++)v^=gm(C[j]||0,S[i-j]);O.push(v)}
+ for(const k of pos){const lx=(255-k)%255;let o=0,dl=0;
+  for(let j=0;j<O.length;j++)o^=gm(O[j],EXP[(lx*j)%255]);
+  for(let j=1;j<C.length;j+=2)dl^=gm(C[j],EXP[(lx*(j-1))%255]);
+  if(!dl)return false;b[n-1-k]^=gm(EXP[k%255],gd(o,dl))}
+ return true}
+function qrRead(M,v){const n=v*4+17,f=qrBase(v).f,g=(x,y)=>M[y][x]?1:0,pa=[],pb=[];
+ for(let i=0;i<15;i++){pa.push(i<6?[8,i]:i==6?[8,7]:i==7?[8,8]:i==8?[7,8]:[14-i,8]);pb.push(i<8?[n-1-i,8]:[8,n-15+i])}
+ const rd=P=>P.reduce((a,p,i)=>a|g(p[0],p[1])<<i,0),pc=x=>{let c=0;for(;x;x&=x-1)c++;return c},A=rd(pa),B=rd(pb);
+ let mk=-1,bd=4;for(let k=0;k<8;k++){const c=fmtBits(k),d=Math.min(pc(c^A),pc(c^B));if(d<bd){bd=d;mk=k}}
+ if(mk<0)return null;
+ const raw=Math.floor(qrRaw(v)/8),cw=new Array(raw).fill(0);let k=0;
+ for(let r=n-1;r>=1;r-=2){if(r==6)r=5;for(let vt=0;vt<n;vt++)for(let j=0;j<2;j++){const x=r-j,y=((r+1)&2)==0?n-1-vt:vt;if(!f[y][x]&&k<raw*8){cw[k>>3]|=(g(x,y)^(QM[mk](x,y)?1:0))<<(7-(k&7));k++}}}
+ const nb=QNB[v-1],el=QEC[v-1],ns=nb-raw%nb,sl=Math.floor(raw/nb),bl=[];for(let j=0;j<nb;j++)bl.push([]);
+ let p=0;for(let i=0;i<=sl;i++)for(let j=0;j<nb;j++)if(i!=sl-el||j>=ns)bl[j].push(cw[p++]);
+ const out=[];for(const b of bl){if(!rsFix(b,el))return null;out.push(...b.slice(0,b.length-el))}
+ let bi=0;const rb=l=>{let x=0;for(let i=0;i<l;i++){x=x<<1|((out[bi>>3]>>(7-(bi&7)))&1);bi++}return x};
+ if(rb(4)!=4)return null;const len=rb(v<=9?8:16);if(bi+len*8>out.length*8)return null;
+ const by=[];for(let i=0;i<len;i++)by.push(rb(8));try{return new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(by))}catch(e){return null}}
+function qrBin(img){const w=img.width,h=img.height,d=img.data,g=new Float32Array(w*h),I=new Float64Array((w+1)*(h+1));
+ for(let i=0;i<w*h;i++)g[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
+ for(let y=0;y<h;y++){let s=0;for(let x=0;x<w;x++){s+=g[y*w+x];I[(y+1)*(w+1)+x+1]=I[y*(w+1)+x+1]+s}}
+ const r=Math.max(12,Math.round(Math.min(w,h)/8)),B=new Uint8Array(w*h);
+ for(let y=0;y<h;y++){const y0=Math.max(0,y-r),y1=Math.min(h,y+r+1);for(let x=0;x<w;x++){const x0=Math.max(0,x-r),x1=Math.min(w,x+r+1),a=(y1-y0)*(x1-x0),s=I[y1*(w+1)+x1]-I[y0*(w+1)+x1]-I[y1*(w+1)+x0]+I[y0*(w+1)+x0];B[y*w+x]=g[y*w+x]*a<s*.9+2*a?1:0}}
+ return B}
+function qrFind(B,w,h){const C=[],ok=(c,ms)=>[1,1,3,1,1].every((e,i)=>Math.abs(c[i]-e*ms)<(e==3?1.2:.65)*ms);
+ const add=(x,y,ms)=>{for(const c of C)if(Math.hypot(c.x-x,c.y-y)<Math.max(c.ms,ms)*5){c.x=(c.x*c.n+x)/(c.n+1);c.y=(c.y*c.n+y)/(c.n+1);c.ms=(c.ms*c.n+ms)/(c.n+1);c.n++;return}C.push({x,y,ms,n:1})};
+ const vc=(x,y,ms)=>{x=Math.round(x);const P=yy=>B[yy*w+x],c=[0,0,0,0,0];let i=y;
+  while(i>=0&&P(i)){c[2]++;i--}if(i<0)return 0;while(i>=0&&!P(i)){c[1]++;i--}if(i<0)return 0;while(i>=0&&P(i)){c[0]++;i--}
+  const up=c[2];i=y+1;while(i<h&&P(i)){c[2]++;i++}if(i>=h)return 0;while(i<h&&!P(i)){c[3]++;i++}if(i>=h)return 0;while(i<h&&P(i)){c[4]++;i++}
+  const t=c[0]+c[1]+c[2]+c[3]+c[4];if(!ok(c,t/7)||Math.abs(t-7*ms)>ms*2.5)return 0;return{cy:y-up+1+c[2]/2,ms:t/7}};
+ for(let y=0;y<h;y++){const rn=[];let s=0,cur=B[y*w];
+  for(let x=1;x<=w;x++){const v=x<w?B[y*w+x]:1-cur;if(v!=cur){rn.push([s,x-s,cur]);s=x;cur=v}}
+  for(let i=0;i+4<rn.length;i++){if(!rn[i][2])continue;const c=rn.slice(i,i+5).map(r=>r[1]),ms=(c[0]+c[1]+c[2]+c[3]+c[4])/7;
+   if(ok(c,ms)){const cx=rn[i+2][0]+rn[i+2][1]/2,r=vc(cx,y,ms);if(r)add(cx,r.cy,(ms+r.ms)/2)}}}
+ return C}
+function qrTriple(C){C=C.filter(c=>c.n>=2).sort((a,b)=>b.n-a.n).slice(0,7);let best=null,bs=9;
+ for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++)for(let k=j+1;k<C.length;k++){const T=[C[i],C[j],C[k]];
+  for(let a=0;a<3;a++){const A=T[a],B=T[(a+1)%3],D=T[(a+2)%3],d1=Math.hypot(B.x-A.x,B.y-A.y),d2=Math.hypot(D.x-A.x,D.y-A.y),d3=Math.hypot(B.x-D.x,B.y-D.y);
+   const sc=Math.abs(d1-d2)/Math.max(d1,d2)+Math.abs(d3-Math.hypot(d1,d2))/d3,mr=Math.max(A.ms,B.ms,D.ms)/Math.min(A.ms,B.ms,D.ms);
+   if(sc<bs&&sc<.3&&mr<1.6){bs=sc;best=[A,B,D]}}}
+ if(!best)return null;let[A,B,D]=best;if((B.x-A.x)*(D.y-A.y)-(B.y-A.y)*(D.x-A.x)<0)[B,D]=[D,B];return[A,B,D]}
+const run5=(B,w,h,x,y,dx,dy)=>{const at=i=>{const a=x+dx*i,b=y+dy*i;return a>=0&&b>=0&&a<w&&b<h?B[b*w+a]:-1},c0=at(0),sd=s=>{let i=0,hf=0,r1=0,r2=0;while(at(s*i)===c0){hf++;i++}if(at(s*i)<0)return 0;while(at(s*i)===1-c0){r1++;i++}if(at(s*i)<0)return 0;while(at(s*i)===c0){r2++;i++}return[hf,r1,r2]},p=sd(1),m=sd(-1);
+ return p&&m?{c:[m[2],m[1],p[0]+m[0]-1,p[1],p[2]],o:(p[0]-m[0])/2}:null};
+function qrAlign(B,w,h,px,py,ms){const r=Math.round(ms*5);let best=null,bd=1e9;
+ const ok=c=>[1,2,3].every(i=>Math.abs(c[i]-ms)<ms*.5)&&c[0]>ms*.5&&c[4]>ms*.5;
+ for(let y=Math.round(py-r);y<=py+r;y++)for(let x=Math.round(px-r);x<=px+r;x++){if(x<0||y<0||x>=w||y>=h||!B[y*w+x])continue;
+  const a=run5(B,w,h,x,y,1,0);if(!a||!ok(a.c))continue;const b=run5(B,w,h,x,y,0,1);if(!b||!ok(b.c))continue;
+  const cx=x+a.o+.5,cy=y+b.o+.5,d=Math.hypot(cx-px,cy-py);if(d<bd){bd=d;best=[cx,cy]}}
+ return best}
+function homog(src,dst){const A=[],b=[];for(let i=0;i<4;i++){const[x,y]=src[i],[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}
+ for(let i=0;i<8;i++){let p=i;for(let r=i+1;r<8;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];
+  for(let r=0;r<8;r++)if(r!=i){const f=A[r][i]/A[i][i];for(let c=i;c<8;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}
+ const q=b.map((x,i)=>x/A[i][i]);return(x,y)=>{const k=q[6]*x+q[7]*y+1;return[(q[0]*x+q[1]*y+q[2])/k,(q[3]*x+q[4]*y+q[5])/k]}}
+function qrDecode(img){const w=img.width,h=img.height,B=qrBin(img),T=qrTriple(qrFind(B,w,h));if(!T)return null;
+ const[A,P,Q]=T,ms=(A.ms+P.ms+Q.ms)/3,dd=(Math.hypot(P.x-A.x,P.y-A.y)+Math.hypot(Q.x-A.x,Q.y-A.y))/2,v0=Math.round((dd/ms-10)/4);
+ for(const dv of[0,1,-1,2,-2]){const v=v0+dv;if(v<1||v>40)continue;const n=v*4+17,s=n-7,ux=(P.x-A.x)/s,uy=(P.y-A.y)/s,vx=(Q.x-A.x)/s,vy=(Q.y-A.y)/s;
+  let map=(c,r)=>[A.x+(c-3.5)*ux+(r-3.5)*vx,A.y+(c-3.5)*uy+(r-3.5)*vy];
+  if(v>=2){const g=map(n-6.5,n-6.5),al=qrAlign(B,w,h,g[0],g[1],dd/s);if(al)map=homog([[3.5,3.5],[n-3.5,3.5],[3.5,n-3.5],[n-6.5,n-6.5]],[[A.x,A.y],[P.x,P.y],[Q.x,Q.y],al])}
+  const at=(c,r)=>{const p=map(c,r),x=Math.floor(p[0]),y=Math.floor(p[1]);return x>=0&&y>=0&&x<w&&y<h?B[y*w+x]:0},M=[];
+  for(let r=0;r<n;r++){M.push([]);for(let c=0;c<n;c++)M[r].push(at(c+.5,r+.5)*2+at(c+.3,r+.5)+at(c+.7,r+.5)+at(c+.5,r+.3)+at(c+.5,r+.7)>=4)}
+  const o=qrRead(M,v);if(o!=null)return o}
+ return null}
+//#/QR
+
+/* ===== Bước 4: chia sẻ QR, quét QR ===== */
+//#PAY
+const payload=e=>'TTL1'+JSON.stringify({t:e.type,x:e.text,d:e.date,h:e.time||undefined,r:e.type=='lich'&&e.rep&&e.rep!='none'?e.rep:undefined,f:e.from||undefined,e:e.to||undefined,a:e.alarm?1:undefined});
+function parsePayload(s){if(typeof s!='string'||!s.startsWith('TTL1'))return null;
+ try{const o=JSON.parse(s.slice(4)),nk=o.t=='nk',D=/^\d{4}-\d\d-\d\d$/;if(!o.x||typeof o.x!='string')return null;
+  const rep=!nk&&['day','week','month','year'].includes(o.r)?o.r:'none',time=/^\d\d:\d\d$/.test(o.h||'')?o.h:'';
+  return{type:nk?'nk':'lich',text:o.x.slice(0,2000),date:D.test(o.d||'')?o.d:tk(),time,hasT:!!time,rep,from:rep!='none'&&D.test(o.f||'')?o.f:'',to:rep!='none'&&D.test(o.e||'')?o.e:'',alarm:!nk&&!!time&&!!o.a}}catch(e){return null}}
+//#/PAY
+let QB=null,QT='',SS=null,BD=null;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function openQR(e){const q=qrMake(payload(e));if(!q)return toast(t('toolong'),3000);
+ const sc=Math.max(4,Math.ceil(360/(q.n+8))),c=document.createElement('canvas');c.width=c.height=(q.n+8)*sc;
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';
+ for(let y=0;y<q.n;y++)for(let i=0;i<q.n;i++)if(q.m[y][i])x.fillRect((i+4)*sc,(y+4)*sc,sc,sc);
+ $('#qm').innerHTML=`<div class="sheet"><div class="mh"><span>${ic('qr')}${t('share')}</span><button data-a="qx">${ic('x')}</button></div><div class="fb" id="qb"><b>${esc(e.text.slice(0,80))}</b></div><div class="mf"><button data-a="qdl">${ic('dl')}</button><button class="on" data-a="qsh">${ic('share')}<span>${t('share')}</span></button></div></div>`;
+ $('#qb').appendChild(c);$('#qb').insertAdjacentHTML('beforeend',`<p class="mut sm">${t('qnote')}</p>`);
+ QB=null;QT=e.text;c.toBlob(b=>{QB=b});$('#qm').hidden=false}
+async function shareQR(){if(!QB)return;const f=new File([QB],'lich-qr.png',{type:'image/png'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:QT});else saveQR()}catch(e){}}
+function saveQR(){if(!QB)return;const a=document.createElement('a');a.href=URL.createObjectURL(QB);a.download='lich-qr.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+async function decCanvas(cv){let tx=null;
+ try{if(!BD&&'BarcodeDetector' in window)BD=new BarcodeDetector({formats:['qr_code']});if(BD){const r=await BD.detect(cv);if(r[0])tx=r[0].rawValue}}catch(e){}
+ return tx||qrDecode(cv.getContext('2d').getImageData(0,0,cv.width,cv.height))}
+function gotCode(tx){const p=parsePayload(tx);if(!p){toast(t('badqr'),2500);return false}stopScan();openForm(null,null,p);toast(t('imported'),3000);return true}
+async function openScan(){
+ $('#sc').innerHTML=`<div class="sheet"><div class="mh"><span>${ic('qr')}${t('scan')}</span><button data-a="scx">${ic('x')}</button></div><div class="fb" style="align-items:center"><div style="position:relative;width:100%;max-width:340px"><video id="scv" playsinline muted style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#000"></video><div style="position:absolute;inset:12%;border:3px solid var(--acc);border-radius:12px;pointer-events:none"></div></div><p class="mut sm">${t('scanhint')}</p></div><div class="mf"><button data-a="qimg">${ic('img')}<span>${t('gal')}</span></button><button data-a="scx">${ic('x')}</button></div></div>`;
+ $('#sc').hidden=false;
+ try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});if($('#sc').hidden){st.getTracks().forEach(k=>k.stop());return}
+  SS={st,on:true};const v=$('#scv');v.muted=true;v.srcObject=st;await v.play();scanLoop(SS)}catch(e){toast(t('nocam'),3500)}}
+function stopScan(){if(SS){SS.on=false;SS.st.getTracks().forEach(k=>k.stop());SS=null}$('#sc').hidden=true}
+async function scanLoop(me){const v=$('#scv'),cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+ while(me.on){await sleep(150);if(!me.on||!v.videoWidth)continue;
+  const s=Math.min(1,640/v.videoWidth);cv.width=Math.round(v.videoWidth*s);cv.height=Math.round(v.videoHeight*s);cx.drawImage(v,0,0,cv.width,cv.height);
+  const tx=await decCanvas(cv);if(tx){if(gotCode(tx))return;await sleep(1500)}}}
+$('#fQr').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const im=new Image();
+ im.onload=async()=>{const s=Math.min(1,1000/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);
+  cv.getContext('2d',{willReadFrequently:true}).drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(im.src);
+  const tx=await decCanvas(cv);if(!tx)toast(t('nofind'),3000);else gotCode(tx)};im.src=URL.createObjectURL(f)};
 
 
+
+/* ===== Bước 5: thời tiết ===== */
+//#WX
+let WS={sel:'gps',city:[],gps:null,day:0,tab:'t',data:{},busy:{}};
+try{WS.city=JSON.parse(localStorage.wcities||'[]');WS.gps=JSON.parse(localStorage.wgps||'null')}catch(e){}
+const tu=c=>localStorage.unit=='F'?c*9/5+32:c,tdeg=c=>Math.round(tu(c))+'°';
+const wkey=c=>(+c.lat).toFixed(2)+','+(+c.lon).toFixed(2);
+const wlist=()=>(WS.gps?[WS.gps]:[]).concat(WS.city);
+const wsel=()=>wlist().find(c=>c.id==WS.sel)||wlist()[0];
+const wSave=()=>{localStorage.wcities=JSON.stringify(WS.city)};
+function getD(c){const k=wkey(c);if(!WS.data[k]){try{const x=JSON.parse(localStorage['wc'+k]||'null');if(x)WS.data[k]=x}catch(e){}}return WS.data[k]}
+function wInfo(c,day){const i=lang=='vi'?1:2;let r;
+ if(c==0)r=['☀️','Nắng đẹp','Clear'];else if(c==1)r=['🌤️','Ít mây','Mostly clear'];else if(c==2)r=['⛅','Có mây','Partly cloudy'];else if(c==3)r=['☁️','Nhiều mây','Overcast'];
+ else if(c<50)r=['🌫️','Sương mù','Fog'];else if(c<60)r=['🌦️','Mưa phùn','Drizzle'];
+ else if(c<70)r=['🌧️',c>=65?'Mưa to':c>=63?'Mưa vừa':'Mưa nhỏ',c>=65?'Heavy rain':c>=63?'Rain':'Light rain'];
+ else if(c<80)r=['❄️','Tuyết','Snow'];else if(c<85)r=['🌦️','Mưa rào','Showers'];else if(c<90)r=['🌨️','Tuyết rơi','Snow showers'];else r=['⛈️','Dông','Thunderstorm'];
+ return[(c<=1&&day===0)?'🌙':r[0],r[i]]}
+const AQ=[[50,'Tốt','Good','#2e9b4f'],[100,'Trung bình','Moderate','#b8860b'],[150,'Kém','Unhealthy for some','#d9731a'],[200,'Xấu','Unhealthy','#c62828'],[300,'Rất xấu','Very unhealthy','#7b2d8e'],[1e9,'Nguy hại','Hazardous','#6d1b2b']];
+const aqiInfo=v=>{const a=AQ.find(x=>v<=x[0]);return[a[lang=='vi'?1:2],a[3]]};
+function chart(o){const W=360,H=o.H||84,pl=18,pr=18,pt=22,n=o.lab.length,bh=o.bh||28,bot=o.bars?H-28-bh-14:H-22,X=i=>n>1?pl+i*(W-pl-pr)/(n-1):W/2,
+ L2=o.lines,all=L2.flatMap(l=>l.v),mn=o.min!=null?o.min:Math.min(...all),mx=o.max!=null?o.max:Math.max(...all),rg=(mx-mn)||1,Y=x=>pt+(mx-x)*(bot-pt)/rg,
+ sm=p=>{let d='M'+p[0][0].toFixed(1)+','+p[0][1].toFixed(1);for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c,lo=Math.min(b[1],c[1]),hi=Math.max(b[1],c[1]),
+  y1=Math.min(Math.max(b[1]+(c[1]-a[1])/6,lo),hi),y2=Math.min(Math.max(c[1]-(e[1]-b[1])/6,lo),hi);
+  d+=` C${(b[0]+(c[0]-a[0])/6).toFixed(1)},${y1.toFixed(1)} ${(c[0]-(e[0]-b[0])/6).toFixed(1)},${y2.toFixed(1)} ${c[0].toFixed(1)},${c[1].toFixed(1)}`}return d};
+ let s=`<svg viewBox="0 0 ${W} ${H}" class="chart">`;
+ if(o.bars){const bw=Math.min(14,(W-pl-pr)/n*.6);o.bars.forEach((x,i)=>{const hh=Math.max(1.5,x/100*bh);s+=`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${(H-28-hh).toFixed(1)}" width="${bw.toFixed(1)}" height="${hh.toFixed(1)}" rx="2" fill="#6bb6e8"/><text x="${X(i).toFixed(1)}" y="${H-17}" class="cl">${x}%</text>`})}
+ L2.forEach(l=>{const p=l.v.map((x,i)=>[X(i),Y(x)]),d=sm(p);
+  if(l.fill)s+=`<path d="${d} L${X(n-1).toFixed(1)},${bot} L${X(0).toFixed(1)},${bot}Z" fill="${l.c}" opacity=".2"/>`;
+  s+=`<path d="${d}" fill="none" stroke="${l.c}" stroke-width="2.2" stroke-linecap="round"/>`;
+  l.v.forEach((x,i)=>{if(i%o.every==0)s+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(x).toFixed(1)}" r="2.8" fill="${l.c}"/><text x="${X(i).toFixed(1)}" y="${(Y(x)+(l.low?15:-7)).toFixed(1)}" class="cl">${l.f?l.f(x):x}</text>`})});
+ o.lab.forEach((x,i)=>{if(i%o.every==0)s+=`<text x="${X(i).toFixed(1)}" y="${H-4}" class="cx">${x}</text>`});return s+'</svg>'}
+const gmt=o=>{const m=Math.abs(o/60),h=Math.floor(m/60),mm=m%60;return 'GMT'+(o<0?'-':'+')+h+(mm?':'+p2(mm):'')};
+function wclock(o){const n=new Date(Date.now()+o*1000);return p2(n.getUTCHours())+':'+p2(n.getUTCMinutes())+':'+p2(n.getUTCSeconds())+' · '+L().wl[n.getUTCDay()]+', '+p2(n.getUTCDate())+'/'+p2(n.getUTCMonth()+1)+'/'+n.getUTCFullYear()+' · '+gmt(o)}
+function wDaily(d){const F=d.fc,H=F.hourly,D=F.daily,Q=d.aq&&d.aq.hourly;
+ return D.time.map((k,i)=>{const hs=[];H.time.forEach((s,j)=>{if(s.startsWith(k)&&H.relative_humidity_2m[j]!=null)hs.push(H.relative_humidity_2m[j])});
+  let aq=null;if(Q)Q.time.forEach((s,j)=>{if(s.startsWith(k)&&Q.us_aqi[j]!=null)aq=Math.max(aq||0,Q.us_aqi[j])});
+  return{k,code:D.weather_code[i],hi:D.temperature_2m_max[i],lo:D.temperature_2m_min[i],rain:D.precipitation_probability_max[i]||0,wind:D.wind_speed_10m_max[i]||0,hum:hs.length?Math.round(hs.reduce((a,b)=>a+b,0)/hs.length):null,aq:aq==null?null:Math.round(aq),sr:D.sunrise[i],ss:D.sunset[i]}})}
+function wHours(d,day){const F=d.fc,H=F.hourly,n=new Date(Date.now()+F.utc_offset_seconds*1000);let i,from;
+ if(day>0){i=H.time.indexOf(F.daily.time[day]+'T00:00');from='00:00'}else{i=H.time.indexOf(n.toISOString().slice(0,11)+p2(n.getUTCHours())+':00');from=p2(n.getUTCHours())+':00'}
+ i=Math.max(0,Math.min(i<0?0:i,H.time.length-24));const z=a=>a.slice(i,i+24).map(v=>v==null?0:v);
+ return{from,t:H.time.slice(i,i+24),temp:z(H.temperature_2m),rain:z(H.precipitation_probability),wind:z(H.wind_speed_10m)}}
+function chipsInner(){
+ return (WS.gps?`<span class="wc${WS.sel=='gps'?' on':''}"><button data-a="wsel" data-id="gps">${ic('pin')}${t('yourloc')}</button></span>`:'')+
+ WS.city.map((c,i)=>`<span class="wc${WS.sel==c.id?' on':''}${typeof DR!='undefined'&&DR&&DR.on&&DR.i==i?' drag':''}" data-i="${i}"><button data-a="wsel" data-id="${c.id}">${esc(c.name)}</button><button data-a="wdel" data-id="${c.id}">${ic('x')}</button></span>`).join('')+
+ `<span class="wc add"><button data-a="wadd">${ic('plus')}${t('add')}</button></span>`}
+const dayName=dt=>lang=='vi'?(dt.getDay()==0?'CN':'Thứ '+(dt.getDay()+1)):L().ws[dt.getDay()];
+const tdegU=c=>tdeg(c)+(localStorage.unit=='F'?'F':'C'),nz=(v,u)=>v==null?'–':Math.round(v)+u;
+function curHtml(c,d){const F=d.fc,u=F.current,dy=wDaily(d)[0],[em,tx]=wInfo(u.weather_code,u.is_day),a=d.aq&&d.aq.current&&d.aq.current.us_aqi!=null?Math.round(d.aq.current.us_aqi):null,ai=a!=null?aqiInfo(a):null,hm=x=>x.slice(11,16),tm=new Date(d.t),stl=Date.now()-d.t>18e5;
+ const cell=(l,v,w)=>`<div class="wst${w?' wide':''}"><small>${l}</small><b>${v}</b></div>`;
+ return `<div class="card"><div class="mut sm">${c.id=='gps'?t('yourloc'):esc(c.name)} · ${t('updated')} ${p2(tm.getHours())}:${p2(tm.getMinutes())}${stl?' · '+t('stale'):''}</div>
+ <div class="sm" style="display:flex;align-items:center;gap:4px">${ic('clock')}<b class="wclk" data-o="${F.utc_offset_seconds}">${wclock(F.utc_offset_seconds)}</b></div>
+ <div class="wmain" data-a="wopen"><span class="wico">${em}</span><span class="wtemp">${tdegU(u.temperature_2m)}</span></div>
+ <div class="wd1">${tx} · ${t('feels')} ${tdeg(u.apparent_temperature)}</div>
+ <div class="wgrid">${cell(t('hum'),nz(u.relative_humidity_2m,'%'))}${cell(t('wind'),nz(u.wind_speed_10m,' km/h'))}${cell(t('cloud'),nz(u.cloud_cover,'%'))}${cell(t('rainmm'),(u.precipitation==null?'–':u.precipitation)+' mm')}${cell(t('aqi'),ai?`<span style="color:${ai[1]}">${a} – ${ai[0]}</span>`:'–',1)}${cell('🌅',hm(dy.sr))}${cell('🌇',hm(dy.ss))}</div></div>`}
+function hourHtml(d){const h=wHours(d,WS.day),dy=wDaily(d)[WS.day]||wDaily(d)[0],lab=h.t.map(x=>x.slice(11,16)),dt=new Date(dy.k+'T00:00'),
+ ttl=WS.day?`${dayName(dt)} ${p2(dt.getDate())}/${p2(dt.getMonth()+1)}`:t('h24')+h.from+')';
+ const svg=WS.tab=='r'?chart({lab,every:3,min:0,max:Math.max(5,...h.rain),lines:[{v:h.rain,c:'#2f86c9',fill:1,f:x=>x+'%'}]}):chart({lab,every:3,lines:[{v:h.temp.map(tu),c:'#e8a000',fill:1,f:x=>Math.round(x)+'°'}]});
+ return `<div class="card"><div class="mut sm">${ttl}</div><div class="wtabs">${[['t','tabt'],['r','tabr']].map(([v,k])=>`<button data-a="wtab" data-v="${v}" class="${WS.tab==v?'on':''}">${t(k)}</button>`).join('')}</div>${svg}</div>`}
+function daysHtml(d){const D=wDaily(d);
+ return `<div class="card"><div class="mut sm">${t('d10')}</div><div class="days">${D.map((x,i)=>{const[em,tx]=wInfo(x.code,1),a=x.aq!=null?aqiInfo(x.aq):null,dt=new Date(x.k+'T00:00');
+  return `<button class="dc${WS.day==i?' on':''}" data-a="wday" data-v="${i}"><b>${i?dayName(dt):t('today')} ${dt.getDate()}/${dt.getMonth()+1}</b><span class="wico">${em}</span><small>${tx}</small><span><b class="hi">${tdeg(x.hi)}</b> <b class="lo">${tdeg(x.lo)}</b></span><small>💧 ${x.rain}%</small><small>💨 ${Math.round(x.wind)} km/h</small><small>${x.hum!=null?'💦 '+x.hum+'%':'💦 –'}</small><span class="aq" style="background:${a?a[1]:'#7f8c9a'}">${a?'AQI '+x.aq:t('na')}</span></button>`}).join('')}</div>
+ <div class="mut leg">💧 ${t('l1')} · 💨 ${t('l2')} · 💦 ${t('l3')} · AQI: ${t('l4')}</div></div>`}
+function dayChartHtml(d){const D=wDaily(d);
+ return `<div class="card"><div class="mut sm">${t('c10')}</div>${chart({H:116,bh:18,every:1,lab:D.map((x,i)=>i?dayName(new Date(x.k+'T00:00')):t('todayS')),lines:[{v:D.map(x=>tu(x.hi)),c:'#e8a000',f:x=>Math.round(x)+'°'},{v:D.map(x=>tu(x.lo)),c:'#0f6290',low:1,f:x=>Math.round(x)+'°'}],bars:D.map(x=>x.rain)})}
+ <div class="wleg"><span style="color:#d98e00">● ${t('hi')}</span><span style="color:#0f6290">● ${t('lo')}</span><span style="color:#4a9fd6">▮ ${t('rainp')}</span></div></div>`}
+function wHtml(full){const c=wsel(),chips=`<div class="wchips">${chipsInner()}</div>`;if(!c)return chips+`<div class="card"><p class="mut sm">${t('nodata')}</p></div>`;
+ const d=getD(c),loc=`<p class="wloc">${ic('pin')}${esc(c.full||c.name)}</p>`;
+ if(!d)return chips+loc+`<div class="card"><p class="mut sm">${t(WS.busy[wkey(c)]?'loading':'nodata')}</p></div>`;
+ return chips+loc+curHtml(c,d)+hourHtml(d)+(full?daysHtml(d)+dayChartHtml(d):'')}
+//#/WX
+let DR=null,CR=[],CT=0;
+const PRE=[['Hà Nội',21.0285,105.8542],['TP. Hồ Chí Minh',10.8231,106.6297],['Đà Nẵng',16.0544,108.2022],['Hải Phòng',20.8449,106.6881],['Huế',16.4637,107.5909],['London',51.5072,-0.1276],['Tokyo',35.6762,139.6503],['New York',40.7128,-74.006]];
+function renderW(){const a=$('#wx'),sc=document.querySelector('#wv .days'),sl=sc?sc.scrollLeft:0;
+ if(a)a.innerHTML=wHtml(0);$('#wvt').textContent=t('wview');
+ if(!$('#wv').hidden){$('#wvb').innerHTML=wHtml(1);const n=document.querySelector('#wv .days');if(n)n.scrollLeft=sl}}
+function reChips(){document.querySelectorAll('.wchips').forEach(e=>e.innerHTML=chipsInner())}
+async function loadW(c,force){if(!c)return;const k=wkey(c),d=getD(c);if(!force&&d&&Date.now()-d.t<9e5)return;if(WS.busy[k])return;WS.busy[k]=1;renderW();
+ const q=`latitude=${c.lat}&longitude=${c.lon}&timezone=auto`;
+ try{const[a,b]=await Promise.all([
+   fetch('https://api.open-meteo.com/v1/forecast?'+q+'&forecast_days=10&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset').then(r=>r.ok?r.json():Promise.reject()),
+   fetch('https://air-quality-api.open-meteo.com/v1/air-quality?'+q+'&current=us_aqi&hourly=us_aqi&forecast_days=7').then(r=>r.ok?r.json():null).catch(()=>null)]);
+  if(!a||!a.hourly)throw 0;WS.data[k]={t:Date.now(),fc:a,aq:b};try{localStorage['wc'+k]=JSON.stringify(WS.data[k])}catch(e){}}
+ catch(e){}finally{WS.busy[k]=0}renderW()}
+async function revName(lat,lon){try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=${lang}`).then(r=>r.json());return[r.locality||r.city,r.principalSubdivision,r.countryName].filter((x,i,a)=>x&&a.indexOf(x)==i).join(', ')||null}catch(e){return null}}
+function wGps(){if(!navigator.geolocation)return;
+ navigator.geolocation.getCurrentPosition(async p=>{const lat=p.coords.latitude,lon=p.coords.longitude,o=WS.gps;
+  if(!o||!o.name||Math.abs(o.lat-lat)>.02||Math.abs(o.lon-lon)>.02){const n=await revName(lat,lon);WS.gps={id:'gps',lat,lon,name:n||lat.toFixed(2)+', '+lon.toFixed(2)}}else WS.gps={...o,lat,lon};
+  WS.gps.full=WS.gps.name;localStorage.wgps=JSON.stringify(WS.gps);renderW();if(WS.sel=='gps')loadW(WS.gps)},()=>{if(!WS.gps)toast(t('nogps'))},{timeout:10000,maximumAge:600000})}
+function openCity(){$('#cm').innerHTML=`<div class="sheet"><div class="mh"><span>${ic('pin')}${t('add')}</span><button data-a="cx">${ic('x')}</button></div><div class="fb"><input id="cq" placeholder="${t('searchc')}" autocomplete="off"><div class="chips">${PRE.map((x,i)=>`<button class="chip" data-a="cpre" data-i="${i}">${x[0]}</button>`).join('')}</div><div id="cr"></div></div></div>`;$('#cm').hidden=false;$('#cq').focus()}
+async function searchC(q){try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=8&language='+lang+'&format=json').then(r=>r.json());CR=r.results||[];
+ $('#cr').innerHTML=CR.length?CR.map((x,i)=>`<button class="row" data-a="cpick" data-i="${i}"><span>${esc(x.name)} <small class="mut">${esc([x.admin1,x.country].filter(Boolean).join(', '))}</small></span></button>`).join(''):`<p class="mut sm">${t('nores')}</p>`}catch(e){$('#cr').innerHTML=`<p class="mut sm">${t('neednet')}</p>`}}
+function addCity(o){const k=wkey(o),ex=wlist().find(c=>wkey(c)==k);let c=ex;if(!c){c={id:'c'+Date.now(),...o};WS.city.push(c);wSave()}WS.sel=c.id;WS.day=0;$('#cm').hidden=true;renderW();loadW(c)}
+document.addEventListener('input',e=>{if(e.target.id!='cq')return;clearTimeout(CT);const q=e.target.value.trim();if(q.length<2){$('#cr').innerHTML='';return}CT=setTimeout(()=>searchC(q),400)});
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.wc[data-i]');if(!c||e.target.closest('[data-a=wdel]'))return;
+ DR={i:+c.dataset.i,x:e.clientX,y:e.clientY,on:false,tm:setTimeout(()=>{if(DR){DR.on=true;c.classList.add('drag');if(navigator.vibrate)navigator.vibrate(15)}},300)}});
+document.addEventListener('pointermove',e=>{if(!DR)return;
+ if(!DR.on){if(Math.hypot(e.clientX-DR.x,e.clientY-DR.y)>10){clearTimeout(DR.tm);DR=null}return}
+ const el=document.elementFromPoint(e.clientX,e.clientY),c=el&&el.closest('.wc[data-i]');
+ if(c&&+c.dataset.i!=DR.i){const j=+c.dataset.i;WS.city.splice(j,0,WS.city.splice(DR.i,1)[0]);DR.i=j;DR.moved=1;reChips()}});
+const dEnd=()=>{if(!DR)return;clearTimeout(DR.tm);const on=DR.on,mv=DR.moved;DR=null;if(on){if(mv){wSave();WS.dragged=Date.now();reChips()}else document.querySelectorAll('.wc.drag').forEach(e=>e.classList.remove('drag'))}};
+document.addEventListener('pointerup',dEnd);document.addEventListener('pointercancel',dEnd);
+setInterval(()=>document.querySelectorAll('.wclk').forEach(e=>{e.textContent=wclock(+e.dataset.o)}),1000);
+setInterval(()=>loadW(wsel()),60000);
+addEventListener('online',()=>loadW(wsel(),1));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadW(wsel())});
+setTimeout(()=>{loadW(wsel());wGps()},300);
 document.querySelectorAll('[data-ic]').forEach(b=>b.innerHTML=ic(b.dataset.ic));
 $('#dateBtn').onclick=()=>openModal(today(),'lunar');
 $('#fvi').onclick=()=>setLang('vi');$('#fen').onclick=()=>setLang('en');

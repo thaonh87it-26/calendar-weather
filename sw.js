@@ -1,6 +1,6 @@
 // Service worker: cache toàn bộ app shell để chạy offline.
 // Đổi số phiên bản V mỗi khi cập nhật file để máy người dùng tải bản mới.
-const V = 'tt-v5';
+const V = 'tt-v9';
 const ASSETS = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
@@ -17,6 +17,7 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  if (new URL(e.request.url).origin !== location.origin) return; // API thời tiết đi thẳng ra mạng, app tự cache dữ liệu
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(hit =>
       hit || fetch(e.request).then(res => {
