@@ -1,6 +1,6 @@
 // Service worker: cache toàn bộ app shell để chạy offline.
 // Đổi số phiên bản V mỗi khi cập nhật file để máy người dùng tải bản mới.
-const V = 'tt-v16';
+const V = 'tt-v17';
 const ASSETS = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
