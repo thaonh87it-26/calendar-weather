@@ -6,11 +6,11 @@
 | `index.html` | Toàn bộ ứng dụng (một file, không phụ thuộc thư viện ngoài) |
 | `manifest.json` | Khai báo PWA: tên, icon, màu, phím tắt "Thêm lịch / Thêm nhật ký" |
 | `sw.js` | Service worker: lưu app để chạy offline |
-| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Icon ứng dụng |
+| `icon-48.png` ... `icon-1024.png` (11 file), `icon-maskable-192.png`, `icon-maskable-512.png` | Bộ icon ứng dụng (PNG, có kênh trong suốt) |
 
 ## 2. Đưa lên mạng (bắt buộc HTTPS)
 PWABuilder, camera, micro, vị trí và thông báo đều cần HTTPS. Có thể dùng miễn phí:
-GitHub Pages, Netlify, Cloudflare Pages, Vercel. Tải cả 6 file lên cùng một thư mục, rồi mở
+GitHub Pages, Netlify, Cloudflare Pages, Vercel. Tải toàn bộ file trong gói (index.html, manifest.json, sw.js và 13 file icon) lên cùng một thư mục, rồi mở
 địa chỉ đó bằng Chrome để thử.
 
 Kiểm tra nhanh trong Chrome: F12 > Application > Manifest (không báo lỗi) và Service Workers
@@ -50,7 +50,7 @@ Kiểm tra nhanh trong Chrome: F12 > Application > Manifest (không báo lỗi) 
 
 ## 6. Cập nhật phiên bản
 1. Sửa file cần thiết.
-2. Trong `sw.js`, tăng số ở dòng `const V = 'tt-v14'` (thành `tt-v14`...). Bước này bắt buộc để máy người dùng tải bản mới.
+2. Trong `sw.js`, tăng số ở dòng `const V = 'tt-v15'` (thành `tt-v14`...). Bước này bắt buộc để máy người dùng tải bản mới.
 3. Trong `index.html`, tìm `const VER=` và thêm một dòng mới ở đầu mảng `CHG` (mục Cập nhật).
 4. Tải lại các file lên hosting. Ứng dụng đã cài sẽ tự nhận bản mới ở lần mở sau (có thể phải mở lại 2 lần).
    Bản APK/MSIX không phải đóng gói lại, vì nội dung lấy từ website.
@@ -62,3 +62,13 @@ Kiểm tra nhanh trong Chrome: F12 > Application > Manifest (không báo lỗi) 
 - [ ] Quét mã QR chia sẻ giữa hai máy; thử lưu trùng nội dung để thấy cảnh báo.
 - [ ] Sao lưu, xóa dữ liệu, khôi phục từ file.
 - [ ] Đổi cỡ chữ, phông chữ, °C/°F, ngôn ngữ.
+
+## 8. Xử lý lỗi thường gặp
+### Windows: "Couldn't find a suitable base image..." (Status code 500)
+PWABuilder cần tải được một ảnh PNG vuông từ 512x512 trở lên trong `manifest.json` để tạo toàn bộ ảnh của gói Windows.
+Lỗi này nghĩa là nó không đọc được ảnh `icon-512.png` trên trang của bạn. Cách xử lý:
+1. Tải lại bộ icon mới trong gói này (đã tạo lại ở dạng PNG 8 bit có kênh trong suốt, có thêm bản 1024x1024).
+2. Trên GitHub: **Add file > Upload files**, **kéo thả file** từ thư mục đã giải nén (đừng mở file bằng trình soạn thảo rồi sao chép nội dung, vì sẽ làm hỏng ảnh). Ghi đè các file cùng tên, bấm **Commit**.
+3. Chờ 1 đến 3 phút để GitHub Pages cập nhật. Mở trực tiếp `.../icon-512.png` trên trình duyệt: phải thấy hình nền xanh có mặt trời, đám mây, tờ lịch. Bấm chuột phải > lưu ảnh: file phải nặng khoảng **53 KB** (53.147 byte) và kích thước 512x512.
+4. Mở `.../manifest.json` trên trình duyệt: phải thấy 13 mục trong `icons`.
+5. Quay lại PWABuilder bằng cửa sổ ẩn danh, nhập lại địa chỉ, bấm Start rồi tạo lại gói Windows.

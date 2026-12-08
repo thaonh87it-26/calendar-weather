@@ -14,7 +14,7 @@
 :root{--ink:#12263f;--mut:#5d6b82;--pri:#0f6290;--acc:#e8a000;--red:#c62828;--dred:#8e2424;--line:#dbe3ee;--chip:#e6eef7;--card:rgba(255,255,255,.9);--teal:#5bc8d4}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
-body{font:calc(14px*var(--fs,1))/1.4 var(--ff,system-ui,"Segoe UI",Roboto,sans-serif);color:#fff;background:linear-gradient(#0b1b3a,#2a3f73) fixed;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body{font:calc(14px*var(--fs,1))/1.4 var(--ff,system-ui,"Segoe UI",Roboto,sans-serif);color:#fff;background:#0b1b3a;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 .ic{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 main{max-width:560px;margin:0 auto;padding:12px}
@@ -123,7 +123,7 @@ h3{font-size:1.08em}h4{margin:8px 0 4px}.xs{margin-top:6px}
 .dc.on{border-color:var(--acc)}.dc .wico{font-size:1.7em}.dc small{color:var(--mut)}.hi{color:#d98e00}.lo{color:var(--pri)}
 .aq{color:#fff;border-radius:6px;padding:1px 8px;font-size:.85em;font-weight:700;margin-top:2px}
 .wleg{display:flex;gap:12px;font-size:.78em;color:var(--mut);margin-top:2px}
-#wv{position:fixed;inset:0;z-index:8;overflow-y:auto;background:linear-gradient(#0b1b3a,#2a3f73) fixed;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom);color:#fff}
+#wv{position:fixed;inset:0;z-index:8;overflow-y:auto;background:var(--sk,linear-gradient(#0b1b3a,#2a3f73)) fixed;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom);color:#fff}
 #wv[hidden]{display:none}.wvh,#wvb{max-width:560px;margin:0 auto}
 .wvh{display:flex;align-items:center;gap:10px;padding:8px 0;font-weight:700;font-size:1.1em}
 .wvh button{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}
@@ -178,9 +178,38 @@ h3{font-size:1.08em}h4{margin:8px 0 4px}.xs{margin-top:6px}
 .abt{display:flex;gap:10px;align-items:flex-start;margin:7px 0;font-size:.9em}.abt .ic{color:var(--pri);margin-top:1px}
 /* v13: số trên đồ thị nhỏ hơn */
 .cl{font-size:9px}.cx{font-size:10px}.cx.s{font-size:8.5px}
+/* v14: nền thời tiết động */
+#sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--sk,linear-gradient(#0b1b3a,#2a3f73))}
+#sky.chg{animation:skyin .9s ease-out}@keyframes skyin{from{opacity:0}to{opacity:1}}
+#sky i{position:absolute;display:block}
+#sky .sun{top:6%;right:9%;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#fffbe0 0 38%,#ffe27a 39% 62%,rgba(255,215,100,0) 74%);box-shadow:0 0 90px 36px rgba(255,224,130,.5);animation:pulse 7s ease-in-out infinite}
+#sky .sun.dim{opacity:.55;box-shadow:0 0 70px 24px rgba(255,224,130,.3)}
+#sky .moon{top:8%;right:12%;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffdf0,#e9e4c8 70%);box-shadow:0 0 50px 14px rgba(255,248,210,.35)}
+#sky .moon.dim{opacity:.5}
+@keyframes pulse{50%{transform:scale(1.07);opacity:.92}}
+#sky .cl{top:var(--y);left:-30%;width:170px;height:52px;border-radius:52px;background:rgba(var(--c),var(--a));animation:drift var(--d) linear var(--o) infinite;will-change:transform}
+#sky .cl::before,#sky .cl::after{content:"";position:absolute;border-radius:50%;background:inherit}
+#sky .cl::before{left:26px;top:-24px;width:68px;height:68px}#sky .cl::after{left:76px;top:-34px;width:86px;height:86px}
+@keyframes drift{from{transform:translateX(0) scale(var(--s))}to{transform:translateX(155vw) scale(var(--s))}}
+#sky .dr{top:-12%;left:var(--x);width:1.5px;height:var(--h);background:linear-gradient(rgba(200,220,245,0),rgba(200,220,245,.8));animation:fall var(--t) linear var(--o) infinite;will-change:transform}
+@keyframes fall{from{transform:translate3d(0,0,0) rotate(12deg)}to{transform:translate3d(-70px,118vh,0) rotate(12deg)}}
+#sky .fk{top:-6%;left:var(--x);width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:.85;animation:snow var(--t) linear var(--o) infinite;will-change:transform}
+@keyframes snow{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(24px,56vh,0)}100%{transform:translate3d(-12px,114vh,0)}}
+#sky .sr{left:var(--x);top:var(--y);width:var(--z);height:var(--z);border-radius:50%;background:#fff;animation:tw var(--t) ease-in-out var(--o) infinite}
+@keyframes tw{50%{opacity:.2}}
+#sky .bolt{inset:0;animation:bolt 8s infinite}
+@keyframes bolt{0%,91%,95%,100%{background:rgba(255,255,255,0)}92%{background:rgba(255,255,255,.5)}93%{background:rgba(255,255,255,.05)}94%{background:rgba(255,255,255,.38)}}
+#sky .fg{left:-20%;width:140%;height:120px;top:var(--y);background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);filter:blur(14px);animation:fogm var(--d) ease-in-out var(--o) infinite alternate}
+@keyframes fogm{to{transform:translateX(20%)}}
+@media(prefers-reduced-motion:reduce){#sky *{animation:none!important}#sky .dr,#sky .fk,#sky .bolt{display:none}}
+.card{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 18px rgba(0,0,0,.14)}
+.date,.mb{background:rgba(8,24,52,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.wc{background:rgba(8,24,52,.38)}.wc.on{background:rgba(8,24,52,.72)}.wc.add{background:none}
+.wloc,.date,.wvh{text-shadow:0 1px 3px rgba(0,0,0,.45)}
 </style>
 </head>
 <body>
+<div id="sky" aria-hidden="true"></div>
 <main>
  <header>
   <button class="date" id="dateBtn"></button>
@@ -734,7 +763,7 @@ function wHtml(full){const c=wsel(),chips=`<div class="wchips">${chipsInner()}</
 let DR=null,CR=[],CT=0;
 const PRE=[['Hà Nội',21.0285,105.8542],['TP. Hồ Chí Minh',10.8231,106.6297],['Đà Nẵng',16.0544,108.2022],['Hải Phòng',20.8449,106.6881],['Huế',16.4637,107.5909],['London',51.5072,-0.1276],['Tokyo',35.6762,139.6503],['New York',40.7128,-74.006]];
 function renderW(){const a=$('#wx'),sc=document.querySelector('#wv .days'),sl=sc?sc.scrollLeft:0;
- if(a)a.innerHTML=wHtml(0);$('#wvt').textContent=t('wview');
+ if(a)a.innerHTML=wHtml(0);$('#wvt').textContent=t('wview');skyUpdate();
  if(!$('#wv').hidden){$('#wvb').innerHTML=wHtml(1);const n=document.querySelector('#wv .days');if(n)n.scrollLeft=sl}}
 function reChips(){document.querySelectorAll('.wchips').forEach(e=>e.innerHTML=chipsInner())}
 async function loadW(c,force){if(!c)return;const k=wkey(c),d=getD(c);if(!force&&d&&Date.now()-d.t<9e5)return;if(WS.busy[k])return;WS.busy[k]=1;renderW();
@@ -786,12 +815,13 @@ function openIV(i){read();const im=F.imgs;if(!im.length)return;const el=$('#ivs'
 $('#ivs').onscroll=e=>{const el=e.target;$('#ivn').textContent=(Math.round(el.scrollLeft/(el.clientWidth||1))+1)+'/'+el.children.length};
 
 /* ===== Bước 6: thiết lập ===== */
-const VER='1.8';
+const VER='1.9';
 const FONTS={sys:['Mặc định','Default','system-ui,"Segoe UI",Roboto,sans-serif'],sans:['Sans','Sans','Arial,Helvetica,sans-serif'],serif:['Serif','Serif','Georgia,"Times New Roman",serif'],round:['Tròn','Rounded','"Trebuchet MS",Verdana,sans-serif'],mono:['Mono','Mono','"Courier New",monospace']};
 const fsv=()=>Math.min(1.4,Math.max(.8,+localStorage.fs||1));
 function applyLook(){const r=document.documentElement.style;r.setProperty('--fs',fsv());r.setProperty('--ff',(FONTS[localStorage.ff]||FONTS.sys)[2])}
 applyLook();
-const CHG=[['1.8','12/2026','Lịch có thời gian áp dụng từ ngày - đến ngày (để trống là không giới hạn)','Events can have an applied period from - to (empty = unlimited)'],
+const CHG=[['1.9','12/2026','Nền động theo thời tiết: nắng, mây, mưa, dông, tuyết, sương mù, ngày và đêm','Animated weather background: sun, clouds, rain, storm, snow, fog, day and night'],
+['1.8','12/2026','Lịch có thời gian áp dụng từ ngày - đến ngày (để trống là không giới hạn)','Events can have an applied period from - to (empty = unlimited)'],
 ['1.7','12/2026','Hoàn thiện: số trên đồ thị nhỏ hơn, phím tắt thêm lịch/nhật ký, kiểm tra an toàn dữ liệu','Polish: smaller chart numbers, add shortcuts, safer data import'],
 ['1.6','12/2026','Cài đặt: cỡ chữ, phông chữ, °C/°F, sao lưu, giới thiệu','Settings: font size, font, °C/°F, backup, about'],
 ['1.5','12/2026','Nút Back, popup lên trên, xem ảnh, giao diện gọn hơn','Back button, top popups, photo viewer, more compact UI'],
@@ -823,6 +853,35 @@ $('#fBk').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   wSave();refresh();renderW();toast(t('rsok')+': '+ok.length)}catch(x){toast(t('rsbad'),3000)}};
 document.addEventListener('input',e=>{if(e.target.id=='fsr'){localStorage.fs=e.target.value/100;applyLook();$('#fsv').textContent=e.target.value+'%'}});
 document.addEventListener('change',e=>{if(e.target.id=='ffs'){localStorage.ff=e.target.value;applyLook()}});
+
+/* ===== Giao diện: nền thời tiết động ===== */
+//#SKY
+const SKYS={'clear-day':['#1c6fc4','#3c97e6','#8cc8f4'],'clear-night':['#060b1f','#14234f','#2b4580'],'cloud-day':['#47698f','#7593b6','#b0c4d8'],'cloud-night':['#121a2b','#222e46','#384868'],
+ 'rain-day':['#374a60','#52697f','#7a8ea4'],'rain-night':['#0a111f','#172339','#293954'],'storm':['#1b1e32','#313555','#4a4f77'],
+ 'snow-day':['#7a91ab','#acbdd0','#dae4ee'],'snow-night':['#192336','#33435d','#586a87'],'fog-day':['#7b8691','#a0abb5','#cbd2d8'],'fog-night':['#191e26','#2a313c','#424b58']};
+function skyKind(code,day){const d=day?'day':'night';if(code==null)return 'clear-'+d;
+ if(code>=95)return 'storm';if(code>=85)return 'snow-'+d;if(code>=80)return 'rain-'+d;if(code>=71)return 'snow-'+d;if(code>=51)return 'rain-'+d;if(code>=45)return 'fog-'+d;if(code>=2)return 'cloud-'+d;return 'clear-'+d}
+const rn=(a,b)=>(a+Math.random()*(b-a)).toFixed(2);
+function skyFx(k){const night=k.endsWith('night'),ty=k.split('-')[0];let h='';
+ const clouds=(n,c,a)=>{for(let i=0;i<n;i++)h+=`<i class="cl" style="--y:${rn(2,46)}%;--s:${rn(.7,1.5)};--d:${rn(70,130)}s;--o:-${rn(0,120)}s;--c:${c};--a:${a}"></i>`};
+ const drops=n=>{for(let i=0;i<n;i++)h+=`<i class="dr" style="--x:${rn(0,108)}%;--h:${rn(14,30)}px;--t:${rn(.7,1.3)}s;--o:-${rn(0,2)}s"></i>`};
+ const flakes=n=>{for(let i=0;i<n;i++)h+=`<i class="fk" style="--x:${rn(0,100)}%;--z:${rn(3,6)}px;--t:${rn(8,15)}s;--o:-${rn(0,15)}s"></i>`};
+ const stars=n=>{for(let i=0;i<n;i++)h+=`<i class="sr" style="--x:${rn(0,100)}%;--y:${rn(0,60)}%;--z:${rn(1,2.6)}px;--t:${rn(2,5)}s;--o:-${rn(0,5)}s"></i>`};
+ if(ty=='clear'){if(night){stars(48);h+='<i class="moon"></i>'}else{h+='<i class="sun"></i>';clouds(3,'255,255,255',.55)}}
+ else if(ty=='cloud'){if(night){stars(18);h+='<i class="moon dim"></i>';clouds(5,'110,125,152',.6)}else{h+='<i class="sun dim"></i>';clouds(6,'255,255,255',.8)}}
+ else if(ty=='rain'){clouds(6,night?'62,76,100':'88,104,124',.88);drops(55)}
+ else if(ty=='storm'){clouds(7,'52,57,82',.92);drops(60);h+='<i class="bolt"></i>'}
+ else if(ty=='snow'){clouds(5,night?'115,130,156':'236,241,248',.82);flakes(45)}
+ else{for(let i=0;i<4;i++)h+=`<i class="fg" style="--y:${rn(8,78)}%;--d:${rn(18,34)}s;--o:-${rn(0,20)}s"></i>`;clouds(3,night?'90,100,115':'230,235,240',.55)}
+ return h}
+let SKYK='';
+function skyUpdate(){const c=wsel(),d=c&&getD(c);let code=null,day;
+ if(d&&d.fc&&d.fc.current){code=d.fc.current.weather_code;day=!!d.fc.current.is_day}else{const hr=new Date().getHours();day=hr>=6&&hr<18}
+ const k=skyKind(code,day);if(k==SKYK)return;SKYK=k;
+ const col=SKYS[k],el=$('#sky');document.documentElement.style.setProperty('--sk',`linear-gradient(180deg,${col[0]} 0%,${col[1]} 55%,${col[2]} 100%)`);
+ el.className=k;el.innerHTML=skyFx(k);el.classList.remove('chg');void el.offsetWidth;el.classList.add('chg');
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=col[0]}
+//#/SKY
 document.querySelectorAll('[data-ic]').forEach(b=>b.innerHTML=ic(b.dataset.ic));
 $('#dateBtn').onclick=()=>openModal(today(),'lunar');
 
