@@ -50,7 +50,7 @@ Kiểm tra nhanh trong Chrome: F12 > Application > Manifest (không báo lỗi) 
 
 ## 6. Cập nhật phiên bản
 1. Sửa file cần thiết.
-2. Trong `sw.js`, tăng số ở dòng `const V = 'tt-v17'` (thành `tt-v17`...). Bước này bắt buộc để máy người dùng tải bản mới.
+2. Trong `sw.js`, tăng số ở dòng `const V = 'tt-v19'` (thành `tt-v19`...). Bước này bắt buộc để máy người dùng tải bản mới.
 3. Trong `index.html`, tìm `const VER=` và thêm một dòng mới ở đầu mảng `CHG` (mục Cập nhật).
 4. Tải lại các file lên hosting. Ứng dụng đã cài sẽ tự nhận bản mới ở lần mở sau (có thể phải mở lại 2 lần).
    Bản APK/MSIX không phải đóng gói lại, vì nội dung lấy từ website.

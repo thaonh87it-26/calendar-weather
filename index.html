@@ -180,6 +180,7 @@ h3{font-size:1.08em}h4{margin:8px 0 4px}.xs{margin-top:6px}
 .cl{font-size:9px}.cx{font-size:10px}.cx.s{font-size:8.5px}
 /* v14: nền thời tiết động */
 #sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--sk,linear-gradient(#0b1b3a,#2a3f73))}
+.bgp #sky *{animation-play-state:paused!important}
 #sky.chg{animation:skyin .9s ease-out}@keyframes skyin{from{opacity:0}to{opacity:1}}
 #sky i{position:absolute;display:block}
 #sky .sun{top:6%;right:9%;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#fffbe0 0 38%,#ffe27a 39% 62%,rgba(255,215,100,0) 74%);box-shadow:0 0 90px 36px rgba(255,224,130,.5);animation:pulse 7s ease-in-out infinite}
@@ -187,13 +188,13 @@ h3{font-size:1.08em}h4{margin:8px 0 4px}.xs{margin-top:6px}
 #sky .moon{top:8%;right:12%;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffdf0,#e9e4c8 70%);box-shadow:0 0 50px 14px rgba(255,248,210,.35)}
 #sky .moon.dim{opacity:.5}
 @keyframes pulse{50%{transform:scale(1.07);opacity:.92}}
-#sky .cl{top:var(--y);left:-30%;width:170px;height:52px;border-radius:52px;background:rgba(var(--c),var(--a));animation:drift var(--d) linear var(--o) infinite;will-change:transform}
+#sky .cl{top:var(--y);left:-30%;width:170px;height:52px;border-radius:52px;background:rgba(var(--c),var(--a));animation:drift var(--d) linear var(--o) infinite}
 #sky .cl::before,#sky .cl::after{content:"";position:absolute;border-radius:50%;background:inherit}
 #sky .cl::before{left:26px;top:-24px;width:68px;height:68px}#sky .cl::after{left:76px;top:-34px;width:86px;height:86px}
 @keyframes drift{from{transform:translateX(0) scale(var(--s))}to{transform:translateX(155vw) scale(var(--s))}}
-#sky .dr{top:-12%;left:var(--x);width:1.5px;height:var(--h);background:linear-gradient(rgba(200,220,245,0),rgba(200,220,245,.8));animation:fall var(--t) linear var(--o) infinite;will-change:transform}
+#sky .dr{top:-12%;left:var(--x);width:1.5px;height:var(--h);background:linear-gradient(rgba(200,220,245,0),rgba(200,220,245,.8));animation:fall var(--t) linear var(--o) infinite}
 @keyframes fall{from{transform:translate3d(0,0,0) rotate(12deg)}to{transform:translate3d(-70px,118vh,0) rotate(12deg)}}
-#sky .fk{top:-6%;left:var(--x);width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:.85;animation:snow var(--t) linear var(--o) infinite;will-change:transform}
+#sky .fk{top:-6%;left:var(--x);width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:.85;animation:snow var(--t) linear var(--o) infinite}
 @keyframes snow{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(24px,56vh,0)}100%{transform:translate3d(-12px,114vh,0)}}
 #sky .sr{left:var(--x);top:var(--y);width:var(--z);height:var(--z);border-radius:50%;background:#fff;animation:tw var(--t) ease-in-out var(--o) infinite}
 @keyframes tw{50%{opacity:.2}}
@@ -217,16 +218,92 @@ h3{font-size:1.08em}h4{margin:8px 0 4px}.xs{margin-top:6px}
 .hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .hc{background:rgba(255,255,255,.15);border-radius:10px;padding:2px 4px;text-align:center;min-height:30px;display:flex;flex-direction:column;justify-content:center}
 .hc small{font-size:.66em;opacity:.85}.hc b{font-size:.85em}.hc.wide{grid-column:span 2}
-.hstrip{display:flex;gap:2px;overflow-x:auto;background:rgba(8,26,56,.30);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:6px 4px;margin-bottom:8px;color:#fff;scrollbar-width:none}
-.hstrip::-webkit-scrollbar{display:none}
-.hi1{flex:0 0 52px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.76em}
-.hi1 .e{font-size:1.5em;line-height:1.15}.hi1 b{font-size:1.02em}.hi1 .tl{opacity:.85}.hi1 .rn{color:#9fd3ff;min-height:1.1em;font-size:.78em}
-.wkb{display:flex;gap:4px;overflow-x:auto;margin-bottom:8px;scrollbar-width:none}.wkb::-webkit-scrollbar{display:none}
-.wk{flex:1 0 52px;display:flex;flex-direction:column;align-items:center;padding:5px 2px 3px;border-radius:14px;background:rgba(8,26,56,.32);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:.76em;line-height:1.25}
-.wk.td{background:rgba(255,255,255,.9);color:var(--ink);border-color:#fff}
-.wk b{font-size:1.4em;line-height:1.1}.wk small{opacity:.8;font-size:.78em}.wk.hol b{color:#ffa08e}.wk.td.hol b{color:var(--red)}
-.wk .we{font-size:1.25em;line-height:1.2}.wk .wt{font-size:.84em;font-weight:700}.wk .wt i{font-style:normal;opacity:.65;font-weight:400;margin-left:2px}
-.wk .dots{height:7px;display:block}.wk u{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+/* v17: hai kiểu khung. Mặc định "kính mờ" (tối, hơi trong); html.pl = "sáng" (nền sáng, gần như không trong suốt) */
+.ov{padding:calc(env(safe-area-inset-top) + 14px) 8px 8px}
+.sheet{border-radius:20px;max-height:calc(100dvh - 28px - env(safe-area-inset-top))}
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.date,.mb{background:rgba(8,24,52,.5)}
+html:not(.pl) .hero,html:not(.pl) #ag.card,html:not(.pl) #wx .card,html:not(.pl) #wvb .card{background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.06)),rgba(8,26,56,.46);border:1px solid rgba(255,255,255,.2);color:#fff;box-shadow:0 6px 22px rgba(0,0,0,.2);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+html:not(.pl) #ag .mut,html:not(.pl) #wx .mut,html:not(.pl) #wvb .mut{color:rgba(255,255,255,.74)}
+html:not(.pl) #ag .ch b{color:#fff}
+html:not(.pl) #ag .tabs button{background:rgba(255,255,255,.14);color:#fff}
+html:not(.pl) #ag .tabs .on{background:rgba(255,255,255,.92);color:#0b2a55;text-shadow:none}
+html:not(.pl) #ag .cb button{background:rgba(255,255,255,.16);color:#fff}
+html:not(.pl) #ag .cb .fab{background:#2f9bff;color:#fff}
+html:not(.pl) #ag .dh{color:rgba(255,255,255,.72)}
+html:not(.pl) #ag .dh.td{color:#8fd6ff}
+html:not(.pl) #ag .ev{background:rgba(255,255,255,.13);color:#fff}
+html:not(.pl) #ag .ev.kl{background:rgba(90,160,240,.18);border-left-color:#5aa9ff}
+html:not(.pl) #ag .ev.kn{background:rgba(70,200,130,.18);border-left-color:#4fd18b}
+html:not(.pl) #ag .tm{color:#a6d8ff}
+html:not(.pl) #ag .ev .ic{color:inherit}
+html:not(.pl) #ag .dl{background:rgba(255,120,120,.22);color:#ffc0c0}
+html:not(.pl) #wx .cl,html:not(.pl) #wvb .cl{fill:#fff}
+html:not(.pl) #wx .cx,html:not(.pl) #wvb .cx{fill:rgba(255,255,255,.78)}
+html:not(.pl) #wx .wtabs button,html:not(.pl) #wvb .wtabs button{color:rgba(255,255,255,.7)}
+html:not(.pl) #wx .wtabs .on,html:not(.pl) #wvb .wtabs .on{color:#fff;border-color:#ffc233}
+html:not(.pl) #wvb .wst{background:rgba(255,255,255,.14)}
+html:not(.pl) #wvb .wst small{color:rgba(255,255,255,.78)}
+html:not(.pl) #wvb .wd1{color:#fff}
+html:not(.pl) #wvb .dc{background:rgba(255,255,255,.12);color:#fff}
+html:not(.pl) #wvb .dc.on{border-color:#ffc233}
+html:not(.pl) #wvb .dc small{color:rgba(255,255,255,.76)}
+html:not(.pl) #wvb .hi{color:#ffcf5a}
+html:not(.pl) #wvb .lo{color:#8fd0ff}
+html:not(.pl) .sheet{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03)),rgba(10,28,60,.93);color:#fff;border:1px solid rgba(255,255,255,.24);box-shadow:0 14px 44px rgba(0,0,0,.5);color-scheme:dark}
+html:not(.pl) .sheet .mh{background:linear-gradient(90deg,rgba(47,155,255,.38),rgba(255,255,255,.07));border-bottom:1px solid rgba(255,255,255,.16)}
+html:not(.pl) .sheet .mh.nk{background:linear-gradient(90deg,rgba(47,160,100,.45),rgba(255,255,255,.07))}
+html:not(.pl) .sheet .mh button{background:rgba(255,255,255,.18)}
+html:not(.pl) .sheet .mf{border-top-color:rgba(255,255,255,.16)}
+html:not(.pl) .sheet .mf button,html:not(.pl) .sheet .btn,html:not(.pl) .sheet .seg button,html:not(.pl) .sheet .tabs button{background:rgba(255,255,255,.14);color:#fff}
+html:not(.pl) .sheet .mf button.on,html:not(.pl) .sheet .seg .on,html:not(.pl) .sheet .tabs .on{background:#2f9bff;color:#fff}
+html:not(.pl) .sheet .seg [data-v=nk].on{background:#2f9f64}
+html:not(.pl) .sheet .mut{color:rgba(255,255,255,.72)}
+html:not(.pl) .sheet .sh{color:#8fd6ff}
+html:not(.pl) .sheet .sh b{color:#fff}
+html:not(.pl) .sheet .sh button{background:rgba(255,255,255,.16);color:#fff}
+html:not(.pl) .sheet .fb input,html:not(.pl) .sheet .fb select,html:not(.pl) .sheet .fb textarea{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+html:not(.pl) .sheet .fb input::placeholder,html:not(.pl) .sheet .fb textarea::placeholder{color:rgba(255,255,255,.55)}
+html:not(.pl) .sheet select option{background:#12284a;color:#fff}
+html:not(.pl) .sheet .fb label{color:rgba(255,255,255,.78)}
+html:not(.pl) .sheet .fb .chk{color:#fff}
+html:not(.pl) .sheet .chip{background:rgba(255,255,255,.16);color:#fff}
+html:not(.pl) .sheet .chip small{color:rgba(255,255,255,.72)}
+html:not(.pl) .sheet .row{color:#fff;border-bottom-color:rgba(255,255,255,.14)}
+html:not(.pl) .sheet .row b{color:#8fd6ff}
+html:not(.pl) .sheet .ev{background:rgba(255,255,255,.12);color:#fff}
+html:not(.pl) .sheet .ev.kl{background:rgba(90,160,240,.2);border-left-color:#5aa9ff}
+html:not(.pl) .sheet .ev.kn{background:rgba(70,200,130,.2);border-left-color:#4fd18b}
+html:not(.pl) .sheet .tm{color:#a6d8ff}
+html:not(.pl) .sheet .ev .ic{color:inherit}
+html:not(.pl) .sheet .dl{background:rgba(255,120,120,.22);color:#ffc0c0}
+html:not(.pl) .sheet .dh{color:rgba(255,255,255,.72)}
+html:not(.pl) .sheet .dh.td{color:#8fd6ff}
+html:not(.pl) .sheet h4{color:#8fd6ff}
+html:not(.pl) .sheet h4.g{color:#6be08f}
+html:not(.pl) .sheet h4.b{color:#ff9d9d}
+html:not(.pl) .sheet .hol{color:#fff}
+html:not(.pl) .sheet .hol.off{color:#ff9d9d}
+html:not(.pl) .sheet .chg b{color:#8fd6ff}
+html:not(.pl) .sheet .abt .ic{color:#8fd6ff}
+html:not(.pl) .sheet #grid{background:rgba(255,255,255,.05)}
+html:not(.pl) .sheet .wh{color:#8fd6ff}
+html:not(.pl) .sheet .wh.cn{color:#ff9d9d}
+html:not(.pl) .sheet .wh.t7{color:#ffb3a8}
+html:not(.pl) .sheet .cell{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.14);color:#fff}
+html:not(.pl) .sheet .cell small{color:rgba(255,255,255,.7)}
+html:not(.pl) .sheet .cell.t7 b{color:#ffb3a8}
+html:not(.pl) .sheet .cell.cn b{color:#ff9d9d}
+html:not(.pl) .sheet .cell.hasev{background:rgba(255,200,90,.26)}
+html:not(.pl) .sheet .cell.today,html:not(.pl) .sheet .cell.today.hasev{background:#16808d}
+html:not(.pl) .sheet .cell.today small{color:#fff}
+html:not(.pl) .sheet #qb canvas{border-color:rgba(255,255,255,.3)}
+html.pl .card,html.pl .hero{background:rgba(255,255,255,.97);border:1px solid #fff;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.18);text-shadow:none}
+html.pl .hc{background:#eef2f7}html.pl .hc small,html.pl .hmeta{color:var(--mut);opacity:1}
+html.pl .sheet{background:#fff;border:1px solid #fff;box-shadow:0 14px 44px rgba(0,0,0,.4)}
+html.pl .aqc{color:var(--aqd)!important}html.pl .lh{color:#d98e00}html.pl .ll{color:#0f6290}
+html.pl #wvb path[stroke="#7cc4ff"]{stroke:#0f6290}html.pl #wvb circle[fill="#7cc4ff"]{fill:#0f6290}
+.lh{color:#ffc233}.ll{color:#7cc4ff}
 </style>
 </head>
 <body>
@@ -287,13 +364,13 @@ const ACT={cuoi:['Cưới hỏi','Wedding'],xd:['Động thổ, xây dựng','Co
 const SOL={'1-1':['Tết Dương lịch','New Year’s Day',1],'14-2':['Valentine','Valentine’s Day'],'8-3':['Quốc tế Phụ nữ','Women’s Day'],'30-4':['Giải phóng miền Nam','Reunification Day',1],'1-5':['Quốc tế Lao động','Labour Day',1],'1-6':['Quốc tế Thiếu nhi','Children’s Day'],'2-9':['Quốc khánh','National Day',1],'20-10':['Phụ nữ Việt Nam','Vietnamese Women’s Day'],'20-11':['Nhà giáo Việt Nam','Teachers’ Day'],'24-12':['Đêm Giáng sinh','Christmas Eve'],'25-12':['Giáng sinh','Christmas']};
 const LUN={'1-1':['Mùng 1 Tết','Lunar New Year',1],'2-1':['Mùng 2 Tết','Tet, day 2',1],'3-1':['Mùng 3 Tết','Tet, day 3',1],'4-1':['Mùng 4 Tết','Tet, day 4',1],'5-1':['Mùng 5 Tết','Tet, day 5',1],'15-1':['Rằm tháng Giêng','Lantern Festival'],'10-3':['Giỗ Tổ Hùng Vương','Hung Kings’ Festival',1],'15-4':['Phật đản','Vesak'],'5-5':['Tết Đoan Ngọ','Duanwu'],'15-7':['Vu Lan','Ullambana'],'15-8':['Tết Trung thu','Mid-Autumn Festival'],'23-12':['Ông Táo chầu trời','Kitchen Gods Day']};
 const LANG={
- vi:{wl:['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'],ws:['CN','T2','T3','T4','T5','T6','T7'],lunar:'Âm lịch',today:'Hôm nay',day:'Ngày',month:'tháng',leap:'nhuận',off:'Nghỉ',hd:'Giờ hoàng đạo',good:'Nên làm',bad:'Không nên',ref:'Chỉ mang tính tham khảo · Trực',soon:'Sắp có',cal:'Lịch & nhật ký',wea:'Thời tiết',yr:'Lễ trong năm',cal2:'Lịch tháng',lich:'Lịch',nk:'Nhật ký',yest:'Hôm qua',now:'Bây giờ',apply:'Áp dụng',unl:'(để trống = không giới hạn)',outr:'Ngày nằm ngoài thời gian áp dụng',lang:'Ngôn ngữ',fsz:'Cỡ chữ',unit:'Đơn vị nhiệt độ',bkt:'Sao lưu',bk:'Sao lưu',rs:'Khôi phục',upd:'Cập nhật',about:'Giới thiệu',bkok:'Đã sao lưu',rsq:'Nhập {n} mục từ file? Mục trùng sẽ bị ghi đè.',rsok:'Đã nhập',rsbad:'File không hợp lệ',ver:'Phiên bản',l1:'khả năng mưa',l2:'gió mạnh nhất',l3:'độ ẩm',l4:'chỉ số không khí (chỉ có dự báo cho khoảng 7 ngày đầu)',yourloc:'Vị trí của bạn',add:'Thêm',updated:'cập nhật lúc',stale:'dữ liệu cũ',feels:'cảm giác như',hum:'Độ ẩm',wind:'Gió',cloud:'Mây che phủ',rainmm:'Lượng mưa',aqi:'Không khí',h24:'Theo giờ · 24 giờ tới (từ ',tabt:'Nhiệt độ',tabr:'Khả năng mưa',tabw:'Gió (km/h)',d10:'10 ngày tới (bấm vào một ngày để xem theo giờ)',c10:'Đồ thị nhiệt độ và khả năng mưa',hi:'Cao nhất',lo:'Thấp nhất',rainp:'Khả năng mưa',na:'Chưa có',todayS:'Nay',nodata:'Chưa có dữ liệu thời tiết. Cần mạng ít nhất một lần.',loading:'Đang tải…',searchc:'Tìm thành phố…',nores:'Không tìm thấy',neednet:'Cần kết nối mạng để tìm',nogps:'Không lấy được vị trí',wview:'Xem thời tiết',share:'Chia sẻ',qnote:'Quét bằng ứng dụng này để nhập. Ảnh không được chia sẻ.',scan:'Quét mã QR',scanhint:'Đưa mã QR vào khung',badqr:'Mã QR không hợp lệ',imported:'Đã quét. Kiểm tra rồi lưu',dup:'Đã có mục trùng nội dung, ngày, giờ. Vẫn lưu?',toolong:'Nội dung quá dài để tạo mã QR',nocam:'Không mở được camera. Hãy cấp quyền hoặc chọn ảnh',nofind:'Không tìm thấy mã QR trong ảnh',speak:'Nói',hint_l:'Nói ngày, giờ, nội dung. Ví dụ: ngày mai 8 giờ họp',hint_n:'Nói ngày, giờ, nội dung. Ví dụ: hôm qua 5 giờ chiều đi chợ',nomic:'Thiết bị không hỗ trợ giọng nói',micerr:'Không nghe được. Cần mạng và quyền micro',alarm:'Báo thức đúng giờ',set:'Cài đặt',remind:'Nhắc trước khi có lịch',before:'Báo trước (phút)',test:'Thử thông báo',nnote:'Thông báo và báo thức chỉ hoạt động khi ứng dụng đang mở hoặc chạy nền.',done:'Xong',upcoming:'Sắp tới',snz:'5 phút',stop:'Tắt',tom:'Ngày mai',week:'7 ngày tới',allday:'Cả ngày',all:'Tất cả',ph:'Nội dung…',date:'Ngày',time:'Thêm giờ',from:'Từ ngày',to:'Đến ngày',gal:'Ảnh',cam:'Chụp',save:'Lưu',delq:'Xóa mục này?',need:'Nhập nội dung',empty:'Chưa có lịch, nhật ký',r_none:'Không lặp',r_day:'Lặp hàng ngày',r_week:'Lặp hàng tuần',r_month:'Lặp hàng tháng',r_year:'Lặp hàng năm'},
- en:{wl:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ws:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],lunar:'Lunar',today:'Today',day:'Day',month:'month',leap:'leap',off:'Day off',hd:'Auspicious hours',good:'Good for',bad:'Avoid',ref:'For reference only · Trực',soon:'Coming soon',cal:'Calendar & diary',wea:'Weather',yr:'Holidays this year',cal2:'Month view',lich:'Event',nk:'Diary',yest:'Yesterday',now:'Now',apply:'Applies',unl:'(empty = unlimited)',outr:'Date is outside the applied period',lang:'Language',fsz:'Font size',unit:'Temperature unit',bkt:'Backup',bk:'Backup',rs:'Restore',upd:'Updates',about:'About',bkok:'Backed up',rsq:'Import {n} items from file? Items with the same ID are overwritten.',rsok:'Imported',rsbad:'Invalid file',ver:'Version',l1:'rain chance',l2:'max wind',l3:'humidity',l4:'air quality index (forecast only for about the first 7 days)',yourloc:'Your location',add:'Add',updated:'updated',stale:'old data',feels:'feels like',hum:'Humidity',wind:'Wind',cloud:'Cloud cover',rainmm:'Rainfall',aqi:'Air quality',h24:'Hourly · next 24h (from ',tabt:'Temp',tabr:'Rain chance',tabw:'Wind (km/h)',d10:'Next 10 days (tap a day for hourly)',c10:'Temperature and rain chance',hi:'High',lo:'Low',rainp:'Rain chance',na:'N/A',todayS:'Now',nodata:'No weather data yet. Needs network at least once.',loading:'Loading…',searchc:'Search city…',nores:'Not found',neednet:'Network needed to search',nogps:'Location unavailable',wview:'Weather',share:'Share',qnote:'Scan with this app to import. Photos are not shared.',scan:'Scan QR',scanhint:'Point at a QR code',badqr:'Invalid QR code',imported:'Scanned. Review and save',dup:'A duplicate exists (content, date, time). Save anyway?',toolong:'Too long for a QR code',nocam:'Cannot open camera. Grant permission or pick an image',nofind:'No QR code found in the image',speak:'Speak',hint_l:'Say date, time, content. E.g. tomorrow 8 am meeting',hint_n:'Say date, time, content. E.g. yesterday 5 pm shopping',nomic:'Voice input not supported',micerr:'Could not listen. Needs network and mic permission',alarm:'Alarm at time',set:'Settings',remind:'Remind before events',before:'Minutes before',test:'Test notification',nnote:'Notifications and alarms work only while the app is open or in the background.',done:'Done',upcoming:'Upcoming',snz:'5 min',stop:'Stop',tom:'Tomorrow',week:'Next 7 days',allday:'All day',all:'All',ph:'Content…',date:'Date',time:'Add time',from:'From',to:'To',gal:'Photos',cam:'Camera',save:'Save',delq:'Delete this item?',need:'Enter some content',empty:'Nothing yet',r_none:'No repeat',r_day:'Repeat daily',r_week:'Repeat weekly',r_month:'Repeat monthly',r_year:'Repeat yearly'}
+ vi:{wl:['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'],ws:['CN','T2','T3','T4','T5','T6','T7'],lunar:'Âm lịch',today:'Hôm nay',day:'Ngày',month:'tháng',leap:'nhuận',off:'Nghỉ',hd:'Giờ hoàng đạo',good:'Nên làm',bad:'Không nên',ref:'Chỉ mang tính tham khảo · Trực',soon:'Sắp có',cal:'Lịch & nhật ký',wea:'Thời tiết',yr:'Lễ trong năm',cal2:'Lịch tháng',lich:'Lịch',nk:'Nhật ký',yest:'Hôm qua',pnl:'Kiểu khung',pgl:'Kính mờ',plt:'Sáng',fx:'Hiệu ứng nền động',now:'Bây giờ',apply:'Áp dụng',unl:'(để trống = không giới hạn)',outr:'Ngày nằm ngoài thời gian áp dụng',lang:'Ngôn ngữ',fsz:'Cỡ chữ',unit:'Đơn vị nhiệt độ',bkt:'Sao lưu',bk:'Sao lưu',rs:'Khôi phục',upd:'Cập nhật',about:'Giới thiệu',bkok:'Đã sao lưu',rsq:'Nhập {n} mục từ file? Mục trùng sẽ bị ghi đè.',rsok:'Đã nhập',rsbad:'File không hợp lệ',ver:'Phiên bản',l1:'khả năng mưa',l2:'gió mạnh nhất',l3:'độ ẩm',l4:'chỉ số không khí (chỉ có dự báo cho khoảng 7 ngày đầu)',yourloc:'Vị trí của bạn',add:'Thêm',updated:'cập nhật lúc',stale:'dữ liệu cũ',feels:'cảm giác như',hum:'Độ ẩm',wind:'Gió',cloud:'Mây che phủ',rainmm:'Lượng mưa',aqi:'Không khí',h24:'Theo giờ · 24 giờ tới (từ ',tabt:'Nhiệt độ',tabr:'Khả năng mưa',tabw:'Gió (km/h)',d10:'10 ngày tới (bấm vào một ngày để xem theo giờ)',c10:'Đồ thị nhiệt độ và khả năng mưa',hi:'Cao nhất',lo:'Thấp nhất',rainp:'Khả năng mưa',na:'Chưa có',todayS:'Nay',nodata:'Chưa có dữ liệu thời tiết. Cần mạng ít nhất một lần.',loading:'Đang tải…',searchc:'Tìm thành phố…',nores:'Không tìm thấy',neednet:'Cần kết nối mạng để tìm',nogps:'Không lấy được vị trí',wview:'Xem thời tiết',share:'Chia sẻ',qnote:'Quét bằng ứng dụng này để nhập. Ảnh không được chia sẻ.',scan:'Quét mã QR',scanhint:'Đưa mã QR vào khung',badqr:'Mã QR không hợp lệ',imported:'Đã quét. Kiểm tra rồi lưu',dup:'Đã có mục trùng nội dung, ngày, giờ. Vẫn lưu?',toolong:'Nội dung quá dài để tạo mã QR',nocam:'Không mở được camera. Hãy cấp quyền hoặc chọn ảnh',nofind:'Không tìm thấy mã QR trong ảnh',speak:'Nói',hint_l:'Nói ngày, giờ, nội dung. Ví dụ: ngày mai 8 giờ họp',hint_n:'Nói ngày, giờ, nội dung. Ví dụ: hôm qua 5 giờ chiều đi chợ',nomic:'Thiết bị không hỗ trợ giọng nói',micerr:'Không nghe được. Cần mạng và quyền micro',alarm:'Báo thức đúng giờ',set:'Cài đặt',remind:'Nhắc trước khi có lịch',before:'Báo trước (phút)',test:'Thử thông báo',nnote:'Thông báo và báo thức chỉ hoạt động khi ứng dụng đang mở hoặc chạy nền.',done:'Xong',upcoming:'Sắp tới',snz:'5 phút',stop:'Tắt',tom:'Ngày mai',week:'7 ngày tới',allday:'Cả ngày',all:'Tất cả',ph:'Nội dung…',date:'Ngày',time:'Thêm giờ',from:'Từ ngày',to:'Đến ngày',gal:'Ảnh',cam:'Chụp',save:'Lưu',delq:'Xóa mục này?',need:'Nhập nội dung',empty:'Chưa có lịch, nhật ký',r_none:'Không lặp',r_day:'Lặp hàng ngày',r_week:'Lặp hàng tuần',r_month:'Lặp hàng tháng',r_year:'Lặp hàng năm'},
+ en:{wl:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ws:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],lunar:'Lunar',today:'Today',day:'Day',month:'month',leap:'leap',off:'Day off',hd:'Auspicious hours',good:'Good for',bad:'Avoid',ref:'For reference only · Trực',soon:'Coming soon',cal:'Calendar & diary',wea:'Weather',yr:'Holidays this year',cal2:'Month view',lich:'Event',nk:'Diary',yest:'Yesterday',pnl:'Panel style',pgl:'Frosted',plt:'Bright',fx:'Animated background',now:'Now',apply:'Applies',unl:'(empty = unlimited)',outr:'Date is outside the applied period',lang:'Language',fsz:'Font size',unit:'Temperature unit',bkt:'Backup',bk:'Backup',rs:'Restore',upd:'Updates',about:'About',bkok:'Backed up',rsq:'Import {n} items from file? Items with the same ID are overwritten.',rsok:'Imported',rsbad:'Invalid file',ver:'Version',l1:'rain chance',l2:'max wind',l3:'humidity',l4:'air quality index (forecast only for about the first 7 days)',yourloc:'Your location',add:'Add',updated:'updated',stale:'old data',feels:'feels like',hum:'Humidity',wind:'Wind',cloud:'Cloud cover',rainmm:'Rainfall',aqi:'Air quality',h24:'Hourly · next 24h (from ',tabt:'Temp',tabr:'Rain chance',tabw:'Wind (km/h)',d10:'Next 10 days (tap a day for hourly)',c10:'Temperature and rain chance',hi:'High',lo:'Low',rainp:'Rain chance',na:'N/A',todayS:'Now',nodata:'No weather data yet. Needs network at least once.',loading:'Loading…',searchc:'Search city…',nores:'Not found',neednet:'Network needed to search',nogps:'Location unavailable',wview:'Weather',share:'Share',qnote:'Scan with this app to import. Photos are not shared.',scan:'Scan QR',scanhint:'Point at a QR code',badqr:'Invalid QR code',imported:'Scanned. Review and save',dup:'A duplicate exists (content, date, time). Save anyway?',toolong:'Too long for a QR code',nocam:'Cannot open camera. Grant permission or pick an image',nofind:'No QR code found in the image',speak:'Speak',hint_l:'Say date, time, content. E.g. tomorrow 8 am meeting',hint_n:'Say date, time, content. E.g. yesterday 5 pm shopping',nomic:'Voice input not supported',micerr:'Could not listen. Needs network and mic permission',alarm:'Alarm at time',set:'Settings',remind:'Remind before events',before:'Minutes before',test:'Test notification',nnote:'Notifications and alarms work only while the app is open or in the background.',done:'Done',upcoming:'Upcoming',snz:'5 min',stop:'Stop',tom:'Tomorrow',week:'Next 7 days',allday:'All day',all:'All',ph:'Content…',date:'Date',time:'Add time',from:'From',to:'To',gal:'Photos',cam:'Camera',save:'Save',delq:'Delete this item?',need:'Enter some content',empty:'Nothing yet',r_none:'No repeat',r_day:'Repeat daily',r_week:'Repeat weekly',r_month:'Repeat monthly',r_year:'Repeat yearly'}
 };
 let lang=localStorage.lang||'vi';
 const L=()=>LANG[lang],t=k=>L()[k]??k,li=lang=>lang=='vi'?0:1,p2=n=>String(n).padStart(2,'0'),$=s=>document.querySelector(s);
 
-const IC={cal:'<path d="M7 2v3M17 2v3M3 9h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>',prev:'<path d="M15 18l-6-6 6-6"/>',next:'<path d="M9 18l6-6-6-6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',ok:'<path d="M5 13l4 4L19 7"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',book:'<path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM4 17a3 3 0 0 1 3-3h12"/>',img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/>',rep:'<path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',plus:'<path d="M12 5v14M5 12h14"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>',qr:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v7h-4M14 21v-1"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/>',dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',pin:'<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',type:'<path d="M5 20L11 4l6 16M7.5 14h7"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',upl:'<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>'};
+const IC={cal:'<path d="M7 2v3M17 2v3M3 9h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>',prev:'<path d="M15 18l-6-6 6-6"/>',next:'<path d="M9 18l6-6-6-6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',ok:'<path d="M5 13l4 4L19 7"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',book:'<path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM4 17a3 3 0 0 1 3-3h12"/>',img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/>',rep:'<path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',plus:'<path d="M12 5v14M5 12h14"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>',qr:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v7h-4M14 21v-1"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/>',dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',pin:'<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',type:'<path d="M5 20L11 4l6 16M7.5 14h7"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',upl:'<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>',layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>'};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24">${IC[k]}</svg>`;
 const FLAG={vi:'<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#da251d"/><path fill="#ff0" d="M15 4l1.8 5.5h5.7l-4.6 3.4 1.8 5.4-4.7-3.3-4.7 3.3 1.8-5.4-4.6-3.4h5.7z"/></svg>',en:'<svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></svg>'};
 
@@ -323,7 +400,7 @@ let sel=today(),vm={m:sel.m,y:sel.y},view='day',lastD=sel.d;
 function renderHome(){
  const T=today(),I=info(T.d,T.m,T.y),dt=new Date(T.y,T.m-1,T.d);
  $('#dateBtn').innerHTML='<img class="lg" src="icon-48.png" alt="">'+`<span>${L().wl[dt.getDay()]} ${p2(T.d)}/${p2(T.m)} · ${t('lunar')} ${I.ld}/${I.lm}</span>`;
- $('#home').innerHTML=`<div id="wh"></div><section class="card" id="ag"></section>
+ $('#home').innerHTML=`<section class="card" id="ag"></section><div id="wh"></div>
   <div id="wx"></div>`;
  renderAg();renderW();
  $('#tdy').innerHTML=ic('target')+`<span>${t('today')}</span>`;
@@ -435,7 +512,7 @@ function act(a,v,el){switch(a){
  case'wopen':$('#wv').hidden=false;renderW();break;case'wback':$('#wv').hidden=true;WS.day=0;renderW();break;
  case'cpre':{const x=PRE[+el.dataset.i];addCity({name:x[0],full:x[0],lat:x[1],lon:x[2]});break}
  case'cpick':{const x=CR[+el.dataset.i];addCity({name:x.name,full:[x.name,x.admin1,x.country].filter(Boolean).join(', '),lat:x.latitude,lon:x.longitude});break}
- case'lang':setLang(v);break;case'wkd':{const z=el.dataset.k.split('-').map(Number);openModal({d:z[2],m:z[1],y:z[0]},'diary');break}
+ case'lang':setLang(v);break;case'pn':localStorage.pn=v=='l'?'l':'g';applyLook();document.querySelectorAll('#sm [data-a=pn]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));break;
  case'unit':localStorage.unit=v=='F'?'F':'C';document.querySelectorAll('#sm [data-a=unit]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));renderW();break;
  case'fsr':localStorage.removeItem('fs');applyLook();{const r=$('#fsr');if(r)r.value=100;const l=$('#fsv');if(l)l.textContent='100%'}break;
  case'bk':exportBk();break;case'rs':$('#fBk').click();break;case'chg':openInfo('chg');break;case'abt':openInfo('abt');break;case'xx':$('#xm').hidden=true;break;case'iv':openIV(+v);break;case'ivx':$('#iv').hidden=true;break;
@@ -521,6 +598,9 @@ function openSet(){const r=REM(),f=Math.round(fsv()*100),u=localStorage.unit=='F
  <select id="ffs">${Object.keys(FONTS).map(k=>`<option value="${k}"${(localStorage.ff||'sys')==k?' selected':''}>${FONTS[k][li(lang)]}</option>`).join('')}</select>
  <div class="sh">${ic('sun')}${t('unit')}</div>
  <div class="seg">${['C','F'].map(x=>`<button class="${u==x?'on':''}" data-a="unit" data-v="${x}">°${x}</button>`).join('')}</div>
+ <div class="sh">${ic('layers')}${t('pnl')}</div>
+ <div class="seg">${[['g','pgl'],['l','plt']].map(([k,l])=>`<button class="${(localStorage.pn=='l'?'l':'g')==k?'on':''}" data-a="pn" data-v="${k}">${t(l)}</button>`).join('')}</div>
+ <label class="chk"><input type="checkbox" id="sFx"${localStorage.fx=='0'?'':' checked'}>${ic('sun')}${t('fx')}</label>
  <div class="sh">${ic('bell')}${t('remind')}</div>
  <label class="chk"><input type="checkbox" id="sOn"${r.on?' checked':''}>${t('remind')}</label>
  <label>${t('before')}<input type="number" id="sMin" min="0" max="1440" value="${r.min}"></label>
@@ -729,6 +809,7 @@ function wInfo(c,day){const i=lang=='vi'?1:2;let r;
  else if(c<80)r=['❄️','Tuyết','Snow'];else if(c<85)r=['🌦️','Mưa rào','Showers'];else if(c<90)r=['🌨️','Tuyết rơi','Snow showers'];else r=['⛈️','Dông','Thunderstorm'];
  return[(c<=1&&day===0)?'🌙':r[0],r[i]]}
 const AQ=[[50,'Tốt','Good','#2e9b4f'],[100,'Trung bình','Moderate','#b8860b'],[150,'Kém','Unhealthy for some','#d9731a'],[200,'Xấu','Unhealthy','#c62828'],[300,'Rất xấu','Very unhealthy','#7b2d8e'],[1e9,'Nguy hại','Hazardous','#6d1b2b']];
+const aqTxt=c=>({'#b8860b':'#ffd34d','#2e9b4f':'#6be08f','#d9731a':'#ffae5c','#c62828':'#ff8a8a','#7b2d8e':'#d9a0f0','#6d1b2b':'#ff9aa8'}[c]||c);
 const aqiInfo=v=>{const a=AQ.find(x=>v<=x[0]);return[a[lang=='vi'?1:2],a[3]]};
 function chart(o){const W=360,H=o.H||84,pl=18,pr=18,pt=22,n=o.lab.length,bh=o.bh||28,bot=o.bars?H-28-bh-14:H-22,X=i=>n>1?pl+i*(W-pl-pr)/(n-1):W/2,
  L2=o.lines,all=L2.flatMap(l=>l.v),mn=o.min!=null?o.min:Math.min(...all),mx=o.max!=null?o.max:Math.max(...all),rg=(mx-mn)||1,Y=x=>pt+(mx-x)*(bot-pt)/rg,
@@ -751,7 +832,7 @@ function wDaily(d){const F=d.fc,H=F.hourly,D=F.daily,Q=d.aq&&d.aq.hourly;
 function wHours(d,day){const F=d.fc,H=F.hourly,n=new Date(Date.now()+F.utc_offset_seconds*1000);let i,from;
  if(day>0){i=H.time.indexOf(F.daily.time[day]+'T00:00');from='00:00'}else{i=H.time.indexOf(n.toISOString().slice(0,11)+p2(n.getUTCHours())+':00');from=p2(n.getUTCHours())+':00'}
  i=Math.max(0,Math.min(i<0?0:i,H.time.length-24));const z=a=>a.slice(i,i+24).map(v=>v==null?0:v);
- return{from,t:H.time.slice(i,i+24),temp:z(H.temperature_2m),rain:z(H.precipitation_probability),wind:z(H.wind_speed_10m),code:H.weather_code?H.weather_code.slice(i,i+24):null}}
+ return{from,t:H.time.slice(i,i+24),temp:z(H.temperature_2m),rain:z(H.precipitation_probability),wind:z(H.wind_speed_10m)}}
 function chipsInner(){
  return (WS.gps?`<span class="wc${WS.sel=='gps'?' on':''}"><button data-a="wsel" data-id="gps">${ic('pin')}${t('yourloc')}</button></span>`:'')+
  WS.city.map((c,i)=>`<span class="wc${WS.sel==c.id?' on':''}${typeof DR!='undefined'&&DR&&DR.on&&DR.i==i?' drag':''}" data-i="${i}"><button data-a="wsel" data-id="${c.id}">${esc(c.name)}</button><button data-a="wdel" data-id="${c.id}">${ic('x')}</button></span>`).join('')+
@@ -764,18 +845,18 @@ function curHtml(c,d){const F=d.fc,u=F.current,dy=wDaily(d)[0],[em,tx]=wInfo(u.w
  <div class="sm" style="display:flex;align-items:center;gap:4px">${ic('clock')}<b class="wclk" data-o="${F.utc_offset_seconds}">${wclock(F.utc_offset_seconds)}</b></div>
  <div class="wmain" data-a="wopen"><span class="wico">${em}</span><span class="wtemp">${tdegU(u.temperature_2m)}</span></div>
  <div class="wd1">${tx} · ${t('feels')} ${tdeg(u.apparent_temperature)}</div>
- <div class="wgrid">${cell(t('hum'),nz(u.relative_humidity_2m,'%'))}${cell(t('wind'),nz(u.wind_speed_10m,' km/h'))}${cell(t('cloud'),nz(u.cloud_cover,'%'))}${cell(t('rainmm'),(u.precipitation==null?'–':u.precipitation)+' mm')}${cell(t('aqi'),ai?`<span style="color:${ai[1]}">${a} – ${ai[0]}</span>`:'–',1)}${cell('🌅',hm(dy.sr))}${cell('🌇',hm(dy.ss))}</div></div>`}
+ <div class="wgrid">${cell(t('hum'),nz(u.relative_humidity_2m,'%'))}${cell(t('wind'),nz(u.wind_speed_10m,' km/h'))}${cell(t('cloud'),nz(u.cloud_cover,'%'))}${cell(t('rainmm'),(u.precipitation==null?'–':u.precipitation)+' mm')}${cell(t('aqi'),ai?`<span class="aqc" style="--aqd:${ai[1]};color:${aqTxt(ai[1])}">${a} – ${ai[0]}</span>`:'–',1)}${cell('🌅',hm(dy.sr))}${cell('🌇',hm(dy.ss))}</div></div>`}
 function hourHtml(d){const h=wHours(d,WS.day),dy=wDaily(d)[WS.day]||wDaily(d)[0],lab=h.t.map(x=>x.slice(11,16)),dt=new Date(dy.k+'T00:00'),
  ttl=WS.day?`${dayName(dt)} ${p2(dt.getDate())}/${p2(dt.getMonth()+1)}`:t('h24')+h.from+')';
- const svg=WS.tab=='r'?chart({lab,small:1,every:3,min:0,max:Math.max(5,...h.rain),lines:[{v:h.rain,c:'#2f86c9',fill:1,f:x=>x+'%'}]}):chart({lab,small:1,every:3,lines:[{v:h.temp.map(tu),c:'#e8a000',fill:1,f:x=>Math.round(x)+'°'}]});
+ const svg=WS.tab=='r'?chart({lab,small:1,every:3,min:0,max:Math.max(5,...h.rain),lines:[{v:h.rain,c:'#5fb0ff',fill:1,f:x=>x+'%'}]}):chart({lab,small:1,every:3,lines:[{v:h.temp.map(tu),c:'#e8a000',fill:1,f:x=>Math.round(x)+'°'}]});
  return `<div class="card"><div class="mut sm">${ttl}</div><div class="wtabs">${[['t','tabt'],['r','tabr']].map(([v,k])=>`<button data-a="wtab" data-v="${v}" class="${WS.tab==v?'on':''}">${t(k)}</button>`).join('')}</div>${svg}</div>`}
 function daysHtml(d){const D=wDaily(d);
  return `<div class="card"><div class="mut sm">${t('d10')}</div><div class="days">${D.map((x,i)=>{const[em,tx]=wInfo(x.code,1),a=x.aq!=null?aqiInfo(x.aq):null,dt=new Date(x.k+'T00:00');
   return `<button class="dc${WS.day==i?' on':''}" data-a="wday" data-v="${i}"><b>${i?dayName(dt):t('today')} ${dt.getDate()}/${dt.getMonth()+1}</b><span class="wico">${em}</span><small>${tx}</small><span><b class="hi">${tdeg(x.hi)}</b> <b class="lo">${tdeg(x.lo)}</b></span><small>💧 ${x.rain}%</small><small>💨 ${Math.round(x.wind)} km/h</small><small>${x.hum!=null?'💦 '+x.hum+'%':'💦 –'}</small><span class="aq" style="background:${a?a[1]:'#7f8c9a'}">${a?'AQI '+x.aq:t('na')}</span></button>`}).join('')}</div>
  <div class="mut leg">💧 ${t('l1')} · 💨 ${t('l2')} · 💦 ${t('l3')} · AQI: ${t('l4')}</div></div>`}
 function dayChartHtml(d){const D=wDaily(d);
- return `<div class="card"><div class="mut sm">${t('c10')}</div>${chart({H:116,bh:18,small:1,every:1,lab:D.map((x,i)=>i?dayName(new Date(x.k+'T00:00')):t('todayS')),lines:[{v:D.map(x=>tu(x.hi)),c:'#e8a000',f:x=>Math.round(x)+'°'},{v:D.map(x=>tu(x.lo)),c:'#0f6290',low:1,f:x=>Math.round(x)+'°'}],bars:D.map(x=>x.rain)})}
- <div class="wleg"><span style="color:#d98e00">● ${t('hi')}</span><span style="color:#0f6290">● ${t('lo')}</span><span style="color:#4a9fd6">▮ ${t('rainp')}</span></div></div>`}
+ return `<div class="card"><div class="mut sm">${t('c10')}</div>${chart({H:116,bh:18,small:1,every:1,lab:D.map((x,i)=>i?dayName(new Date(x.k+'T00:00')):t('todayS')),lines:[{v:D.map(x=>tu(x.hi)),c:'#e8a000',f:x=>Math.round(x)+'°'},{v:D.map(x=>tu(x.lo)),c:'#7cc4ff',low:1,f:x=>Math.round(x)+'°'}],bars:D.map(x=>x.rain)})}
+ <div class="wleg"><span class="lh">● ${t('hi')}</span><span class="ll">● ${t('lo')}</span><span style="color:#4a9fd6">▮ ${t('rainp')}</span></div></div>`}
 function wHtml(full){const c=wsel(),chips=`<div class="wchips">${chipsInner()}</div>`;if(!c)return chips+`<div class="card"><p class="mut sm">${t('nodata')}</p></div>`;
  const d=getD(c),loc=`<p class="wloc">${ic('pin')}${esc(c.full||c.name)}</p>`;
  if(!d)return chips+loc+`<div class="card"><p class="mut sm">${t(WS.busy[wkey(c)]?'loading':'nodata')}</p></div>`;
@@ -783,36 +864,28 @@ function wHtml(full){const c=wsel(),chips=`<div class="wchips">${chipsInner()}</
 //#/WX
 let DR=null,CR=[],CT=0;
 const PRE=[['Hà Nội',21.0285,105.8542],['TP. Hồ Chí Minh',10.8231,106.6297],['Đà Nẵng',16.0544,108.2022],['Hải Phòng',20.8449,106.6881],['Huế',16.4637,107.5909],['London',51.5072,-0.1276],['Tokyo',35.6762,139.6503],['New York',40.7128,-74.006]];
-const isDayAt=(D,x)=>{const i=D.time.indexOf(x.slice(0,10));if(i<0)return true;const hm=x.slice(11,16);return hm>=D.sunrise[i].slice(11,16)&&hm<D.sunset[i].slice(11,16)};
 function heroHtml(c,d){const F=d.fc,u=F.current,dy=wDaily(d)[0],[em,tx]=wInfo(u.weather_code,u.is_day),a=d.aq&&d.aq.current&&d.aq.current.us_aqi!=null?Math.round(d.aq.current.us_aqi):null,ai=a!=null?aqiInfo(a):null,hm=x=>x.slice(11,16),tm=new Date(d.t),stl=Date.now()-d.t>18e5,U=localStorage.unit=='F'?'F':'C';
  const cell=(l,v,w)=>`<div class="hc${w?' wide':''}"><small>${l}</small><b>${v}</b></div>`;
  return `<div class="hero" data-a="wopen"><div class="hrow"><span class="hico">${em}</span><span class="htemp">${Math.round(tu(u.temperature_2m))}<small>°${U}</small></span>
  <div class="hside"><b>${tx}</b><span>↑${tdeg(dy.hi)} ↓${tdeg(dy.lo)}</span><span>${t('feels')} ${tdeg(u.apparent_temperature)}</span></div></div>
  <div class="hmeta">${c.id=='gps'?t('yourloc'):esc(c.name)} · ${t('updated')} ${p2(tm.getHours())}:${p2(tm.getMinutes())}${stl?' · '+t('stale'):''} · ${ic('clock')}<b class="wclk" data-o="${F.utc_offset_seconds}">${wclock(F.utc_offset_seconds)}</b></div>
- <div class="hgrid">${cell(t('hum'),nz(u.relative_humidity_2m,'%'))}${cell(t('wind'),nz(u.wind_speed_10m,' km/h'))}${cell(t('cloud'),nz(u.cloud_cover,'%'))}${cell(t('rainmm'),(u.precipitation==null?'–':u.precipitation)+' mm')}${cell(t('aqi'),ai?`<span style="color:${ai[1]==='#b8860b'?'#ffd34d':ai[1]==='#2e9b4f'?'#6be08f':ai[1]==='#d9731a'?'#ffae5c':'#ff8a8a'}">${a} – ${ai[0]}</span>`:'–',1)}${cell('🌅',hm(dy.sr))}${cell('🌇',hm(dy.ss))}</div></div>`}
-function hourStrip(d){const h=wHours(d,0),D=d.fc.daily;
- return `<div class="hstrip">${h.t.map((x,i)=>{const e=h.code?wInfo(h.code[i],isDayAt(D,x))[0]:'';return `<div class="hi1"><small class="tl">${i?x.slice(11,16):t('now')}</small><span class="e">${e||'·'}</span><b>${tdeg(h.temp[i])}</b><small class="rn">${h.rain[i]>=20?h.rain[i]+'%':''}</small></div>`}).join('')}</div>`}
-function weekStrip(d){const k0=tk(),D=d?d.fc.daily:null;let h='';
- for(let i=0;i<7;i++){const k=addD(k0,i),[y,m,dd]=k.split('-').map(Number),dt=new Date(y,m-1,dd),I=info(dd,m,y),n=evOn(k).length,j=D?D.time.indexOf(k):-1,off=hols(dd,m,y).some(x=>x[2]);
-  const w=j>=0?`<span class="we">${wInfo(D.weather_code[j],1)[0]}</span><span class="wt">${Math.round(tu(D.temperature_2m_max[j]))}°<i>${Math.round(tu(D.temperature_2m_min[j]))}°</i></span>`:'';
-  h+=`<button class="wk${i==0?' td':''}${off||dt.getDay()==0?' hol':''}" data-a="wkd" data-k="${k}"><small>${i==0?t('todayS'):L().ws[dt.getDay()]}</small><b>${dd}</b><small>${I.ld==1?I.ld+'/'+I.lm:I.ld}</small>${w}<span class="dots">${n?'<u></u>':''}</span></button>`}
- return `<div class="wkb">${h}</div>`}
+ <div class="hgrid">${cell(t('hum'),nz(u.relative_humidity_2m,'%'))}${cell(t('wind'),nz(u.wind_speed_10m,' km/h'))}${cell(t('cloud'),nz(u.cloud_cover,'%'))}${cell(t('rainmm'),(u.precipitation==null?'–':u.precipitation)+' mm')}${cell(t('aqi'),ai?`<span class="aqc" style="--aqd:${ai[1]};color:${aqTxt(ai[1])}">${a} – ${ai[0]}</span>`:'–',1)}${cell('🌅',hm(dy.sr))}${cell('🌇',hm(dy.ss))}</div></div>`}
 function wHero(){const c=wsel(),chips=`<div class="wchips">${chipsInner()}</div>`;
- if(!c)return chips+`<div class="hero"><p style="margin:0">${t('nodata')}</p></div>`+weekStrip(null);
+ if(!c)return chips+`<div class="hero"><p style="margin:0">${t('nodata')}</p></div>`;
  const d=getD(c),loc=`<p class="wloc">${ic('pin')}${esc(c.full||c.name)}</p>`;
- if(!d)return chips+loc+`<div class="hero"><p style="margin:0">${t(WS.busy[wkey(c)]?'loading':'nodata')}</p></div>`+weekStrip(null);
- return chips+loc+heroHtml(c,d)+hourStrip(d)+weekStrip(d)}
+ if(!d)return chips+loc+`<div class="hero"><p style="margin:0">${t(WS.busy[wkey(c)]?'loading':'nodata')}</p></div>`;
+ return chips+loc+heroHtml(c,d)}
 function wChart(){const c=wsel(),d=c&&getD(c);return d?hourHtml(d):''}
-function renderW(){const Q=['#wh .hstrip','#wh .wkb','#wv .days'],sv={};
+function renderW(){const Q=['#wv .days'],sv={};
  Q.forEach(q=>{const e=document.querySelector(q);if(e)sv[q]=e.scrollLeft});
  const a=$('#wx'),h=$('#wh');if(h)h.innerHTML=wHero();if(a)a.innerHTML=wChart();$('#wvt').textContent=t('wview');skyUpdate();
  if(!$('#wv').hidden)$('#wvb').innerHTML=wHtml(1);
  Q.forEach(q=>{const e=document.querySelector(q);if(e&&sv[q])e.scrollLeft=sv[q]})}
 function reChips(){document.querySelectorAll('.wchips').forEach(e=>e.innerHTML=chipsInner())}
-async function loadW(c,force){if(!c)return;const k=wkey(c),d=getD(c);if(!force&&d&&d.fc.hourly.weather_code&&Date.now()-d.t<9e5)return;if(WS.busy[k])return;WS.busy[k]=1;renderW();
+async function loadW(c,force){if(!c)return;const k=wkey(c),d=getD(c);if(!force&&d&&Date.now()-d.t<9e5)return;if(WS.busy[k])return;WS.busy[k]=1;renderW();
  const q=`latitude=${c.lat}&longitude=${c.lon}&timezone=auto`;
  try{const[a,b]=await Promise.all([
-   fetch('https://api.open-meteo.com/v1/forecast?'+q+'&forecast_days=10&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset').then(r=>r.ok?r.json():Promise.reject()),
+   fetch('https://api.open-meteo.com/v1/forecast?'+q+'&forecast_days=10&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset').then(r=>r.ok?r.json():Promise.reject()),
    fetch('https://air-quality-api.open-meteo.com/v1/air-quality?'+q+'&current=us_aqi&hourly=us_aqi&forecast_days=7').then(r=>r.ok?r.json():null).catch(()=>null)]);
   if(!a||!a.hourly)throw 0;WS.data[k]={t:Date.now(),fc:a,aq:b};try{localStorage['wc'+k]=JSON.stringify(WS.data[k])}catch(e){}}
  catch(e){}finally{WS.busy[k]=0}renderW()}
@@ -858,12 +931,14 @@ function openIV(i){read();const im=F.imgs;if(!im.length)return;const el=$('#ivs'
 $('#ivs').onscroll=e=>{const el=e.target;$('#ivn').textContent=(Math.round(el.scrollLeft/(el.clientWidth||1))+1)+'/'+el.children.length};
 
 /* ===== Bước 6: thiết lập ===== */
-const VER='2.0';
+const VER='2.2';
 const FONTS={sys:['Mặc định','Default','system-ui,"Segoe UI",Roboto,sans-serif'],sans:['Sans','Sans','Arial,Helvetica,sans-serif'],serif:['Serif','Serif','Georgia,"Times New Roman",serif'],round:['Tròn','Rounded','"Trebuchet MS",Verdana,sans-serif'],mono:['Mono','Mono','"Courier New",monospace']};
 const fsv=()=>Math.min(1.4,Math.max(.8,+localStorage.fs||1));
-function applyLook(){const r=document.documentElement.style;r.setProperty('--fs',fsv());r.setProperty('--ff',(FONTS[localStorage.ff]||FONTS.sys)[2])}
+function applyLook(){document.documentElement.classList.toggle('pl',localStorage.pn=='l');const r=document.documentElement.style;r.setProperty('--fs',fsv());r.setProperty('--ff',(FONTS[localStorage.ff]||FONTS.sys)[2])}
 applyLook();
-const CHG=[['2.0','12/2026','Màn chính mới: thẻ thời tiết lớn, dải giờ, dải 7 ngày có lịch âm và thời tiết, logo ứng dụng','New home: big weather card, hourly strip, 7-day strip with lunar dates and weather, app logo'],
+const CHG=[['2.2','12/2026','Popup kiểu kính mờ ít trong suốt; thêm tùy chọn Kiểu khung: Kính mờ hoặc Sáng','Frosted popups with less transparency; new Panel style option: Frosted or Bright'],
+['2.1','12/2026','Lịch/nhật ký lên đầu, thẻ kính mờ thống nhất, bỏ dải giờ và dải ngày, popup cách lề, giảm lỗi treo khi mở lại app','Agenda on top, unified glass cards, removed hourly/daily strips, popup margin, fewer freezes on reopen'],
+['2.0','12/2026','Màn chính mới: thẻ thời tiết lớn, dải giờ, dải 7 ngày có lịch âm và thời tiết, logo ứng dụng','New home: big weather card, hourly strip, 7-day strip with lunar dates and weather, app logo'],
 ['1.9','12/2026','Nền động theo thời tiết: nắng, mây, mưa, dông, tuyết, sương mù, ngày và đêm','Animated weather background: sun, clouds, rain, storm, snow, fog, day and night'],
 ['1.8','12/2026','Lịch có thời gian áp dụng từ ngày - đến ngày (để trống là không giới hạn)','Events can have an applied period from - to (empty = unlimited)'],
 ['1.7','12/2026','Hoàn thiện: số trên đồ thị nhỏ hơn, phím tắt thêm lịch/nhật ký, kiểm tra an toàn dữ liệu','Polish: smaller chart numbers, add shortcuts, safer data import'],
@@ -896,7 +971,7 @@ $('#fBk').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   (Array.isArray(o.cities)?o.cities:[]).forEach(c=>{if(c&&typeof c.name=='string'&&isFinite(c.lat)&&isFinite(c.lon)&&!wlist().some(x=>wkey(x)==wkey(c)))WS.city.push({id:'c'+Date.now()+Math.random().toString(36).slice(2,5),name:c.name.slice(0,80),full:String(c.full||c.name).slice(0,160),lat:+c.lat,lon:+c.lon})});
   wSave();refresh();renderW();toast(t('rsok')+': '+ok.length)}catch(x){toast(t('rsbad'),3000)}};
 document.addEventListener('input',e=>{if(e.target.id=='fsr'){localStorage.fs=e.target.value/100;applyLook();$('#fsv').textContent=e.target.value+'%'}});
-document.addEventListener('change',e=>{if(e.target.id=='ffs'){localStorage.ff=e.target.value;applyLook()}});
+document.addEventListener('change',e=>{if(e.target.id=='ffs'){localStorage.ff=e.target.value;applyLook()}if(e.target.id=='sFx'){localStorage.fx=e.target.checked?'1':'0';SKYK='';skyUpdate()}});
 
 /* ===== Giao diện: nền thời tiết động ===== */
 //#SKY
@@ -911,11 +986,11 @@ function skyFx(k){const night=k.endsWith('night'),ty=k.split('-')[0];let h='';
  const drops=n=>{for(let i=0;i<n;i++)h+=`<i class="dr" style="--x:${rn(0,108)}%;--h:${rn(14,30)}px;--t:${rn(.7,1.3)}s;--o:-${rn(0,2)}s"></i>`};
  const flakes=n=>{for(let i=0;i<n;i++)h+=`<i class="fk" style="--x:${rn(0,100)}%;--z:${rn(3,6)}px;--t:${rn(8,15)}s;--o:-${rn(0,15)}s"></i>`};
  const stars=n=>{for(let i=0;i<n;i++)h+=`<i class="sr" style="--x:${rn(0,100)}%;--y:${rn(0,60)}%;--z:${rn(1,2.6)}px;--t:${rn(2,5)}s;--o:-${rn(0,5)}s"></i>`};
- if(ty=='clear'){if(night){stars(48);h+='<i class="moon"></i>'}else{h+='<i class="sun"></i>';clouds(3,'255,255,255',.55)}}
+ if(ty=='clear'){if(night){stars(36);h+='<i class="moon"></i>'}else{h+='<i class="sun"></i>';clouds(3,'255,255,255',.55)}}
  else if(ty=='cloud'){if(night){stars(18);h+='<i class="moon dim"></i>';clouds(5,'110,125,152',.6)}else{h+='<i class="sun dim"></i>';clouds(6,'255,255,255',.8)}}
- else if(ty=='rain'){clouds(6,night?'62,76,100':'88,104,124',.88);drops(55)}
- else if(ty=='storm'){clouds(7,'52,57,82',.92);drops(60);h+='<i class="bolt"></i>'}
- else if(ty=='snow'){clouds(5,night?'115,130,156':'236,241,248',.82);flakes(45)}
+ else if(ty=='rain'){clouds(6,night?'62,76,100':'88,104,124',.88);drops(40)}
+ else if(ty=='storm'){clouds(7,'52,57,82',.92);drops(44);h+='<i class="bolt"></i>'}
+ else if(ty=='snow'){clouds(5,night?'115,130,156':'236,241,248',.82);flakes(32)}
  else{for(let i=0;i<4;i++)h+=`<i class="fg" style="--y:${rn(8,78)}%;--d:${rn(18,34)}s;--o:-${rn(0,20)}s"></i>`;clouds(3,night?'90,100,115':'230,235,240',.55)}
  return h}
 let SKYK='';
@@ -923,9 +998,16 @@ function skyUpdate(){const c=wsel(),d=c&&getD(c);let code=null,day;
  if(d&&d.fc&&d.fc.current){code=d.fc.current.weather_code;day=!!d.fc.current.is_day}else{const hr=new Date().getHours();day=hr>=6&&hr<18}
  const k=skyKind(code,day);if(k==SKYK)return;SKYK=k;
  const col=SKYS[k],el=$('#sky');document.documentElement.style.setProperty('--sk',`linear-gradient(180deg,${col[0]} 0%,${col[1]} 55%,${col[2]} 100%)`);
- el.className=k;el.innerHTML=skyFx(k);el.classList.remove('chg');void el.offsetWidth;el.classList.add('chg');
+ el.className=k;el.innerHTML=localStorage.fx=='0'?'':skyFx(k);el.classList.remove('chg');void el.offsetWidth;el.classList.add('chg');
  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=col[0]}
 //#/SKY
+let HID=0;
+document.addEventListener('visibilitychange',()=>{const h=document.documentElement.classList;
+ if(document.hidden){HID=Date.now();h.add('bgp');return}
+ h.remove('bgp');if(HID&&Date.now()-HID>6e5&&!LST.length){location.reload();return}
+ SKYK='';skyUpdate();renderHome()});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+document.addEventListener('resume',()=>{SKYK='';skyUpdate();renderHome()});
 document.querySelectorAll('[data-ic]').forEach(b=>b.innerHTML=ic(b.dataset.ic));
 $('#dateBtn').onclick=()=>openModal(today(),'lunar');
 
