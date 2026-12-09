@@ -50,7 +50,7 @@ Kiểm tra nhanh trong Chrome: F12 > Application > Manifest (không báo lỗi) 
 
 ## 6. Cập nhật phiên bản
 1. Sửa file cần thiết.
-2. Trong `sw.js`, tăng số ở dòng `const V = 'tt-v19'` (thành `tt-v19`...). Bước này bắt buộc để máy người dùng tải bản mới.
+2. Trong `sw.js`, tăng số ở dòng `const V = 'tt-v20'` (thành `tt-v20`...). Bước này bắt buộc để máy người dùng tải bản mới.
 3. Trong `index.html`, tìm `const VER=` và thêm một dòng mới ở đầu mảng `CHG` (mục Cập nhật).
 4. Tải lại các file lên hosting. Ứng dụng đã cài sẽ tự nhận bản mới ở lần mở sau (có thể phải mở lại 2 lần).
    Bản APK/MSIX không phải đóng gói lại, vì nội dung lấy từ website.
@@ -69,6 +69,6 @@ PWABuilder cần tải được một ảnh PNG vuông từ 512x512 trở lên t
 Lỗi này nghĩa là nó không đọc được ảnh `icon-512.png` trên trang của bạn. Cách xử lý:
 1. Tải lại bộ icon mới trong gói này (đã tạo lại ở dạng PNG 8 bit có kênh trong suốt, có thêm bản 1024x1024).
 2. Trên GitHub: **Add file > Upload files**, **kéo thả file** từ thư mục đã giải nén (đừng mở file bằng trình soạn thảo rồi sao chép nội dung, vì sẽ làm hỏng ảnh). Ghi đè các file cùng tên, bấm **Commit**.
-3. Chờ 1 đến 3 phút để GitHub Pages cập nhật. Mở trực tiếp `.../icon-512.png` trên trình duyệt: phải thấy hình nền xanh có mặt trời, đám mây, tờ lịch. Bấm chuột phải > lưu ảnh: file phải nặng khoảng **53 KB** (53.147 byte) và kích thước 512x512.
+3. Chờ 1 đến 3 phút để GitHub Pages cập nhật. Mở trực tiếp `.../icon-512.png` trên trình duyệt: phải thấy hình nền xanh có mặt trời, đám mây, tờ lịch. Bấm chuột phải > lưu ảnh: file phải nặng khoảng **58 KB** (58.917 byte) (58.917 byte) và kích thước 512x512.
 4. Mở `.../manifest.json` trên trình duyệt: phải thấy 13 mục trong `icons`.
 5. Quay lại PWABuilder bằng cửa sổ ẩn danh, nhập lại địa chỉ, bấm Start rồi tạo lại gói Windows.

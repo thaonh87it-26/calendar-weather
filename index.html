@@ -304,6 +304,29 @@ html.pl .sheet{background:#fff;border:1px solid #fff;box-shadow:0 14px 44px rgba
 html.pl .aqc{color:var(--aqd)!important}html.pl .lh{color:#d98e00}html.pl .ll{color:#0f6290}
 html.pl #wvb path[stroke="#7cc4ff"]{stroke:#0f6290}html.pl #wvb circle[fill="#7cc4ff"]{fill:#0f6290}
 .lh{color:#ffc233}.ll{color:#7cc4ff}
+/* v18: nút và ô nhập gọn, cân đối với chữ; bớt khoảng trắng (đơn vị em nên đổi theo cỡ chữ) */
+.fb{padding:8px 12px;gap:6px;overflow-x:hidden}.fb>*{min-width:0;max-width:100%}
+.mh{padding:.3em .7em;font-size:.95em}.mh button{width:2.3em;height:2.3em}.mh .ic{width:1.15em;height:1.15em}
+.mf{padding:.4em .7em;gap:6px}.mf button{font-size:.84em;min-height:2.6em;min-width:0;height:auto;padding:0 1em;border-radius:10px;gap:5px}
+.mf .ic,.btn .ic,.seg .ic,.tabs .ic{width:1.1em;height:1.1em}
+.btn{font-size:.84em;min-height:2.6em;height:auto;padding:0 .9em;border-radius:10px;gap:5px}.btn.mic{padding:0 .9em}
+.seg,.tabs{gap:5px;margin-bottom:3px}.seg button{font-size:.82em;min-height:2.5em;height:auto;padding:0 .8em}
+.tabs button{min-height:2.2em;height:auto}
+.fb input,.fb select,.fb textarea{padding:.5em .7em;border-radius:9px;font-size:.88em}
+.fb textarea{min-height:4.4em}.fb label{font-size:.76em;gap:2px}
+.fb .chk{gap:6px;font-size:.86em}.fb .chk input{width:1.1em;height:1.1em;padding:0}
+.fb input[type=range]{height:1.6em}
+.sh{margin-top:3px;font-size:.78em;gap:5px}.sh .ic{width:1.15em;height:1.15em}.sh button{width:2em;height:2em}
+.two{gap:6px}.vr{gap:6px}.vr small{font-size:.72em}
+.ph{gap:6px}.th img{width:56px;height:56px}.th button{width:20px;height:20px}
+.mini{width:2.2em;height:2.2em}
+.cb button{width:2.3em;height:2.3em;font-size:.92em}
+.ev{min-height:32px}.dl{width:26px;height:26px}.ki{width:22px;height:22px}
+#det{padding:6px 12px}.chip{padding:1px 8px}
+.cell{height:calc(40px*var(--fs,1))}.wh{font-size:.78em;padding:2px 0}
+.wvh button{width:2.4em;height:2.4em}
+#qb canvas{max-width:230px}.row{padding:6px 4px}
+.fb p.mut{font-size:.74em;line-height:1.3;margin:0}
 </style>
 </head>
 <body>
@@ -601,8 +624,7 @@ function openSet(){const r=REM(),f=Math.round(fsv()*100),u=localStorage.unit=='F
  <div class="sh">${ic('layers')}${t('pnl')}</div>
  <div class="seg">${[['g','pgl'],['l','plt']].map(([k,l])=>`<button class="${(localStorage.pn=='l'?'l':'g')==k?'on':''}" data-a="pn" data-v="${k}">${t(l)}</button>`).join('')}</div>
  <label class="chk"><input type="checkbox" id="sFx"${localStorage.fx=='0'?'':' checked'}>${ic('sun')}${t('fx')}</label>
- <div class="sh">${ic('bell')}${t('remind')}</div>
- <label class="chk"><input type="checkbox" id="sOn"${r.on?' checked':''}>${t('remind')}</label>
+ <label class="chk"><input type="checkbox" id="sOn"${r.on?' checked':''}>${ic('bell')}${t('remind')}</label>
  <label>${t('before')}<input type="number" id="sMin" min="0" max="1440" value="${r.min}"></label>
  <button class="btn" data-a="ntest">${ic('bell')}<span>${t('test')}</span></button><p class="mut sm" style="margin:0">${t('nnote')}</p>
  <div class="sh">${ic('dl')}${t('bkt')}</div>
@@ -776,7 +798,7 @@ async function decCanvas(cv){let tx=null;
  return tx||qrDecode(cv.getContext('2d').getImageData(0,0,cv.width,cv.height))}
 function gotCode(tx){const p=parsePayload(tx);if(!p){toast(t('badqr'),2500);return false}stopScan();openForm(null,null,p);toast(t('imported'),3000);return true}
 async function openScan(){
- $('#sc').innerHTML=`<div class="sheet"><div class="mh"><span>${ic('qr')}${t('scan')}</span><button data-a="scx">${ic('x')}</button></div><div class="fb" style="align-items:center"><div style="position:relative;width:100%;max-width:340px"><video id="scv" playsinline muted style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#000"></video><div style="position:absolute;inset:12%;border:3px solid var(--acc);border-radius:12px;pointer-events:none"></div></div><p class="mut sm">${t('scanhint')}</p></div><div class="mf"><button data-a="qimg">${ic('img')}<span>${t('gal')}</span></button><button data-a="scx">${ic('x')}</button></div></div>`;
+ $('#sc').innerHTML=`<div class="sheet"><div class="mh"><span>${ic('qr')}${t('scan')}</span><button data-a="scx">${ic('x')}</button></div><div class="fb" style="align-items:center"><div style="position:relative;width:100%;max-width:270px"><video id="scv" playsinline muted style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#000"></video><div style="position:absolute;inset:12%;border:3px solid var(--acc);border-radius:12px;pointer-events:none"></div></div><p class="mut sm">${t('scanhint')}</p></div><div class="mf"><button data-a="qimg">${ic('img')}<span>${t('gal')}</span></button><button data-a="scx">${ic('x')}</button></div></div>`;
  $('#sc').hidden=false;
  try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});if($('#sc').hidden){st.getTracks().forEach(k=>k.stop());return}
   SS={st,on:true};const v=$('#scv');v.muted=true;v.srcObject=st;await v.play();scanLoop(SS)}catch(e){toast(t('nocam'),3500)}}
@@ -931,12 +953,13 @@ function openIV(i){read();const im=F.imgs;if(!im.length)return;const el=$('#ivs'
 $('#ivs').onscroll=e=>{const el=e.target;$('#ivn').textContent=(Math.round(el.scrollLeft/(el.clientWidth||1))+1)+'/'+el.children.length};
 
 /* ===== Bước 6: thiết lập ===== */
-const VER='2.2';
+const VER='2.3';
 const FONTS={sys:['Mặc định','Default','system-ui,"Segoe UI",Roboto,sans-serif'],sans:['Sans','Sans','Arial,Helvetica,sans-serif'],serif:['Serif','Serif','Georgia,"Times New Roman",serif'],round:['Tròn','Rounded','"Trebuchet MS",Verdana,sans-serif'],mono:['Mono','Mono','"Courier New",monospace']};
 const fsv=()=>Math.min(1.4,Math.max(.8,+localStorage.fs||1));
 function applyLook(){document.documentElement.classList.toggle('pl',localStorage.pn=='l');const r=document.documentElement.style;r.setProperty('--fs',fsv());r.setProperty('--ff',(FONTS[localStorage.ff]||FONTS.sys)[2])}
 applyLook();
-const CHG=[['2.2','12/2026','Popup kiểu kính mờ ít trong suốt; thêm tùy chọn Kiểu khung: Kính mờ hoặc Sáng','Frosted popups with less transparency; new Panel style option: Frosted or Bright'],
+const CHG=[['2.3','12/2026','Giao diện gọn: nút và ô nhập nhỏ lại, bớt khoảng trắng ở mọi popup, sửa thanh cuộn ngang ở Cài đặt','Compact UI: smaller buttons and inputs, less whitespace in all popups, fixed horizontal scrollbar in Settings'],
+['2.2','12/2026','Popup kiểu kính mờ ít trong suốt; thêm tùy chọn Kiểu khung: Kính mờ hoặc Sáng','Frosted popups with less transparency; new Panel style option: Frosted or Bright'],
 ['2.1','12/2026','Lịch/nhật ký lên đầu, thẻ kính mờ thống nhất, bỏ dải giờ và dải ngày, popup cách lề, giảm lỗi treo khi mở lại app','Agenda on top, unified glass cards, removed hourly/daily strips, popup margin, fewer freezes on reopen'],
 ['2.0','12/2026','Màn chính mới: thẻ thời tiết lớn, dải giờ, dải 7 ngày có lịch âm và thời tiết, logo ứng dụng','New home: big weather card, hourly strip, 7-day strip with lunar dates and weather, app logo'],
 ['1.9','12/2026','Nền động theo thời tiết: nắng, mây, mưa, dông, tuyết, sương mù, ngày và đêm','Animated weather background: sun, clouds, rain, storm, snow, fog, day and night'],
