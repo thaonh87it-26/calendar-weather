@@ -1,0 +1,85 @@
+{
+ "files": {
+  "00-lunar-core.js": "Thuật toán âm lịch (Hồ Ngọc Đức): `solar2lunar`, múi giờ UTC+7. Hiếm khi cần sửa.",
+  "10-data-i18n.js": "Hằng số (can chi `CAN/CHI`, giờ hoàng đạo `HD`, 12 trực `TRN/TR`, việc nên/không `ACT`, lễ dương `SOL` và âm `LUN`), chuỗi hai ngôn ngữ `LANG`, `t()`/`L()`, tiện ích `$`/`p2`, icon `IC`/`ic()`, cờ `FLAG`.",
+  "20-lunar-calendar.js": "`lunar()` (có nhớ tạm), `info` (can chi, trực), `hols` (lễ của một ngày), `yearHols`, `today`, `detail()` (nội dung chi tiết một ngày âm lịch).",
+  "30-home-modal.js": "Khung màn chính `renderHome`, popup lịch tháng (`renderGrid`, `renderDet`, `openModal`, `shift`, `pick`), `toast`, `setLang`.",
+  "40-diary.js": "Lịch/nhật ký: `occ` (ngày nào hiện lịch: lặp + khoảng áp dụng), IndexedDB (`loadEv/putEv/delEv`), dòng và danh sách (`rowH`, `listHtml`, `renderAg`, `openList`), form thêm/sửa (`openForm`, `renderForm`, `save`), ảnh (`addImgs`), xem ảnh (`openIV`).",
+  "50-voice.js": "Nhập bằng giọng nói: `parseVoice` (tách ngày, giờ, lặp từ câu tiếng Việt/Anh), `numWords`, `mic()`.",
+  "55-reminders.js": "Nhắc trước giờ và báo thức: `REM`, `notify`, `tick` (chạy 15 giây/lần), `ring`, `beep`.",
+  "60-qr-codec.js": "Bộ tạo và đọc mã QR tự viết (không thư viện): `qrMake`, `qrDecode`, sửa lỗi Reed-Solomon. Không sửa nếu không cần.",
+  "65-share-scan.js": "Dữ liệu chia sẻ `payload`/`parsePayload` (tiền tố TTL1), `openQR`, quét bằng camera `openScan`, `decCanvas`.",
+  "70-weather.js": "Thời tiết: trạng thái `WS`, gọi API `loadW`, `wGps`, tìm thành phố `openCity`, kéo thả chip, đồ thị `chart`, thẻ `heroHtml`, `hourHtml`, `daysHtml`, `dayChartHtml`, màn chi tiết `wHtml`, dựng `renderW`.",
+  "75-layers.js": "Popup và nút Back: `lyApply/lySync/lyPop`, `closeLayer`, `MutationObserver` theo dõi các popup.",
+  "80-settings.js": "Cài đặt `openSet`, `saveSet`, `applyLook` (cỡ chữ, phông, kiểu khung), phiên bản `VER`, lịch sử cập nhật `CHG`, giới thiệu `ABT`, `openInfo`.",
+  "85-backup.js": "Sao lưu và khôi phục: `exportBk`, nhập file (`cleanEv` lọc dữ liệu lạ), `putMany`.",
+  "90-sky-lifecycle.js": "Nền động theo thời tiết (`SKYS`, `skyKind`, `skyFx`, `skyUpdate`) và xử lý vòng đời trang (ẩn/hiện, khôi phục từ bộ nhớ, chống treo).",
+  "95-actions-boot.js": "`act()` xử lý mọi nút `data-a`, bộ lắng nghe sự kiện chung, gắn nút và khởi động app (`renderHome()`, đăng ký service worker).",
+  "10-base.css": "Nền tảng: biến màu, header, thẻ, popup `.ov/.sheet`, form, lịch tháng `.cell`, chip.",
+  "20-mobile-compact.css": "Thu gọn cho điện thoại (thẻ lịch, tab, dòng).",
+  "30-weather.css": "Thời tiết: chip thành phố, thẻ thông số, tab, đồ thị, thẻ ngày `.dc`, màn chi tiết.",
+  "40-popups-modals.css": "Popup lên trên, icon lịch/nhật ký, xem ảnh, mục cài đặt, chữ nhỏ.",
+  "50-sky.css": "Nền động `#sky` (mặt trời, mây, mưa, tuyết, sao, chớp, sương mù).",
+  "60-hero-layout.css": "Thẻ thời tiết lớn `.hero` và lưới thông số.",
+  "70-panel-styles.css": "Hai kiểu khung: kính mờ (`html:not(.pl)`) và sáng (`html.pl`), áp dụng cho thẻ và popup.",
+  "80-controls-compact.css": "Kích thước nút và ô nhập gọn (đơn vị em, co giãn theo cỡ chữ)."
+ },
+ "recipes": [
+  [
+   "Thêm hoặc đổi chữ hiển thị",
+   "`src/js/10-data-i18n.js`, mục `LANG` (thêm khóa vào cả `vi` và `en`)"
+  ],
+  [
+   "Thêm nút hoặc hành động",
+   "gắn `data-a=\"tên\"` vào HTML, thêm `case'tên':` trong `act()` ở `src/js/95-actions-boot.js`"
+  ],
+  [
+   "Đổi dòng lịch/nhật ký, thẻ danh sách",
+   "`rowH`, `dayBlock`, `renderAg` trong `src/js/40-diary.js`; kiểu dáng: tìm `.ev` trong `src/css`"
+  ],
+  [
+   "Đổi form thêm/sửa lịch",
+   "`renderForm`, `save`, `read` trong `src/js/40-diary.js`"
+  ],
+  [
+   "Đổi cách hiện lịch theo ngày (lặp, khoảng áp dụng)",
+   "`occ` trong `src/js/40-diary.js`"
+  ],
+  [
+   "Đổi thẻ thời tiết, đồ thị, thẻ 10 ngày",
+   "`heroHtml`, `hourHtml`, `daysHtml`, `chart` trong `src/js/70-weather.js`; kiểu dáng `src/css/60-hero-layout.css`, `30-weather.css`"
+  ],
+  [
+   "Đổi nguồn dữ liệu thời tiết",
+   "`loadW`, `wDaily`, `wHours` trong `src/js/70-weather.js`"
+  ],
+  [
+   "Đổi nền động",
+   "`SKYS`, `skyKind`, `skyFx` trong `src/js/90-sky-lifecycle.js`; kiểu dáng `src/css/50-sky.css`"
+  ],
+  [
+   "Đổi màu khung kính mờ hoặc kiểu sáng",
+   "`src/css/70-panel-styles.css` (mọi quy tắc có tiền tố `html:not(.pl)` hoặc `html.pl`)"
+  ],
+  [
+   "Đổi kích thước nút, ô nhập",
+   "`src/css/80-controls-compact.css`"
+  ],
+  [
+   "Lễ, ngày nghỉ",
+   "`SOL` (dương), `LUN` (âm) trong `src/js/10-data-i18n.js`"
+  ],
+  [
+   "Popup, nút Back",
+   "`src/js/75-layers.js` (thêm popup mới: thêm id vào danh sách `observe`)"
+  ],
+  [
+   "Cài đặt (thêm mục)",
+   "`openSet` trong `src/js/80-settings.js` + xử lý trong `act()`"
+  ],
+  [
+   "Phát hành bản mới",
+   "tăng `VER` và thêm dòng đầu `CHG` (`src/js/80-settings.js`); tăng `V` trong `sw.js`; `node build.js && node tests/run.js`"
+  ]
+ ]
+}

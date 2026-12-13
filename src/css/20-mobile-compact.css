@@ -1,0 +1,21 @@
+/* gọn hơn cho mobile */
+main{padding:8px 10px}header{gap:6px;margin-bottom:8px}
+.date{min-height:38px;padding:6px 10px;font-size:1em;border-radius:10px}
+.hr{gap:6px}.fl,.mb{width:38px;height:38px;border-radius:10px}.fl svg{width:26px;height:17px}
+.card{border-radius:14px;padding:10px 12px;margin-bottom:8px}
+h3{font-size:1.08em}h4{margin:8px 0 4px}.xs{margin-top:6px}
+.chips{gap:4px}.chip{padding:2px 8px;font-size:.85em}
+.cb{gap:6px}.cb button{width:34px;height:34px}.ch{margin-bottom:6px}
+.tabs{margin-bottom:6px;gap:6px;justify-content:flex-start}
+.tabs button{flex:none;height:28px;padding:0 12px;font-size:.82em}
+#agl{max-height:calc(290px*var(--fs,1));overflow-y:auto;overscroll-behavior:contain;margin:0 -4px;padding:0 4px}
+.dh{margin:6px 2px 2px}.dh:first-child{margin-top:0}
+.ev{padding:3px 6px 3px 8px;margin-bottom:3px;min-height:36px;gap:6px}.dl{width:30px;height:30px}
+.cell{height:calc(44px*var(--fs,1))}.cell b{top:2px}
+.mh{padding:6px 10px}.mh button{width:36px;height:36px}
+#det{padding:8px 14px}.mf{padding:6px 10px}.mf button{height:40px}
+.fb{padding:10px 12px;gap:8px}
+.vr{display:flex;align-items:center;gap:8px}.vr small{color:var(--mut);font-size:.8em;line-height:1.25}.btn.mic{flex:none;padding:0 14px}
+.rec{background:var(--red)!important;color:#fff!important}
+@media(prefers-reduced-motion:no-preference){.rec{animation:pl 1s infinite}@keyframes pl{50%{opacity:.6}}}
+#qb{align-items:center;text-align:center}#qb canvas{width:100%;max-width:300px;height:auto;image-rendering:pixelated;border:1px solid var(--line);border-radius:8px}

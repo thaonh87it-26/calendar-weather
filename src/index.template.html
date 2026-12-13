@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1b3a">
+<meta name="description" content="Lịch âm, lịch - nhật ký và thời tiết 10 ngày, chạy offline.">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Thời tiết &amp; Lịch</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main>
+ <header>
+  <button class="date" id="dateBtn"></button>
+  <div class="hr">
+   <button class="mb" id="menu" data-ic="menu"></button>
+  </div>
+ </header>
+ <div id="home"></div>
+</main>
+
+<div class="ov" id="modal" hidden>
+ <div class="sheet" role="dialog" aria-modal="true">
+  <div class="mh"><button id="prev" data-ic="prev"></button><span id="mt"></span><button id="next" data-ic="next"></button></div>
+  <div id="grid"></div>
+  <div id="det"></div>
+  <div class="mf"><button id="yr" data-ic="list"></button><button id="tdy"></button><button id="cls" data-ic="x"></button></div>
+ </div>
+</div>
+<div id="toast" hidden></div>
+<div class="ov" id="fm" hidden></div>
+<div class="ov" id="lm" hidden></div>
+<div class="ov" id="sm" hidden></div>
+<div class="ov" id="al" hidden></div>
+<div class="ov" id="qm" hidden></div>
+<div class="ov" id="cm" hidden></div>
+<div class="ov" id="xm" hidden></div>
+<input type="file" id="fBk" accept="application/json,.json" hidden>
+<div id="iv" hidden><button class="ivx" data-a="ivx" data-ic="x"></button><div id="ivs"></div><span id="ivn"></span></div>
+<div id="wv" hidden><div class="wvh"><button data-a="wback" data-ic="prev"></button><span id="wvt"></span></div><div id="wvb"></div></div>
+<div class="ov" id="sc" hidden></div>
+<input type="file" id="fQr" accept="image/*" hidden>
+<input type="file" id="fGal" accept="image/*" multiple hidden>
+<input type="file" id="fCam" accept="image/*" capture="environment" hidden>
+
+<script>@@JS@@</script>
+</body>
+</html>

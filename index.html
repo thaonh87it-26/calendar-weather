@@ -518,40 +518,10 @@ function save(){read();const e={...F};e.alarm=!!(e.hasT&&e.type=='lich'&&e.alarm
  if(e.time&&e.type=='lich')askPerm();
  putEv(e).then(()=>{$('#fm').hidden=true;refresh()}).catch(()=>toast('Lỗi lưu / Save error'))}
 function addImgs(files){[...files].slice(0,24-F.imgs.length).forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);read();F.imgs.push(c.toDataURL('image/jpeg',.72));renderForm()};im.src=r.result};r.readAsDataURL(f)})}
-function act(a,v,el){switch(a){
- case'cal':openModal(today(),'diary');break;case'qr':openScan();break;case'scx':stopScan();break;case'qimg':$('#fQr').click();break;case'qx':$('#qm').hidden=true;break;case'qsh':shareQR();break;case'qdl':saveQR();break;
- case'share':read();if(!F.text.trim())toast(t('need'));else openQR(F);break;case'list':openList();break;
- case'add':openForm(null,el.dataset.k);break;case'tab':tab=v;renderAg();break;
- case'fx':$('#fm').hidden=true;break;case'lx':$('#lm').hidden=true;break;
- case'ltype':AL.type=v;document.querySelectorAll('#lm .seg button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));renderList();break;
- case'type':case'tonk':setType(a=='tonk'?'nk':v);break;
- case'rmimg':read();F.imgs.splice(+v,1);renderForm();break;
- case'pick':$('#fGal').click();break;case'cam':$('#fCam').click();break;
- case'fdel':if(confirm(t('delq')))delEv(F.id).then(()=>{$('#fm').hidden=true;refresh()});break;
- case'wsel':if(Date.now()-(WS.dragged||0)<500)break;WS.sel=el.dataset.id;WS.day=0;renderW();{const c=wsel();if(c)loadW(c,el.dataset.id=='gps');if(el.dataset.id=='gps')wGps()}break;
- case'wdel':WS.city=WS.city.filter(c=>c.id!=el.dataset.id);wSave();if(WS.sel==el.dataset.id)WS.sel=WS.gps?'gps':(WS.city[0]||{}).id;renderW();{const c=wsel();if(c)loadW(c)}break;
- case'wadd':openCity();break;case'cx':$('#cm').hidden=true;break;
- case'wtab':WS.tab=v;renderW();break;case'wday':WS.day=+v;renderW();break;
- case'wopen':$('#wv').hidden=false;renderW();break;case'wback':$('#wv').hidden=true;WS.day=0;renderW();break;
- case'cpre':{const x=PRE[+el.dataset.i];addCity({name:x[0],full:x[0],lat:x[1],lon:x[2]});break}
- case'cpick':{const x=CR[+el.dataset.i];addCity({name:x.name,full:[x.name,x.admin1,x.country].filter(Boolean).join(', '),lat:x.latitude,lon:x.longitude});break}
- case'lang':setLang(v);break;case'pn':localStorage.pn=v=='l'?'l':'g';applyLook();document.querySelectorAll('#sm [data-a=pn]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));break;
- case'unit':localStorage.unit=v=='F'?'F':'C';document.querySelectorAll('#sm [data-a=unit]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));renderW();break;
- case'fsr':localStorage.removeItem('fs');applyLook();{const r=$('#fsr');if(r)r.value=100;const l=$('#fsv');if(l)l.textContent='100%'}break;
- case'bk':exportBk();break;case'rs':$('#fBk').click();break;case'chg':openInfo('chg');break;case'abt':openInfo('abt');break;case'xx':$('#xm').hidden=true;break;case'iv':openIV(+v);break;case'ivx':$('#iv').hidden=true;break;
- case'save':save();break;
- case'mic':mic();break;case'sx':saveSet();$('#sm').hidden=true;break;case'ntest':askPerm();notify(t('test'),'OK');break;
- case'astop':stopAlarm();break;case'snz':{const x=AE;stopAlarm();setTimeout(()=>ring(x),300000);break}}}
-document.addEventListener('click',e=>{
- const d=e.target.closest('[data-del]');if(d){if(confirm(t('delq')))delEv(d.dataset.del).then(refresh);return}
- const a=e.target.closest('[data-a]');if(a){act(a.dataset.a,a.dataset.v,a);return}
- const r=e.target.closest('.ev');if(r){const x=EV.find(v=>v.id==r.dataset.id);if(x)openForm(x)}});
-document.addEventListener('change',e=>{const a=e.target.dataset.a;
- if(a=='has'){read();F.hasT=e.target.checked;F.time=F.hasT?(F.time||(F.type=='nk'?nowT():'08:00')):'';renderForm()}
- if(a=='rep'){read();renderForm()}
- if(e.target.id=='sOn'||e.target.id=='sMin')saveSet()});
-$('#fGal').onchange=e=>{addImgs(e.target.files);e.target.value=''};
-$('#fCam').onchange=e=>{addImgs(e.target.files);e.target.value=''};
+function openIV(i){read();const im=F.imgs;if(!im.length)return;const el=$('#ivs');
+ el.innerHTML=im.map(x=>`<img src="${x}" alt="">`).join('');$('#ivn').textContent=(i+1)+'/'+im.length;$('#iv').hidden=false;
+ el.scrollLeft=i*el.clientWidth;requestAnimationFrame(()=>{el.scrollLeft=i*el.clientWidth})}
+$('#ivs').onscroll=e=>{const el=e.target;$('#ivn').textContent=(Math.round(el.scrollLeft/(el.clientWidth||1))+1)+'/'+el.children.length};
 /* ===== Bước 3: giọng nói, thông báo ===== */
 //#VOICE
 const WDN={'hai':1,'ba':2,'tư':3,'năm':4,'sáu':5,'bảy':6,'bẩy':6};
@@ -612,26 +582,6 @@ function mic(){
  try{rec.start()}catch(x){rec=null}}
 
 const REM=()=>{try{return{on:true,min:5,...JSON.parse(localStorage.rem||'{}')}}catch(e){return{on:true,min:5}}};
-function openSet(){const r=REM(),f=Math.round(fsv()*100),u=localStorage.unit=='F'?'F':'C';
- $('#sm').innerHTML=`<div class="sheet"><div class="mh"><span>${ic('gear')}${t('set')}</span><button data-a="sx">${ic('x')}</button></div><div class="fb">
- <div class="sh">${ic('globe')}${t('lang')}</div>
- <div class="seg">${['vi','en'].map(l=>`<button class="lgb${lang==l?' on':''}" data-a="lang" data-v="${l}">${FLAG[l]}<span>${l=='vi'?'Tiếng Việt':'English'}</span></button>`).join('')}</div>
- <div class="sh">${ic('type')}${t('fsz')}<b id="fsv">${f}%</b><button data-a="fsr" title="100%">${ic('rep')}</button></div>
- <input type="range" id="fsr" min="80" max="140" step="5" value="${f}">
- <select id="ffs">${Object.keys(FONTS).map(k=>`<option value="${k}"${(localStorage.ff||'sys')==k?' selected':''}>${FONTS[k][li(lang)]}</option>`).join('')}</select>
- <div class="sh">${ic('sun')}${t('unit')}</div>
- <div class="seg">${['C','F'].map(x=>`<button class="${u==x?'on':''}" data-a="unit" data-v="${x}">°${x}</button>`).join('')}</div>
- <div class="sh">${ic('layers')}${t('pnl')}</div>
- <div class="seg">${[['g','pgl'],['l','plt']].map(([k,l])=>`<button class="${(localStorage.pn=='l'?'l':'g')==k?'on':''}" data-a="pn" data-v="${k}">${t(l)}</button>`).join('')}</div>
- <label class="chk"><input type="checkbox" id="sFx"${localStorage.fx=='0'?'':' checked'}>${ic('sun')}${t('fx')}</label>
- <label class="chk"><input type="checkbox" id="sOn"${r.on?' checked':''}>${ic('bell')}${t('remind')}</label>
- <label>${t('before')}<input type="number" id="sMin" min="0" max="1440" value="${r.min}"></label>
- <button class="btn" data-a="ntest">${ic('bell')}<span>${t('test')}</span></button><p class="mut sm" style="margin:0">${t('nnote')}</p>
- <div class="sh">${ic('dl')}${t('bkt')}</div>
- <div class="two"><button class="btn" data-a="bk">${ic('dl')}<span>${t('bk')}</span></button><button class="btn" data-a="rs">${ic('upl')}<span>${t('rs')}</span></button></div>
- <div class="two"><button class="btn" data-a="chg">${ic('list')}<span>${t('upd')}</span></button><button class="btn" data-a="abt">${ic('info')}<span>${t('about')}</span></button></div>
- </div><div class="mf"><button class="on" data-a="sx">${ic('ok')}<span>${t('done')}</span></button></div></div>`;$('#sm').hidden=false}
-function saveSet(){if(!$('#sOn'))return;const on=$('#sOn').checked;localStorage.rem=JSON.stringify({on,min:Math.min(1440,Math.max(0,+$('#sMin').value||0))});if(on)askPerm()}
 function askPerm(){if('Notification' in window&&Notification.permission=='default')Notification.requestPermission()}
 function notify(ti,body){
  toast(ti+': '+body,5000);
@@ -943,22 +893,21 @@ function lySync(){if(LST.length>LHD){while(LHD<LST.length)history.pushState({u:+
 function lyPop(){if(LSK){LSK=0;return null}if(!LST.length){LHD=0;return null}LHD=Math.max(0,LHD-1);return LST.pop()}
 //#/LAYERS
 function closeLayer(id){if(id=='sc')return stopScan();if(id=='wv'){$('#wv').hidden=true;WS.day=0;renderW();return}$('#'+id).hidden=true}
-const mo=new MutationObserver(rs=>{rs.forEach(r=>lyApply(r.target.id,r.target.hidden));lySync()});
-['modal','fm','lm','sm','xm','qm','sc','cm','wv','iv'].forEach(id=>mo.observe($('#'+id),{attributes:true,attributeFilter:['hidden']}));
+// Popup mở sau luôn nằm trên popup mở trước (không phụ thuộc thứ tự trong HTML)
+const OVS=['modal','fm','lm','sm','xm','qm','sc','cm','wv','iv'];
+function lyZ(){OVS.forEach(id=>{const e=$('#'+id);if(e)e.style.zIndex=''});LST.forEach((id,i)=>{const e=$('#'+id);if(e)e.style.zIndex=10+i})}
+const mo=new MutationObserver(rs=>{rs.forEach(r=>lyApply(r.target.id,r.target.hidden));lySync();lyZ()});
+OVS.forEach(id=>mo.observe($('#'+id),{attributes:true,attributeFilter:['hidden']}));
 addEventListener('popstate',()=>{const id=lyPop();if(id)closeLayer(id)});
 document.addEventListener('click',e=>{const o=e.target;if(o.classList&&o.classList.contains('ov')&&o.id!='al'&&!o.hidden)closeLayer(o.id)});
-function openIV(i){read();const im=F.imgs;if(!im.length)return;const el=$('#ivs');
- el.innerHTML=im.map(x=>`<img src="${x}" alt="">`).join('');$('#ivn').textContent=(i+1)+'/'+im.length;$('#iv').hidden=false;
- el.scrollLeft=i*el.clientWidth;requestAnimationFrame(()=>{el.scrollLeft=i*el.clientWidth})}
-$('#ivs').onscroll=e=>{const el=e.target;$('#ivn').textContent=(Math.round(el.scrollLeft/(el.clientWidth||1))+1)+'/'+el.children.length};
-
 /* ===== Bước 6: thiết lập ===== */
-const VER='2.3';
+const VER='2.4';
 const FONTS={sys:['Mặc định','Default','system-ui,"Segoe UI",Roboto,sans-serif'],sans:['Sans','Sans','Arial,Helvetica,sans-serif'],serif:['Serif','Serif','Georgia,"Times New Roman",serif'],round:['Tròn','Rounded','"Trebuchet MS",Verdana,sans-serif'],mono:['Mono','Mono','"Courier New",monospace']};
 const fsv=()=>Math.min(1.4,Math.max(.8,+localStorage.fs||1));
 function applyLook(){document.documentElement.classList.toggle('pl',localStorage.pn=='l');const r=document.documentElement.style;r.setProperty('--fs',fsv());r.setProperty('--ff',(FONTS[localStorage.ff]||FONTS.sys)[2])}
 applyLook();
-const CHG=[['2.3','12/2026','Giao diện gọn: nút và ô nhập nhỏ lại, bớt khoảng trắng ở mọi popup, sửa thanh cuộn ngang ở Cài đặt','Compact UI: smaller buttons and inputs, less whitespace in all popups, fixed horizontal scrollbar in Settings'],
+const CHG=[['2.4','12/2026','Sửa lỗi: popup chi tiết mở từ danh sách bị che dưới danh sách; popup mở sau luôn nằm trên','Fix: detail popup opened from the list was hidden under the list; newer popups now always stack on top'],
+['2.3','12/2026','Giao diện gọn: nút và ô nhập nhỏ lại, bớt khoảng trắng ở mọi popup, sửa thanh cuộn ngang ở Cài đặt','Compact UI: smaller buttons and inputs, less whitespace in all popups, fixed horizontal scrollbar in Settings'],
 ['2.2','12/2026','Popup kiểu kính mờ ít trong suốt; thêm tùy chọn Kiểu khung: Kính mờ hoặc Sáng','Frosted popups with less transparency; new Panel style option: Frosted or Bright'],
 ['2.1','12/2026','Lịch/nhật ký lên đầu, thẻ kính mờ thống nhất, bỏ dải giờ và dải ngày, popup cách lề, giảm lỗi treo khi mở lại app','Agenda on top, unified glass cards, removed hourly/daily strips, popup margin, fewer freezes on reopen'],
 ['2.0','12/2026','Màn chính mới: thẻ thời tiết lớn, dải giờ, dải 7 ngày có lịch âm và thời tiết, logo ứng dụng','New home: big weather card, hourly strip, 7-day strip with lunar dates and weather, app logo'],
@@ -977,6 +926,28 @@ function openInfo(k){const i=li(lang);
  $('#xm').innerHTML=`<div class="sheet"><div class="mh"><span>${ic(k=='chg'?'list':'info')}${t(k=='chg'?'upd':'about')}</span><button data-a="xx">${ic('x')}</button></div><div class="fb">`+
  (k=='chg'?CHG.slice(0,10).map(c=>`<div class="chg"><b>${c[0]}</b><small>${c[1]}</small><p>${c[2+i]}</p></div>`).join(''):
   `<h3>${t('wea')} &amp; ${t('lich')}</h3><p class="mut sm" style="margin:0">${t('ver')} ${VER}</p>`+ABT.map(a=>`<div class="abt">${ic(a[0])}<span>${a[1+i]}</span></div>`).join(''))+`</div></div>`;$('#xm').hidden=false}
+function openSet(){const r=REM(),f=Math.round(fsv()*100),u=localStorage.unit=='F'?'F':'C';
+ $('#sm').innerHTML=`<div class="sheet"><div class="mh"><span>${ic('gear')}${t('set')}</span><button data-a="sx">${ic('x')}</button></div><div class="fb">
+ <div class="sh">${ic('globe')}${t('lang')}</div>
+ <div class="seg">${['vi','en'].map(l=>`<button class="lgb${lang==l?' on':''}" data-a="lang" data-v="${l}">${FLAG[l]}<span>${l=='vi'?'Tiếng Việt':'English'}</span></button>`).join('')}</div>
+ <div class="sh">${ic('type')}${t('fsz')}<b id="fsv">${f}%</b><button data-a="fsr" title="100%">${ic('rep')}</button></div>
+ <input type="range" id="fsr" min="80" max="140" step="5" value="${f}">
+ <select id="ffs">${Object.keys(FONTS).map(k=>`<option value="${k}"${(localStorage.ff||'sys')==k?' selected':''}>${FONTS[k][li(lang)]}</option>`).join('')}</select>
+ <div class="sh">${ic('sun')}${t('unit')}</div>
+ <div class="seg">${['C','F'].map(x=>`<button class="${u==x?'on':''}" data-a="unit" data-v="${x}">°${x}</button>`).join('')}</div>
+ <div class="sh">${ic('layers')}${t('pnl')}</div>
+ <div class="seg">${[['g','pgl'],['l','plt']].map(([k,l])=>`<button class="${(localStorage.pn=='l'?'l':'g')==k?'on':''}" data-a="pn" data-v="${k}">${t(l)}</button>`).join('')}</div>
+ <label class="chk"><input type="checkbox" id="sFx"${localStorage.fx=='0'?'':' checked'}>${ic('sun')}${t('fx')}</label>
+ <label class="chk"><input type="checkbox" id="sOn"${r.on?' checked':''}>${ic('bell')}${t('remind')}</label>
+ <label>${t('before')}<input type="number" id="sMin" min="0" max="1440" value="${r.min}"></label>
+ <button class="btn" data-a="ntest">${ic('bell')}<span>${t('test')}</span></button><p class="mut sm" style="margin:0">${t('nnote')}</p>
+ <div class="sh">${ic('dl')}${t('bkt')}</div>
+ <div class="two"><button class="btn" data-a="bk">${ic('dl')}<span>${t('bk')}</span></button><button class="btn" data-a="rs">${ic('upl')}<span>${t('rs')}</span></button></div>
+ <div class="two"><button class="btn" data-a="chg">${ic('list')}<span>${t('upd')}</span></button><button class="btn" data-a="abt">${ic('info')}<span>${t('about')}</span></button></div>
+ </div><div class="mf"><button class="on" data-a="sx">${ic('ok')}<span>${t('done')}</span></button></div></div>`;$('#sm').hidden=false}
+function saveSet(){if(!$('#sOn'))return;const on=$('#sOn').checked;localStorage.rem=JSON.stringify({on,min:Math.min(1440,Math.max(0,+$('#sMin').value||0))});if(on)askPerm()}
+document.addEventListener('input',e=>{if(e.target.id=='fsr'){localStorage.fs=e.target.value/100;applyLook();$('#fsv').textContent=e.target.value+'%'}});
+document.addEventListener('change',e=>{if(e.target.id=='ffs'){localStorage.ff=e.target.value;applyLook()}if(e.target.id=='sFx'){localStorage.fx=e.target.checked?'1':'0';SKYK='';skyUpdate()}});
 //#BK
 const RP=['day','week','month','year'],DRX=/^\d{4}-\d\d-\d\d$/;
 function cleanEv(x){if(!x||typeof x!='object'||typeof x.id!='string'||!/^[\w.-]{1,60}$/.test(x.id)||typeof x.text!='string'||!DRX.test(x.date||'')||(x.type!='lich'&&x.type!='nk'))return null;
@@ -993,8 +964,6 @@ $('#fBk').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   await putMany(ok);
   (Array.isArray(o.cities)?o.cities:[]).forEach(c=>{if(c&&typeof c.name=='string'&&isFinite(c.lat)&&isFinite(c.lon)&&!wlist().some(x=>wkey(x)==wkey(c)))WS.city.push({id:'c'+Date.now()+Math.random().toString(36).slice(2,5),name:c.name.slice(0,80),full:String(c.full||c.name).slice(0,160),lat:+c.lat,lon:+c.lon})});
   wSave();refresh();renderW();toast(t('rsok')+': '+ok.length)}catch(x){toast(t('rsbad'),3000)}};
-document.addEventListener('input',e=>{if(e.target.id=='fsr'){localStorage.fs=e.target.value/100;applyLook();$('#fsv').textContent=e.target.value+'%'}});
-document.addEventListener('change',e=>{if(e.target.id=='ffs'){localStorage.ff=e.target.value;applyLook()}if(e.target.id=='sFx'){localStorage.fx=e.target.checked?'1':'0';SKYK='';skyUpdate()}});
 
 /* ===== Giao diện: nền thời tiết động ===== */
 //#SKY
@@ -1031,6 +1000,40 @@ document.addEventListener('visibilitychange',()=>{const h=document.documentEleme
  SKYK='';skyUpdate();renderHome()});
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 document.addEventListener('resume',()=>{SKYK='';skyUpdate();renderHome()});
+function act(a,v,el){switch(a){
+ case'cal':openModal(today(),'diary');break;case'qr':openScan();break;case'scx':stopScan();break;case'qimg':$('#fQr').click();break;case'qx':$('#qm').hidden=true;break;case'qsh':shareQR();break;case'qdl':saveQR();break;
+ case'share':read();if(!F.text.trim())toast(t('need'));else openQR(F);break;case'list':openList();break;
+ case'add':openForm(null,el.dataset.k);break;case'tab':tab=v;renderAg();break;
+ case'fx':$('#fm').hidden=true;break;case'lx':$('#lm').hidden=true;break;
+ case'ltype':AL.type=v;document.querySelectorAll('#lm .seg button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));renderList();break;
+ case'type':case'tonk':setType(a=='tonk'?'nk':v);break;
+ case'rmimg':read();F.imgs.splice(+v,1);renderForm();break;
+ case'pick':$('#fGal').click();break;case'cam':$('#fCam').click();break;
+ case'fdel':if(confirm(t('delq')))delEv(F.id).then(()=>{$('#fm').hidden=true;refresh()});break;
+ case'wsel':if(Date.now()-(WS.dragged||0)<500)break;WS.sel=el.dataset.id;WS.day=0;renderW();{const c=wsel();if(c)loadW(c,el.dataset.id=='gps');if(el.dataset.id=='gps')wGps()}break;
+ case'wdel':WS.city=WS.city.filter(c=>c.id!=el.dataset.id);wSave();if(WS.sel==el.dataset.id)WS.sel=WS.gps?'gps':(WS.city[0]||{}).id;renderW();{const c=wsel();if(c)loadW(c)}break;
+ case'wadd':openCity();break;case'cx':$('#cm').hidden=true;break;
+ case'wtab':WS.tab=v;renderW();break;case'wday':WS.day=+v;renderW();break;
+ case'wopen':$('#wv').hidden=false;renderW();break;case'wback':$('#wv').hidden=true;WS.day=0;renderW();break;
+ case'cpre':{const x=PRE[+el.dataset.i];addCity({name:x[0],full:x[0],lat:x[1],lon:x[2]});break}
+ case'cpick':{const x=CR[+el.dataset.i];addCity({name:x.name,full:[x.name,x.admin1,x.country].filter(Boolean).join(', '),lat:x.latitude,lon:x.longitude});break}
+ case'lang':setLang(v);break;case'pn':localStorage.pn=v=='l'?'l':'g';applyLook();document.querySelectorAll('#sm [data-a=pn]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));break;
+ case'unit':localStorage.unit=v=='F'?'F':'C';document.querySelectorAll('#sm [data-a=unit]').forEach(b=>b.classList.toggle('on',b.dataset.v==v));renderW();break;
+ case'fsr':localStorage.removeItem('fs');applyLook();{const r=$('#fsr');if(r)r.value=100;const l=$('#fsv');if(l)l.textContent='100%'}break;
+ case'bk':exportBk();break;case'rs':$('#fBk').click();break;case'chg':openInfo('chg');break;case'abt':openInfo('abt');break;case'xx':$('#xm').hidden=true;break;case'iv':openIV(+v);break;case'ivx':$('#iv').hidden=true;break;
+ case'save':save();break;
+ case'mic':mic();break;case'sx':saveSet();$('#sm').hidden=true;break;case'ntest':askPerm();notify(t('test'),'OK');break;
+ case'astop':stopAlarm();break;case'snz':{const x=AE;stopAlarm();setTimeout(()=>ring(x),300000);break}}}
+document.addEventListener('click',e=>{
+ const d=e.target.closest('[data-del]');if(d){if(confirm(t('delq')))delEv(d.dataset.del).then(refresh);return}
+ const a=e.target.closest('[data-a]');if(a){act(a.dataset.a,a.dataset.v,a);return}
+ const r=e.target.closest('.ev');if(r){const x=EV.find(v=>v.id==r.dataset.id);if(x)openForm(x)}});
+document.addEventListener('change',e=>{const a=e.target.dataset.a;
+ if(a=='has'){read();F.hasT=e.target.checked;F.time=F.hasT?(F.time||(F.type=='nk'?nowT():'08:00')):'';renderForm()}
+ if(a=='rep'){read();renderForm()}
+ if(e.target.id=='sOn'||e.target.id=='sMin')saveSet()});
+$('#fGal').onchange=e=>{addImgs(e.target.files);e.target.value=''};
+$('#fCam').onchange=e=>{addImgs(e.target.files);e.target.value=''};
 document.querySelectorAll('[data-ic]').forEach(b=>b.innerHTML=ic(b.dataset.ic));
 $('#dateBtn').onclick=()=>openModal(today(),'lunar');
 

@@ -1,0 +1,29 @@
+/* v14: nền thời tiết động */
+#sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--sk,linear-gradient(#0b1b3a,#2a3f73))}
+.bgp #sky *{animation-play-state:paused!important}
+#sky.chg{animation:skyin .9s ease-out}@keyframes skyin{from{opacity:0}to{opacity:1}}
+#sky i{position:absolute;display:block}
+#sky .sun{top:6%;right:9%;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#fffbe0 0 38%,#ffe27a 39% 62%,rgba(255,215,100,0) 74%);box-shadow:0 0 90px 36px rgba(255,224,130,.5);animation:pulse 7s ease-in-out infinite}
+#sky .sun.dim{opacity:.55;box-shadow:0 0 70px 24px rgba(255,224,130,.3)}
+#sky .moon{top:8%;right:12%;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffdf0,#e9e4c8 70%);box-shadow:0 0 50px 14px rgba(255,248,210,.35)}
+#sky .moon.dim{opacity:.5}
+@keyframes pulse{50%{transform:scale(1.07);opacity:.92}}
+#sky .cl{top:var(--y);left:-30%;width:170px;height:52px;border-radius:52px;background:rgba(var(--c),var(--a));animation:drift var(--d) linear var(--o) infinite}
+#sky .cl::before,#sky .cl::after{content:"";position:absolute;border-radius:50%;background:inherit}
+#sky .cl::before{left:26px;top:-24px;width:68px;height:68px}#sky .cl::after{left:76px;top:-34px;width:86px;height:86px}
+@keyframes drift{from{transform:translateX(0) scale(var(--s))}to{transform:translateX(155vw) scale(var(--s))}}
+#sky .dr{top:-12%;left:var(--x);width:1.5px;height:var(--h);background:linear-gradient(rgba(200,220,245,0),rgba(200,220,245,.8));animation:fall var(--t) linear var(--o) infinite}
+@keyframes fall{from{transform:translate3d(0,0,0) rotate(12deg)}to{transform:translate3d(-70px,118vh,0) rotate(12deg)}}
+#sky .fk{top:-6%;left:var(--x);width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:.85;animation:snow var(--t) linear var(--o) infinite}
+@keyframes snow{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(24px,56vh,0)}100%{transform:translate3d(-12px,114vh,0)}}
+#sky .sr{left:var(--x);top:var(--y);width:var(--z);height:var(--z);border-radius:50%;background:#fff;animation:tw var(--t) ease-in-out var(--o) infinite}
+@keyframes tw{50%{opacity:.2}}
+#sky .bolt{inset:0;animation:bolt 8s infinite}
+@keyframes bolt{0%,91%,95%,100%{background:rgba(255,255,255,0)}92%{background:rgba(255,255,255,.5)}93%{background:rgba(255,255,255,.05)}94%{background:rgba(255,255,255,.38)}}
+#sky .fg{left:-20%;width:140%;height:120px;top:var(--y);background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);filter:blur(14px);animation:fogm var(--d) ease-in-out var(--o) infinite alternate}
+@keyframes fogm{to{transform:translateX(20%)}}
+@media(prefers-reduced-motion:reduce){#sky *{animation:none!important}#sky .dr,#sky .fk,#sky .bolt{display:none}}
+.card{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 18px rgba(0,0,0,.14)}
+.date,.mb{background:rgba(8,24,52,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.wc{background:rgba(8,24,52,.38)}.wc.on{background:rgba(8,24,52,.72)}.wc.add{background:none}
+.wloc,.date,.wvh{text-shadow:0 1px 3px rgba(0,0,0,.45)}

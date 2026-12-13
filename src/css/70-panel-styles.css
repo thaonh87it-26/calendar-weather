@@ -1,0 +1,86 @@
+/* v17: hai kiểu khung. Mặc định "kính mờ" (tối, hơi trong); html.pl = "sáng" (nền sáng, gần như không trong suốt) */
+.ov{padding:calc(env(safe-area-inset-top) + 14px) 8px 8px}
+.sheet{border-radius:20px;max-height:calc(100dvh - 28px - env(safe-area-inset-top))}
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.date,.mb{background:rgba(8,24,52,.5)}
+html:not(.pl) .hero,html:not(.pl) #ag.card,html:not(.pl) #wx .card,html:not(.pl) #wvb .card{background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.06)),rgba(8,26,56,.46);border:1px solid rgba(255,255,255,.2);color:#fff;box-shadow:0 6px 22px rgba(0,0,0,.2);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+html:not(.pl) #ag .mut,html:not(.pl) #wx .mut,html:not(.pl) #wvb .mut{color:rgba(255,255,255,.74)}
+html:not(.pl) #ag .ch b{color:#fff}
+html:not(.pl) #ag .tabs button{background:rgba(255,255,255,.14);color:#fff}
+html:not(.pl) #ag .tabs .on{background:rgba(255,255,255,.92);color:#0b2a55;text-shadow:none}
+html:not(.pl) #ag .cb button{background:rgba(255,255,255,.16);color:#fff}
+html:not(.pl) #ag .cb .fab{background:#2f9bff;color:#fff}
+html:not(.pl) #ag .dh{color:rgba(255,255,255,.72)}
+html:not(.pl) #ag .dh.td{color:#8fd6ff}
+html:not(.pl) #ag .ev{background:rgba(255,255,255,.13);color:#fff}
+html:not(.pl) #ag .ev.kl{background:rgba(90,160,240,.18);border-left-color:#5aa9ff}
+html:not(.pl) #ag .ev.kn{background:rgba(70,200,130,.18);border-left-color:#4fd18b}
+html:not(.pl) #ag .tm{color:#a6d8ff}
+html:not(.pl) #ag .ev .ic{color:inherit}
+html:not(.pl) #ag .dl{background:rgba(255,120,120,.22);color:#ffc0c0}
+html:not(.pl) #wx .cl,html:not(.pl) #wvb .cl{fill:#fff}
+html:not(.pl) #wx .cx,html:not(.pl) #wvb .cx{fill:rgba(255,255,255,.78)}
+html:not(.pl) #wx .wtabs button,html:not(.pl) #wvb .wtabs button{color:rgba(255,255,255,.7)}
+html:not(.pl) #wx .wtabs .on,html:not(.pl) #wvb .wtabs .on{color:#fff;border-color:#ffc233}
+html:not(.pl) #wvb .wst{background:rgba(255,255,255,.14)}
+html:not(.pl) #wvb .wst small{color:rgba(255,255,255,.78)}
+html:not(.pl) #wvb .wd1{color:#fff}
+html:not(.pl) #wvb .dc{background:rgba(255,255,255,.12);color:#fff}
+html:not(.pl) #wvb .dc.on{border-color:#ffc233}
+html:not(.pl) #wvb .dc small{color:rgba(255,255,255,.76)}
+html:not(.pl) #wvb .hi{color:#ffcf5a}
+html:not(.pl) #wvb .lo{color:#8fd0ff}
+html:not(.pl) .sheet{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03)),rgba(10,28,60,.93);color:#fff;border:1px solid rgba(255,255,255,.24);box-shadow:0 14px 44px rgba(0,0,0,.5);color-scheme:dark}
+html:not(.pl) .sheet .mh{background:linear-gradient(90deg,rgba(47,155,255,.38),rgba(255,255,255,.07));border-bottom:1px solid rgba(255,255,255,.16)}
+html:not(.pl) .sheet .mh.nk{background:linear-gradient(90deg,rgba(47,160,100,.45),rgba(255,255,255,.07))}
+html:not(.pl) .sheet .mh button{background:rgba(255,255,255,.18)}
+html:not(.pl) .sheet .mf{border-top-color:rgba(255,255,255,.16)}
+html:not(.pl) .sheet .mf button,html:not(.pl) .sheet .btn,html:not(.pl) .sheet .seg button,html:not(.pl) .sheet .tabs button{background:rgba(255,255,255,.14);color:#fff}
+html:not(.pl) .sheet .mf button.on,html:not(.pl) .sheet .seg .on,html:not(.pl) .sheet .tabs .on{background:#2f9bff;color:#fff}
+html:not(.pl) .sheet .seg [data-v=nk].on{background:#2f9f64}
+html:not(.pl) .sheet .mut{color:rgba(255,255,255,.72)}
+html:not(.pl) .sheet .sh{color:#8fd6ff}
+html:not(.pl) .sheet .sh b{color:#fff}
+html:not(.pl) .sheet .sh button{background:rgba(255,255,255,.16);color:#fff}
+html:not(.pl) .sheet .fb input,html:not(.pl) .sheet .fb select,html:not(.pl) .sheet .fb textarea{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+html:not(.pl) .sheet .fb input::placeholder,html:not(.pl) .sheet .fb textarea::placeholder{color:rgba(255,255,255,.55)}
+html:not(.pl) .sheet select option{background:#12284a;color:#fff}
+html:not(.pl) .sheet .fb label{color:rgba(255,255,255,.78)}
+html:not(.pl) .sheet .fb .chk{color:#fff}
+html:not(.pl) .sheet .chip{background:rgba(255,255,255,.16);color:#fff}
+html:not(.pl) .sheet .chip small{color:rgba(255,255,255,.72)}
+html:not(.pl) .sheet .row{color:#fff;border-bottom-color:rgba(255,255,255,.14)}
+html:not(.pl) .sheet .row b{color:#8fd6ff}
+html:not(.pl) .sheet .ev{background:rgba(255,255,255,.12);color:#fff}
+html:not(.pl) .sheet .ev.kl{background:rgba(90,160,240,.2);border-left-color:#5aa9ff}
+html:not(.pl) .sheet .ev.kn{background:rgba(70,200,130,.2);border-left-color:#4fd18b}
+html:not(.pl) .sheet .tm{color:#a6d8ff}
+html:not(.pl) .sheet .ev .ic{color:inherit}
+html:not(.pl) .sheet .dl{background:rgba(255,120,120,.22);color:#ffc0c0}
+html:not(.pl) .sheet .dh{color:rgba(255,255,255,.72)}
+html:not(.pl) .sheet .dh.td{color:#8fd6ff}
+html:not(.pl) .sheet h4{color:#8fd6ff}
+html:not(.pl) .sheet h4.g{color:#6be08f}
+html:not(.pl) .sheet h4.b{color:#ff9d9d}
+html:not(.pl) .sheet .hol{color:#fff}
+html:not(.pl) .sheet .hol.off{color:#ff9d9d}
+html:not(.pl) .sheet .chg b{color:#8fd6ff}
+html:not(.pl) .sheet .abt .ic{color:#8fd6ff}
+html:not(.pl) .sheet #grid{background:rgba(255,255,255,.05)}
+html:not(.pl) .sheet .wh{color:#8fd6ff}
+html:not(.pl) .sheet .wh.cn{color:#ff9d9d}
+html:not(.pl) .sheet .wh.t7{color:#ffb3a8}
+html:not(.pl) .sheet .cell{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.14);color:#fff}
+html:not(.pl) .sheet .cell small{color:rgba(255,255,255,.7)}
+html:not(.pl) .sheet .cell.t7 b{color:#ffb3a8}
+html:not(.pl) .sheet .cell.cn b{color:#ff9d9d}
+html:not(.pl) .sheet .cell.hasev{background:rgba(255,200,90,.26)}
+html:not(.pl) .sheet .cell.today,html:not(.pl) .sheet .cell.today.hasev{background:#16808d}
+html:not(.pl) .sheet .cell.today small{color:#fff}
+html:not(.pl) .sheet #qb canvas{border-color:rgba(255,255,255,.3)}
+html.pl .card,html.pl .hero{background:rgba(255,255,255,.97);border:1px solid #fff;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.18);text-shadow:none}
+html.pl .hc{background:#eef2f7}html.pl .hc small,html.pl .hmeta{color:var(--mut);opacity:1}
+html.pl .sheet{background:#fff;border:1px solid #fff;box-shadow:0 14px 44px rgba(0,0,0,.4)}
+html.pl .aqc{color:var(--aqd)!important}html.pl .lh{color:#d98e00}html.pl .ll{color:#0f6290}
+html.pl #wvb path[stroke="#7cc4ff"]{stroke:#0f6290}html.pl #wvb circle[fill="#7cc4ff"]{fill:#0f6290}
+.lh{color:#ffc233}.ll{color:#7cc4ff}

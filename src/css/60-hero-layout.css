@@ -1,0 +1,11 @@
+/* v15: bố cục kiểu app lịch thời tiết */
+.date .lg{width:18px;height:18px;border-radius:4px;flex:none}
+.hero{background:rgba(8,26,56,.36);-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:10px 12px;margin-bottom:8px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);cursor:pointer}
+.hrow{display:flex;align-items:center;gap:8px}
+.hico{font-size:3em;line-height:1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.htemp{font-size:3.5em;font-weight:300;line-height:1;letter-spacing:-2px}.htemp small{font-size:.3em;font-weight:500;letter-spacing:0;vertical-align:top;margin-left:2px;position:relative;top:.4em}
+.hside{display:flex;flex-direction:column;margin-left:auto;text-align:right;font-size:.82em;gap:1px;min-width:0}.hside b{font-size:1.15em}
+.hmeta{font-size:.72em;opacity:.88;margin:5px 0 6px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}.hmeta .ic{width:1em;height:1em}
+.hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.hc{background:rgba(255,255,255,.15);border-radius:10px;padding:2px 4px;text-align:center;min-height:30px;display:flex;flex-direction:column;justify-content:center}
+.hc small{font-size:.66em;opacity:.85}.hc b{font-size:.85em}.hc.wide{grid-column:span 2}

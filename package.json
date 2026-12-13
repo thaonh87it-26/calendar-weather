@@ -1,0 +1,11 @@
+{
+  "name": "thoitiet-app",
+  "private": true,
+  "description": "Ứng dụng web cài được (PWA). Mã nguồn trong src/, ghép thành index.html bằng build.js",
+  "scripts": {
+    "build": "node build.js",
+    "check": "node build.js --check",
+    "test": "node tests/run.js",
+    "codemap": "node tools/codemap.js"
+  }
+}

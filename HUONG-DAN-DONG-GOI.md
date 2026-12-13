@@ -8,6 +8,9 @@
 | `sw.js` | Service worker: lưu app để chạy offline |
 | `icon-48.png` ... `icon-1024.png` (11 file), `icon-maskable-192.png`, `icon-maskable-512.png` | Bộ icon ứng dụng (PNG, có kênh trong suốt) |
 
+**Chỉ các file trong bảng này mới đưa lên hosting.** Thư mục `src/`, `tools/`, `tests/`, `build.js`, `package.json` và các file `.md` chỉ dùng khi phát triển.
+`index.html` được ghép từ `src/` bằng `node build.js`; luôn chạy lệnh này trước khi tải lên.
+
 ## 2. Đưa lên mạng (bắt buộc HTTPS)
 PWABuilder, camera, micro, vị trí và thông báo đều cần HTTPS. Có thể dùng miễn phí:
 GitHub Pages, Netlify, Cloudflare Pages, Vercel. Tải toàn bộ file trong gói (index.html, manifest.json, sw.js và 13 file icon) lên cùng một thư mục, rồi mở
@@ -49,10 +52,11 @@ Kiểm tra nhanh trong Chrome: F12 > Application > Manifest (không báo lỗi) 
   Gỡ ứng dụng hoặc xóa dữ liệu trình duyệt sẽ mất dữ liệu chưa sao lưu.
 
 ## 6. Cập nhật phiên bản
-1. Sửa file cần thiết.
-2. Trong `sw.js`, tăng số ở dòng `const V = 'tt-v20'` (thành `tt-v20`...). Bước này bắt buộc để máy người dùng tải bản mới.
-3. Trong `index.html`, tìm `const VER=` và thêm một dòng mới ở đầu mảng `CHG` (mục Cập nhật).
-4. Tải lại các file lên hosting. Ứng dụng đã cài sẽ tự nhận bản mới ở lần mở sau (có thể phải mở lại 2 lần).
+1. Sửa trong `src/` (tìm đúng module bằng `CODEMAP.md`).
+2. `sw.js`: tăng số ở dòng `const V = 'tt-v21'` (thành `tt-v22`...). Bắt buộc để máy người dùng tải bản mới.
+3. `src/js/80-settings.js`: tăng `VER` và thêm một dòng ở đầu mảng `CHG` (mục Cập nhật).
+4. Chạy `node build.js && node tests/run.js` (phải báo 0 lỗi).
+5. Tải `index.html`, `sw.js` (và các file đổi) lên hosting. Ứng dụng đã cài tự nhận bản mới ở lần mở sau (có thể phải mở lại 2 lần).
    Bản APK/MSIX không phải đóng gói lại, vì nội dung lấy từ website.
 
 ## 7. Danh sách kiểm thử trước khi phát hành

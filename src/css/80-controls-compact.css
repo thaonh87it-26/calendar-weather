@@ -1,0 +1,24 @@
+/* v18: nút và ô nhập gọn, cân đối với chữ; bớt khoảng trắng (đơn vị em nên đổi theo cỡ chữ) */
+.fb{padding:8px 12px;gap:6px;overflow-x:hidden}.fb>*{min-width:0;max-width:100%}
+.mh{padding:.3em .7em;font-size:.95em}.mh button{width:2.3em;height:2.3em}.mh .ic{width:1.15em;height:1.15em}
+.mf{padding:.4em .7em;gap:6px}.mf button{font-size:.84em;min-height:2.6em;min-width:0;height:auto;padding:0 1em;border-radius:10px;gap:5px}
+.mf .ic,.btn .ic,.seg .ic,.tabs .ic{width:1.1em;height:1.1em}
+.btn{font-size:.84em;min-height:2.6em;height:auto;padding:0 .9em;border-radius:10px;gap:5px}.btn.mic{padding:0 .9em}
+.seg,.tabs{gap:5px;margin-bottom:3px}.seg button{font-size:.82em;min-height:2.5em;height:auto;padding:0 .8em}
+.tabs button{min-height:2.2em;height:auto}
+.fb input,.fb select,.fb textarea{padding:.5em .7em;border-radius:9px;font-size:.88em}
+.fb textarea{min-height:4.4em}.fb label{font-size:.76em;gap:2px}
+.fb .chk{gap:6px;font-size:.86em}.fb .chk input{width:1.1em;height:1.1em;padding:0}
+.fb input[type=range]{height:1.6em}
+.sh{margin-top:3px;font-size:.78em;gap:5px}.sh .ic{width:1.15em;height:1.15em}.sh button{width:2em;height:2em}
+.two{gap:6px}.vr{gap:6px}.vr small{font-size:.72em}
+.ph{gap:6px}.th img{width:56px;height:56px}.th button{width:20px;height:20px}
+.mini{width:2.2em;height:2.2em}
+.cb button{width:2.3em;height:2.3em;font-size:.92em}
+.ev{min-height:32px}.dl{width:26px;height:26px}.ki{width:22px;height:22px}
+#det{padding:6px 12px}.chip{padding:1px 8px}
+.cell{height:calc(40px*var(--fs,1))}.wh{font-size:.78em;padding:2px 0}
+.wvh button{width:2.4em;height:2.4em}
+#qb canvas{max-width:230px}.row{padding:6px 4px}
+.fb p.mut{font-size:.74em;line-height:1.3;margin:0}
+

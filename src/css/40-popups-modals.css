@@ -1,0 +1,32 @@
+/* v11: popup lên top, ngày âm nhỏ, icon lịch/nhật ký, xem ảnh */
+.ov{align-items:flex-start;padding-top:env(safe-area-inset-top)}
+.sheet{border-radius:0 0 20px 20px;max-height:92dvh}
+.date{font-size:.8em;min-height:30px;padding:3px 10px;gap:6px;border-radius:9px}.date .ic{width:1.1em;height:1.1em}
+.mb{width:32px;height:32px;border-radius:9px}
+.ki{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ev .ki .ic{width:14px;height:14px;color:inherit}
+.kl .ki{background:#dbeafe;color:#1d5fa8}.kn .ki{background:#d3eedc;color:#1d7444}
+.ev.kl{border-left:3px solid #3b82c4}.ev.kn{border-left:3px solid #2f8f5b;background:#eef8f1}
+.seg [data-v=nk].on{background:#2f8f5b}
+.lgb svg{width:24px;height:16px;border-radius:2px}
+.th img{cursor:zoom-in}
+#iv{position:fixed;inset:0;z-index:12;background:#000}#iv[hidden]{display:none}
+#ivs{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;touch-action:pan-x pinch-zoom;scrollbar-width:none}
+#ivs::-webkit-scrollbar{display:none}
+#ivs img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
+.ivx{position:absolute;top:calc(8px + env(safe-area-inset-top));right:10px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center}
+#ivn{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:#fff;background:rgba(0,0,0,.55);padding:2px 12px;border-radius:999px;font-size:.85em}
+.cx.s{font-size:8.5px}
+/* v12: chữ nhỏ hơn + cài đặt */
+.ev{font-size:.92em}.tm{font-size:.8em}.dh{font-size:.74em}
+.tabs button,.seg button{font-size:.8em}.mf button{font-size:.86em}.btn{font-size:.86em}
+.mh{font-size:1em}h3{font-size:1em}.chip{font-size:.8em}.row{font-size:.92em}
+.fb input,.fb select,.fb textarea{font-size:.9em}.fb label{font-size:.8em}
+.wtemp{font-size:1.65em}.wcur .wtemp{font-size:1.55em}.wd1{font-size:.85em}.dc{font-size:.8em}
+.sh{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.82em;color:var(--pri);margin-top:6px}
+.sh b{margin-left:auto;color:var(--ink)}.sh button{width:30px;height:30px;border-radius:50%;background:var(--chip);display:grid;place-items:center;color:var(--pri)}
+.fb input[type=range]{padding:0;border:0;accent-color:var(--pri);height:28px}
+.chg{margin-bottom:8px;font-size:.9em}.chg b{color:var(--pri)}.chg small{color:var(--mut);margin-left:6px}.chg p{margin:1px 0}
+.abt{display:flex;gap:10px;align-items:flex-start;margin:7px 0;font-size:.9em}.abt .ic{color:var(--pri);margin-top:1px}
+/* v13: số trên đồ thị nhỏ hơn */
+.cl{font-size:9px}.cx{font-size:10px}.cx.s{font-size:8.5px}
