@@ -33,3 +33,4 @@ Hosting GitHub Pages: `https://thaonh87it-26.github.io/calendar-weather/`. Build
 |---|---|---|---|
 | 12/2026 | 2.3 | Gói bàn giao: tách src/, build.js, tests/run.js, CODEMAP, tài liệu | (task bàn giao) |
 | 12/2026 | 2.4 | Sửa lỗi: popup chi tiết (form) mở từ danh sách lịch/nhật ký bị che dưới danh sách. Nguyên nhân: các popup cùng độ cao lớp phủ, popup nằm sau trong HTML đè lên. Cách sửa: `lyZ()` trong `src/js/75-layers.js` gán z-index theo thứ tự mở | (task bàn giao) |
+| 12/2026 | 2.5 | Sửa lỗi: vuốt Back ở màn chính không thoát app. Nguyên nhân: đóng popup bằng mã dùng `history.go` bất đồng bộ nên lệch mục lịch sử, còn mục thừa nuốt lần Back; thêm tải lại khi khôi phục làm mất sổ sách. Cách sửa: không động vào lịch sử khi đóng bằng mã, `lyBack()` tự thoát khi hết popup, độ sâu đọc từ `history.state` | (task bàn giao) |

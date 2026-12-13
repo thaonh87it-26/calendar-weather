@@ -3,7 +3,7 @@
 Đọc theo thứ tự: file này, `CODEMAP.md`, rồi lướt `NHAT-KY-YEU-CAU.md`. **Không cần mở `index.html`** (là bản ghép tự động).
 
 ## 1. Tóm tắt
-Ứng dụng web cài được (PWA), chạy offline, tiếng Việt và tiếng Anh. Phiên bản trong app: **2.4** (xem `VER`). Kết hợp: **lịch âm**, **lịch và nhật ký cá nhân**, **thời tiết 10 ngày**.
+Ứng dụng web cài được (PWA), chạy offline, tiếng Việt và tiếng Anh. Phiên bản trong app: **2.5** (xem `VER`). Kết hợp: **lịch âm**, **lịch và nhật ký cá nhân**, **thời tiết 10 ngày**.
 Mục tiêu phát hành: web (GitHub Pages), đóng gói Android (APK/AAB) và Windows (MSIX) bằng PWABuilder.
 Chủ dự án chỉ có điện thoại Android (Chrome) và máy Windows để thử. Người dùng cuối nói tiếng Việt.
 Ngoài ra có bản tách riêng `thoitiet-licham-app/` (chỉ thời tiết và lịch âm), xem mục 10.
@@ -44,7 +44,7 @@ Nếu máy không có Node: sửa `src/`, rồi nhờ người có Node chạy `
 - **Mã QR:** chuỗi `TTL1` + JSON `{t,x,d,h,r,f,e,a}` (loại, nội dung, ngày, giờ, lặp, từ, đến, báo thức). Bộ tạo/đọc QR viết tay trong `60-qr-codec.js`. Chỉ app này đọc được.
 
 ## 5. Hành vi cần giữ nguyên
-1. **Popup và Back:** mọi `.ov` mở bằng bỏ thuộc tính `hidden`; `MutationObserver` ở `75-layers.js` thêm/bớt mục lịch sử. Back đóng lớp trên cùng; ở màn chính, Back thoát app. Esc và bấm ra ngoài cũng đóng. Thêm popup mới: thêm id vào danh sách `observe`; nếu cần dọn dẹp thì xử lý trong `closeLayer`.
+1. **Popup và Back** (`75-layers.js`, khối `//#LAYERS`): mọi `.ov` mở bằng bỏ thuộc tính `hidden`; `MutationObserver` theo dõi và, mỗi popup mở, thêm 1 mục lịch sử `{u: độ sâu}`. **Đóng popup bằng mã (nút X, Esc, bấm ra ngoài) không động vào lịch sử** (không dùng `history.go/back` bất đồng bộ, vì từng gây lệch và làm Back ở màn chính không thoát). Vuốt Back gọi `lyBack()`: còn popup thì đóng popup trên cùng; hết popup thì nhảy về mục gốc rồi lùi thêm một bước để thoát app (một lần vuốt). Độ sâu luôn đọc từ `history.state`, nên đúng cả sau khi tải lại trang. Thêm popup mới: thêm id vào danh sách `OVS`; nếu cần dọn dẹp thì xử lý trong `closeLayer`. Popup mở sau luôn nằm trên (`lyZ`).
 2. **Chống treo khi mở lại app** (`90-sky-lifecycle.js`): ẩn thì dừng hiệu ứng; `pageshow` có `persisted` thì tải lại; ẩn quá 10 phút mà không có popup thì tải lại. Chưa kiểm chứng trên máy thật.
 3. **Không dùng `backdrop-filter`** (đã tắt toàn cục) để nhẹ GPU; khung "kính mờ" chỉ là nền tối bán trong suốt.
 4. **Hai kiểu khung:** quy tắc kính mờ có tiền tố `html:not(.pl)`, kiểu sáng có tiền tố `html.pl`. Thành phần mới phải xử lý cả hai.
@@ -54,7 +54,7 @@ Nếu máy không có Node: sửa `src/`, rồi nhờ người có Node chạy `
 8. Màn chính: lịch/nhật ký ở trên cùng, rồi thẻ thời tiết lớn, rồi đồ thị giờ. Không có dải giờ hoặc dải 7 ngày dạng thanh ngang (chủ dự án đã yêu cầu bỏ).
 
 ## 6. Kiểm thử và tình trạng
-`node tests/run.js`: **61 đạt, 0 lỗi** (kiểm tra: lịch âm, hiển thị lịch theo lặp và khoảng áp dụng, 15 câu giọng nói, vòng tròn QR, lọc dữ liệu sao lưu, Back, nền động, thời tiết với dữ liệu giả, mọi màn hình gọi được không lỗi, manifest/icon/sw).
+`node tests/run.js`: **69 đạt, 0 lỗi** (kiểm tra: lịch âm, hiển thị lịch theo lặp và khoảng áp dụng, 15 câu giọng nói, vòng tròn QR, lọc dữ liệu sao lưu, Back, nền động, thời tiết với dữ liệu giả, mọi màn hình gọi được không lỗi, manifest/icon/sw).
 **Chưa làm được (cần thiết bị thật):**
 - Chưa ai nhìn giao diện thật (màu, bố cục, độ gọn, hiệu ứng).
 - Chưa gọi thật Open-Meteo/BigDataCloud từ môi trường phát triển (không có mạng); cấu trúc dữ liệu dựng theo tài liệu API.

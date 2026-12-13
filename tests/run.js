@@ -73,17 +73,30 @@ ok('sao lưu: id có ký tự lạ bị loại (chống chèn HTML)', C({ id: 'a
 ok('sao lưu: ngày/loại sai bị loại; giờ sai => rỗng; nhật ký bỏ lặp', C({ date: '9/12' }) === null && C({ type: 'x' }) === null && C({ time: '8h', alarm: true }).alarm === false && C({ type: 'nk', rep: 'week' }).rep === 'none');
 ok('sao lưu: ảnh phải là data:image/', C({ imgs: ['data:image/png;base64,A', 'http://x/y.jpg'] }).imgs.length === 1);
 
-// ---------- 5. nút Back và popup ----------
-const hs = { pos: 0 }; ctx.history = { pushState() { hs.pos++ }, go(n) { hs.pos += n } };
-run('LST.length=0;LHD=0;LSK=0;lyApply("modal",false);lyApply("fm",false);lySync()'); ok('2 popup → 2 mục lịch sử', hs.pos === 2);
-hs.pos--; ok('Back đóng popup trên cùng', get('lyPop()') === 'fm');
-hs.pos--; ok('Back lần 2 đóng popup còn lại; màn chính không còn lớp', get('lyPop()') === 'modal' && get('LST.length') === 0);
-hs.pos=0;run('LST.length=0;LHD=0;LSK=0;lyApply("sc",false);lySync();lyApply("sc",true);lyApply("fm",false);lySync()');
-ok('đóng lớp này và mở lớp khác cùng lúc: lịch sử vẫn 1 mục', hs.pos === 1 && get('LST.join()') === 'fm');
-run('LST.length=0;lyApply("lm",false);lyApply("fm",false);lyZ()');
-ok('popup mở sau nằm trên popup mở trước (form mở từ danh sách không bị che)', +els['#fm'].style.zIndex > +els['#lm'].style.zIndex);
-run('lyApply("fm",true);lyZ()');
-ok('đóng popup trên cùng: lớp dưới giữ nguyên, lớp đã đóng bỏ z-index riêng', els['#fm'].style.zIndex === '' && +els['#lm'].style.zIndex === 10);
+// ---------- Back và popup (mô phỏng lịch sử trình duyệt) ----------
+const H = { stack: [null], pos: 0, exited: false, get state() { return this.stack[this.pos] },
+  pushState(s) { this.stack = this.stack.slice(0, this.pos + 1); this.stack.push(s); this.pos++ },
+  go(n) { const np = this.pos + n; if (np < 0) { this.exited = true; return } this.pos = np; (LI.popstate || []).forEach(f => f()) }, back() { this.go(-1) } };
+ctx.history = H;
+const reset = () => { H.stack = [null]; H.pos = 0; H.exited = false; run('LST.length=0') };
+const open = id => run(`lyPush(lyApply('${id}',false))`), shut = id => run(`lyApply('${id}',true)`), press = () => H.go(-1);
+reset(); press(); ok('Back ở màn chính (chưa mở gì): thoát app', H.exited);
+reset(); open('lm'); open('fm'); ok('2 popup: độ sâu lịch sử = 2', H.pos === 2 && get('LST.length') === 2);
+press(); ok('Back đóng popup trên cùng, còn lại popup dưới', get('LST.join()') === 'lm' && !H.exited);
+press(); ok('Back đóng popup còn lại, vẫn ở trong app', get('LST.length') === 0 && !H.exited);
+press(); ok('Back ở màn chính: thoát app chỉ với một lần vuốt', H.exited);
+reset(); open('lm'); shut('lm'); press(); ok('đóng popup bằng nút X rồi vuốt Back ở màn chính: thoát ngay, không bị kẹt', H.exited);
+reset(); open('lm'); shut('lm'); open('fm'); press(); ok('đóng bằng mã, mở popup khác: Back đóng popup đó', get('LST.length') === 0 && !H.exited);
+press(); ok('Back tiếp theo: thoát app', H.exited);
+reset(); for (let i = 0; i < 6; i++) { open('lm'); shut('lm') } press(); ok('mở/đóng popup nhiều lần rồi Back ở màn chính: vẫn thoát bằng một lần vuốt', H.exited);
+reset(); H.stack = [null, { u: 1 }, { u: 2 }, { u: 3 }]; H.pos = 3; press(); ok('mở lại app ở mục lịch sử cũ còn sót: một lần Back vẫn thoát', H.exited);
+reset(); open('lm'); open('fm'); open('iv'); press(); press(); press(); ok('3 popup chồng nhau: 3 lần Back đóng hết, vẫn trong app', get('LST.length') === 0 && !H.exited);
+press(); ok('...lần thứ 4 thoát app', H.exited);
+reset(); run(`LST.length=0;lyApply('lm',false);lyApply('fm',false);lyZ()`);
+ok('popup mở sau nằm trên popup mở trước', +els['#'+'fm'.replace(/'/g,'')].style.zIndex > +els['#'+'lm'.replace(/'/g,'')].style.zIndex);
+run(`lyApply('fm',true);lyZ()`);
+ok('đóng popup trên cùng: lớp dưới giữ nguyên, lớp đã đóng bỏ z-index riêng', els['#'+'fm'.replace(/'/g,'')].style.zIndex === '' && +els['#'+'lm'.replace(/'/g,'')].style.zIndex === 10);
+reset();
 
 // ---------- 6. nền động ----------
 for (const [c, d, e] of [[0, 1, 'clear-day'], [0, 0, 'clear-night'], [3, 1, 'cloud-day'], [45, 0, 'fog-night'], [61, 1, 'rain-day'], [75, 0, 'snow-night'], [85, 1, 'snow-day'], [96, 1, 'storm'], [null, 0, 'clear-night']]) ok(`nền: mã ${c} ${d ? 'ngày' : 'đêm'} → ${e}`, get(`skyKind(${c},${d})`) === e);

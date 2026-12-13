@@ -32,5 +32,5 @@ document.addEventListener('visibilitychange',()=>{const h=document.documentEleme
  if(document.hidden){HID=Date.now();h.add('bgp');return}
  h.remove('bgp');if(HID&&Date.now()-HID>6e5&&!LST.length){location.reload();return}
  SKYK='';skyUpdate();renderHome()});
-addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+addEventListener('pageshow',e=>{if(e.persisted&&!LST.length)location.reload()});
 document.addEventListener('resume',()=>{SKYK='';skyUpdate();renderHome()});

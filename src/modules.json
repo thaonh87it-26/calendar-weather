@@ -10,7 +10,7 @@
   "60-qr-codec.js": "Bộ tạo và đọc mã QR tự viết (không thư viện): `qrMake`, `qrDecode`, sửa lỗi Reed-Solomon. Không sửa nếu không cần.",
   "65-share-scan.js": "Dữ liệu chia sẻ `payload`/`parsePayload` (tiền tố TTL1), `openQR`, quét bằng camera `openScan`, `decCanvas`.",
   "70-weather.js": "Thời tiết: trạng thái `WS`, gọi API `loadW`, `wGps`, tìm thành phố `openCity`, kéo thả chip, đồ thị `chart`, thẻ `heroHtml`, `hourHtml`, `daysHtml`, `dayChartHtml`, màn chi tiết `wHtml`, dựng `renderW`.",
-  "75-layers.js": "Popup và nút Back: `lyApply/lySync/lyPop`, `closeLayer`, `MutationObserver` theo dõi các popup.",
+  "75-layers.js": "Popup và nút Back: `lyApply/lyPush/lyBack` (mỗi popup mở thêm 1 mục lịch sử; đóng bằng mã không đụng lịch sử; Back thoát app khi hết popup), `lyZ` (xếp lớp), `closeLayer`, `MutationObserver` theo dõi các popup.",
   "80-settings.js": "Cài đặt `openSet`, `saveSet`, `applyLook` (cỡ chữ, phông, kiểu khung), phiên bản `VER`, lịch sử cập nhật `CHG`, giới thiệu `ABT`, `openInfo`.",
   "85-backup.js": "Sao lưu và khôi phục: `exportBk`, nhập file (`cleanEv` lọc dữ liệu lạ), `putMany`.",
   "90-sky-lifecycle.js": "Nền động theo thời tiết (`SKYS`, `skyKind`, `skyFx`, `skyUpdate`) và xử lý vòng đời trang (ẩn/hiện, khôi phục từ bộ nhớ, chống treo).",

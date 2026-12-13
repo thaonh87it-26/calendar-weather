@@ -887,26 +887,31 @@ setTimeout(()=>{loadW(wsel());wGps()},300);
 
 /* ===== v11: popup, nút Back, xem ảnh ===== */
 //#LAYERS
-let LST=[],LHD=0,LSK=0;
-function lyApply(id,hidden){const i=LST.indexOf(id);if(!hidden&&i<0)LST.push(id);else if(hidden&&i>=0)LST.splice(i,1)}
-function lySync(){if(LST.length>LHD){while(LHD<LST.length)history.pushState({u:++LHD},'')}else if(LST.length<LHD){const n=LHD-LST.length;LHD=LST.length;LSK=1;history.go(-n)}}
-function lyPop(){if(LSK){LSK=0;return null}if(!LST.length){LHD=0;return null}LHD=Math.max(0,LHD-1);return LST.pop()}
+let LST=[];
+// Mỗi popup mở thì thêm 1 mục lịch sử {u: độ sâu}. Đóng popup bằng mã thì KHÔNG đụng lịch sử (không gọi go/back bất đồng bộ).
+// Độ sâu hiện tại luôn đọc từ history.state, nên vẫn đúng sau khi tải lại trang hoặc khôi phục từ bộ nhớ.
+const lyDepth=()=>(history.state&&history.state.u)||0;
+function lyApply(id,hidden){const i=LST.indexOf(id);if(!hidden&&i<0){LST.push(id);return 1}if(hidden&&i>=0)LST.splice(i,1);return 0}
+function lyPush(n){while(n-->0)history.pushState({u:lyDepth()+1},'')}
+// Vuốt Back: còn popup thì đóng popup trên cùng; hết popup thì thoát app (nhảy về mục gốc rồi lùi thêm một bước)
+function lyBack(){if(LST.length)return LST.pop();const u=lyDepth();if(u>0)history.go(-u);else history.back();return null}
 //#/LAYERS
 function closeLayer(id){if(id=='sc')return stopScan();if(id=='wv'){$('#wv').hidden=true;WS.day=0;renderW();return}$('#'+id).hidden=true}
 // Popup mở sau luôn nằm trên popup mở trước (không phụ thuộc thứ tự trong HTML)
 const OVS=['modal','fm','lm','sm','xm','qm','sc','cm','wv','iv'];
 function lyZ(){OVS.forEach(id=>{const e=$('#'+id);if(e)e.style.zIndex=''});LST.forEach((id,i)=>{const e=$('#'+id);if(e)e.style.zIndex=10+i})}
-const mo=new MutationObserver(rs=>{rs.forEach(r=>lyApply(r.target.id,r.target.hidden));lySync();lyZ()});
+const mo=new MutationObserver(rs=>{let n=0;rs.forEach(r=>{n+=lyApply(r.target.id,r.target.hidden)});lyPush(n);lyZ()});
 OVS.forEach(id=>mo.observe($('#'+id),{attributes:true,attributeFilter:['hidden']}));
-addEventListener('popstate',()=>{const id=lyPop();if(id)closeLayer(id)});
+addEventListener('popstate',()=>{const id=lyBack();if(id)closeLayer(id)});
 document.addEventListener('click',e=>{const o=e.target;if(o.classList&&o.classList.contains('ov')&&o.id!='al'&&!o.hidden)closeLayer(o.id)});
 /* ===== Bước 6: thiết lập ===== */
-const VER='2.4';
+const VER='2.5';
 const FONTS={sys:['Mặc định','Default','system-ui,"Segoe UI",Roboto,sans-serif'],sans:['Sans','Sans','Arial,Helvetica,sans-serif'],serif:['Serif','Serif','Georgia,"Times New Roman",serif'],round:['Tròn','Rounded','"Trebuchet MS",Verdana,sans-serif'],mono:['Mono','Mono','"Courier New",monospace']};
 const fsv=()=>Math.min(1.4,Math.max(.8,+localStorage.fs||1));
 function applyLook(){document.documentElement.classList.toggle('pl',localStorage.pn=='l');const r=document.documentElement.style;r.setProperty('--fs',fsv());r.setProperty('--ff',(FONTS[localStorage.ff]||FONTS.sys)[2])}
 applyLook();
-const CHG=[['2.4','12/2026','Sửa lỗi: popup chi tiết mở từ danh sách bị che dưới danh sách; popup mở sau luôn nằm trên','Fix: detail popup opened from the list was hidden under the list; newer popups now always stack on top'],
+const CHG=[['2.5','12/2026','Sửa lỗi: vuốt Back ở màn chính không thoát app (xử lý lại lịch sử popup, thoát được bằng một lần vuốt)','Fix: Back on the home screen did not exit the app (popup history reworked; one swipe exits)'],
+['2.4','12/2026','Sửa lỗi: popup chi tiết mở từ danh sách bị che dưới danh sách; popup mở sau luôn nằm trên','Fix: detail popup opened from the list was hidden under the list; newer popups now always stack on top'],
 ['2.3','12/2026','Giao diện gọn: nút và ô nhập nhỏ lại, bớt khoảng trắng ở mọi popup, sửa thanh cuộn ngang ở Cài đặt','Compact UI: smaller buttons and inputs, less whitespace in all popups, fixed horizontal scrollbar in Settings'],
 ['2.2','12/2026','Popup kiểu kính mờ ít trong suốt; thêm tùy chọn Kiểu khung: Kính mờ hoặc Sáng','Frosted popups with less transparency; new Panel style option: Frosted or Bright'],
 ['2.1','12/2026','Lịch/nhật ký lên đầu, thẻ kính mờ thống nhất, bỏ dải giờ và dải ngày, popup cách lề, giảm lỗi treo khi mở lại app','Agenda on top, unified glass cards, removed hourly/daily strips, popup margin, fewer freezes on reopen'],
@@ -998,7 +1003,7 @@ document.addEventListener('visibilitychange',()=>{const h=document.documentEleme
  if(document.hidden){HID=Date.now();h.add('bgp');return}
  h.remove('bgp');if(HID&&Date.now()-HID>6e5&&!LST.length){location.reload();return}
  SKYK='';skyUpdate();renderHome()});
-addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+addEventListener('pageshow',e=>{if(e.persisted&&!LST.length)location.reload()});
 document.addEventListener('resume',()=>{SKYK='';skyUpdate();renderHome()});
 function act(a,v,el){switch(a){
  case'cal':openModal(today(),'diary');break;case'qr':openScan();break;case'scx':stopScan();break;case'qimg':$('#fQr').click();break;case'qx':$('#qm').hidden=true;break;case'qsh':shareQR();break;case'qdl':saveQR();break;

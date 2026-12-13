@@ -1,10 +1,11 @@
 /* ===== Bước 6: thiết lập ===== */
-const VER='2.4';
+const VER='2.5';
 const FONTS={sys:['Mặc định','Default','system-ui,"Segoe UI",Roboto,sans-serif'],sans:['Sans','Sans','Arial,Helvetica,sans-serif'],serif:['Serif','Serif','Georgia,"Times New Roman",serif'],round:['Tròn','Rounded','"Trebuchet MS",Verdana,sans-serif'],mono:['Mono','Mono','"Courier New",monospace']};
 const fsv=()=>Math.min(1.4,Math.max(.8,+localStorage.fs||1));
 function applyLook(){document.documentElement.classList.toggle('pl',localStorage.pn=='l');const r=document.documentElement.style;r.setProperty('--fs',fsv());r.setProperty('--ff',(FONTS[localStorage.ff]||FONTS.sys)[2])}
 applyLook();
-const CHG=[['2.4','12/2026','Sửa lỗi: popup chi tiết mở từ danh sách bị che dưới danh sách; popup mở sau luôn nằm trên','Fix: detail popup opened from the list was hidden under the list; newer popups now always stack on top'],
+const CHG=[['2.5','12/2026','Sửa lỗi: vuốt Back ở màn chính không thoát app (xử lý lại lịch sử popup, thoát được bằng một lần vuốt)','Fix: Back on the home screen did not exit the app (popup history reworked; one swipe exits)'],
+['2.4','12/2026','Sửa lỗi: popup chi tiết mở từ danh sách bị che dưới danh sách; popup mở sau luôn nằm trên','Fix: detail popup opened from the list was hidden under the list; newer popups now always stack on top'],
 ['2.3','12/2026','Giao diện gọn: nút và ô nhập nhỏ lại, bớt khoảng trắng ở mọi popup, sửa thanh cuộn ngang ở Cài đặt','Compact UI: smaller buttons and inputs, less whitespace in all popups, fixed horizontal scrollbar in Settings'],
 ['2.2','12/2026','Popup kiểu kính mờ ít trong suốt; thêm tùy chọn Kiểu khung: Kính mờ hoặc Sáng','Frosted popups with less transparency; new Panel style option: Frosted or Bright'],
 ['2.1','12/2026','Lịch/nhật ký lên đầu, thẻ kính mờ thống nhất, bỏ dải giờ và dải ngày, popup cách lề, giảm lỗi treo khi mở lại app','Agenda on top, unified glass cards, removed hourly/daily strips, popup margin, fewer freezes on reopen'],

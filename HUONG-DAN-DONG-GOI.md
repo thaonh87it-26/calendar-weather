@@ -53,7 +53,7 @@ Kiểm tra nhanh trong Chrome: F12 > Application > Manifest (không báo lỗi) 
 
 ## 6. Cập nhật phiên bản
 1. Sửa trong `src/` (tìm đúng module bằng `CODEMAP.md`).
-2. `sw.js`: tăng số ở dòng `const V = 'tt-v21'` (thành `tt-v22`...). Bắt buộc để máy người dùng tải bản mới.
+2. `sw.js`: tăng số ở dòng `const V = 'tt-v22'` (thành `tt-v23`...). Bắt buộc để máy người dùng tải bản mới.
 3. `src/js/80-settings.js`: tăng `VER` và thêm một dòng ở đầu mảng `CHG` (mục Cập nhật).
 4. Chạy `node build.js && node tests/run.js` (phải báo 0 lỗi).
 5. Tải `index.html`, `sw.js` (và các file đổi) lên hosting. Ứng dụng đã cài tự nhận bản mới ở lần mở sau (có thể phải mở lại 2 lần).

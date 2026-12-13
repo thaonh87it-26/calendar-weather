@@ -74,15 +74,15 @@ Thời tiết: trạng thái `WS`, gọi API `loadW`, `wGps`, tìm thành phố 
 
 Hàm/hằng (tên:dòng): `#WX:2`, `WS:3`, `tu:5`, `wkey:6`, `wlist:7`, `wsel:8`, `wSave:9`, `getD:10`, `wInfo:11`, `AQ:17`, `aqTxt:18`, `aqiInfo:19`, `chart:20`, `gmt:32`, `wclock:33`, `wDaily:34`, `wHours:38`, `chipsInner:42`, `dayName:46`, `tdegU:47`, `curHtml:48`, `hourHtml:55`, `daysHtml:59`, `dayChartHtml:63`, `wHtml:66`, `DR:71`, `PRE:72`, `heroHtml:73`, `wHero:79`, `wChart:84`, `renderW:85`, `reChips:90`, `loadW:91`, `revName:98`, `wGps:99`, `openCity:103`, `searchC:104`, `addCity:106`, `dEnd:114`
 
-### src/js/75-layers.js (15 dòng, 1.3 KB)
-Popup và nút Back: `lyApply/lySync/lyPop`, `closeLayer`, `MutationObserver` theo dõi các popup.
+### src/js/75-layers.js (19 dòng, 1.6 KB)
+Popup và nút Back: `lyApply/lyPush/lyBack` (mỗi popup mở thêm 1 mục lịch sử; đóng bằng mã không đụng lịch sử; Back thoát app khi hết popup), `lyZ` (xếp lớp), `closeLayer`, `MutationObserver` theo dõi các popup.
 
-Hàm/hằng (tên:dòng): `#LAYERS:2`, `LST:3`, `lyApply:4`, `lySync:5`, `lyPop:6`, `closeLayer:8`, `OVS:10`, `lyZ:11`, `mo:12`
+Hàm/hằng (tên:dòng): `#LAYERS:2`, `LST:3`, `lyDepth:6`, `lyApply:7`, `lyPush:8`, `lyBack:10`, `closeLayer:12`, `OVS:14`, `lyZ:15`, `mo:16`
 
-### src/js/80-settings.js (48 dòng, 6.9 KB)
+### src/js/80-settings.js (49 dòng, 7.1 KB)
 Cài đặt `openSet`, `saveSet`, `applyLook` (cỡ chữ, phông, kiểu khung), phiên bản `VER`, lịch sử cập nhật `CHG`, giới thiệu `ABT`, `openInfo`.
 
-Hàm/hằng (tên:dòng): `VER:2`, `FONTS:3`, `fsv:4`, `applyLook:5`, `CHG:7`, `ABT:22`, `openInfo:23`, `openSet:27`, `saveSet:46`
+Hàm/hằng (tên:dòng): `VER:2`, `FONTS:3`, `fsv:4`, `applyLook:5`, `CHG:7`, `ABT:23`, `openInfo:24`, `openSet:28`, `saveSet:47`
 
 ### src/js/85-backup.js (16 dòng, 2.1 KB)
 Sao lưu và khôi phục: `exportBk`, nhập file (`cleanEv` lọc dữ liệu lạ), `putMany`.
